@@ -244,70 +244,57 @@ def src_lrtdown(now):
 
 
 def src_myrapid(now):
-    out = {"name": "Rapid KL website", "url": LINKS["myrapid"], "ok": False,
+    """Rapid KL homepage: official status table + scrolling alerts strip."""
+    out = {"name": "Rapid KL (official)", "url": LINKS["myrapid"], "ok": False,
            "level": 0, "summary": "", "items": []}
-    status = None
     try:
         raw = fetch("https://myrapid.com.my/", accept="text/html")
-        text = re.sub(r"\s+", " ", html_to_text(raw))
-        t = re.search(r"(?is)<title>(.*?)</title>", raw)
-        print(f"  [debug] myrapid homepage: {len(raw)} bytes, title={t.group(1).strip()[:60] if t else None!r}, "
-              f"mentions Kelana={'Kelana Jaya' in text}")
-        m = re.search(r"Kelana Jaya Line\s*[|\-–]?\s*[|\-–]?\s*([A-Za-z][A-Za-z ]{2,40}?)\s*[|]?\s*KJ\b", text)
-        if m:
-            status = m.group(1).strip()
-            out["ok"] = True
     except Exception as e:
         out["summary"] = f"Couldn't reach ({type(e).__name__})"
-
-    # Rapid KL posts its alerts as website posts too; read the RSS feed.
-    try:
-        root = ET.fromstring(fetch("https://myrapid.com.my/feed/", accept="application/rss+xml"))
-        out["ok"] = True
-        for it in root.iter("item"):
-            title = html.unescape(it.findtext("title") or "")
-            dt = parse_rss_date(it.findtext("pubDate") or "")
-            if not dt or now - dt > timedelta(hours=LOOKBACK_HOURS + 3) or not mentions_line(title):
-                continue
-            lvl = 0 if has_any(title, RESTORED_WORDS) else 2 if has_any(title, BAD_WORDS) else 1
-            out["items"].append({
-                "title": title, "url": it.findtext("link") or LINKS["myrapid"],
-                "source": "Rapid KL", "time": dt.isoformat(), "level": lvl,
-                "stations": stations_in(title),
-            })
-    except Exception as e:
-        print(f"  [debug] myrapid feed failed: {e!r}"[:200])
-        # Fallback: WordPress posts API
-        try:
-            posts = json.loads(fetch("https://myrapid.com.my/wp-json/wp/v2/posts?search=kelana&per_page=10",
-                                     accept="application/json"))
-            out["ok"] = True
-            for p in posts:
-                title = html_to_text(p.get("title", {}).get("rendered", ""))
-                dt = datetime.fromisoformat(p.get("date", "1970-01-01T00:00:00")).replace(tzinfo=MYT)
-                if now - dt > timedelta(hours=LOOKBACK_HOURS + 3) or not mentions_line(title):
-                    continue
-                lvl = 0 if has_any(title, RESTORED_WORDS) else 2 if has_any(title, BAD_WORDS) else 1
-                out["items"].append({"title": title, "url": p.get("link", LINKS["myrapid"]),
-                                     "source": "Rapid KL", "time": dt.isoformat(), "level": lvl,
-                                     "stations": stations_in(title)})
-        except Exception as e2:
-            print(f"  [debug] myrapid wp-json failed: {e2!r}"[:200])
-
-    if not out["ok"]:
-        out["summary"] = out["summary"] or "Couldn't read the page"
         return out
 
+    # 1) Status table row:  <td>Kelana Jaya Line</td><td>'-</td><td>Normal Service</td><td>details</td><td>KJ</td>
+    status, detail = None, ""
+    for row in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", raw):
+        cells = [html_to_text(c) for c in re.findall(r"(?is)<td[^>]*>(.*?)</td>", row)]
+        if len(cells) >= 5 and cells[0].strip().lower() == "kelana jaya line" and "KJ" in cells:
+            status = cells[2].strip()
+            detail = cells[3].strip()
+            break
+
+    # 2) Alerts strip (newest first), e.g. "Perkhidmatan Pulih: Laluan Kelana Jaya"
+    ticker = re.findall(r'(?is)<a href="([^"]+)"[^>]*class="ticker-content-link"[^>]*>(.*?)</a>', raw)
+    kj_alerts = [(u, html_to_text(t)) for u, t in ticker if mentions_line(html_to_text(t))]
+
+    if status is None and not ticker:
+        out["summary"] = "Page loaded but couldn't read it"
+        return out
+    out["ok"] = True
+
+    parts = []
     if status:
         if status.lower() != "normal service":
             out["level"] = 2
-        out["summary"] = f"Line status: {status}"
-    else:
-        out["summary"] = "Line status not shown"
-    if out["items"]:
-        newest = sorted(out["items"], key=lambda i: i["time"])[-1]
-        out["level"] = max(out["level"], newest["level"])
-        out["summary"] += f" · latest post: “{newest['title'][:90]}”"
+            out["items"].append({
+                "title": f"Rapid KL status: {status}" + (f" — {detail}" if detail else ""),
+                "url": LINKS["myrapid"], "source": "Rapid KL", "time": now.isoformat(),
+                "level": 2, "stations": stations_in(detail),
+            })
+        parts.append(f"Line status: {status}" + (f" ({detail[:120]})" if detail else ""))
+    if kj_alerts:
+        url, title = kj_alerts[0]
+        restored = has_any(title, RESTORED_WORDS)
+        lvl = 0 if restored else (2 if has_any(title, BAD_WORDS) else 1)
+        # The strip has no times; only trust a "problem" headline if the status table agrees
+        # or the table couldn't be read.
+        if lvl and status and status.lower() == "normal service":
+            lvl = 0
+        if lvl:
+            out["items"].append({"title": f"Rapid KL alert: {title}", "url": url, "source": "Rapid KL",
+                                 "time": now.isoformat(), "level": lvl, "stations": stations_in(title)})
+            out["level"] = max(out["level"], lvl)
+        parts.append(f"latest alert: “{title}”")
+    out["summary"] = " · ".join(parts) if parts else "No Kelana Jaya info shown"
     return out
 
 
@@ -526,7 +513,7 @@ def main():
     state = load_json(STATE_FILE, {"sent": {}, "last_level": 0})
 
     sources = []
-    for fn in (src_lrtdown, src_myrapid, src_google_news, src_reddit):
+    for fn in (src_lrtdown, src_myrapid, src_google_news):
         try:
             sources.append(fn(now))
         except Exception as e:  # never let one source break the run
