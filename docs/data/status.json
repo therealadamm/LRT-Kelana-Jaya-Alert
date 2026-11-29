@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-29T14:13:58.234572+08:00",
+ "checked_at": "2026-11-29T14:16:22.454320+08:00",
  "level": 0,
  "emoji": "🟢",
  "title": "Looks normal",
@@ -18,11 +18,11 @@
    "summary": "No community reports in the past hour · Rapid KL: “Service restored” (5 hr ago)"
   },
   {
-   "name": "Rapid KL website",
+   "name": "Rapid KL (official)",
    "url": "https://myrapid.com.my/",
-   "ok": false,
+   "ok": true,
    "level": 0,
-   "summary": "Couldn't read the page"
+   "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
   },
   {
    "name": "News (Google News)",
@@ -30,13 +30,6 @@
    "ok": true,
    "level": 0,
    "summary": "Nothing in the past 3 hrs"
-  },
-  {
-   "name": "Reddit",
-   "url": "https://www.reddit.com/r/malaysia/search/?q=kelana%20jaya&sort=new",
-   "ok": false,
-   "level": 0,
-   "summary": "Couldn't reach (HTTPError)"
   }
  ],
  "items": [
