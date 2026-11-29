@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-29T14:26:38.231444+08:00",
+ "checked_at": "2026-11-29T14:28:08.753615+08:00",
  "level": 0,
  "emoji": "🟢",
  "title": "Looks normal",
@@ -20,16 +20,16 @@
   {
    "name": "Rapid KL (official)",
    "url": "https://myrapid.com.my/",
-   "ok": true,
+   "ok": false,
    "level": 0,
-   "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
+   "summary": "Page loaded but couldn't read it"
   },
   {
    "name": "News (Google News)",
    "url": "https://news.google.com/search?q=lrt%20kelana%20jaya",
-   "ok": true,
+   "ok": false,
    "level": 0,
-   "summary": "Nothing in the past 3 hrs"
+   "summary": "Couldn't reach"
   }
  ],
  "items": [
