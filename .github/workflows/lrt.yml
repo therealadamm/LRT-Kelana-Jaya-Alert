@@ -1,0 +1,51 @@
+name: LRT Kelana Jaya check
+
+on:
+  schedule:
+    # GitHub uses UTC time. Malaysia = UTC + 8.
+    - cron: "30,45 22 * * 0-4"     # 6:30am & 6:45am MYT, Mon-Fri
+    - cron: "0 23 * * 0-4"         # 7:00am MYT, Mon-Fri
+    - cron: "45 9 * * 1-5"         # 5:45pm MYT, Mon-Fri
+    - cron: "10,40 22-23 * * 0-4"  # dashboard refresh 6am-8am MYT
+    - cron: "10,40 0-13 * * 1-5"   # dashboard refresh 8am-10pm MYT
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a test message now (tick this when testing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lrt-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check sources and send alert
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEST_MODE: ${{ github.event.inputs.test }}
+          DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 lrt_check.py
+
+      - name: Save dashboard data
+        if: always()
+        run: |
+          git config user.name "lrt-bot"
+          git config user.email "lrt-bot@users.noreply.github.com"
+          git add docs/data data
+          if git diff --staged --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update LRT status" -q
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep 5
+          done
