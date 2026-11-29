@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import urllib.parse
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -103,8 +104,12 @@ def fetch(url, timeout=20, accept="*/*"):
             "Accept-Language": "en-MY,en;q=0.9,ms;q=0.8",
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", errors="replace")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        print(f"  [debug] HTTP {e.code} from {url[:80]}")
+        raise
 
 
 def html_to_text(raw):
@@ -243,7 +248,11 @@ def src_myrapid(now):
            "level": 0, "summary": "", "items": []}
     status = None
     try:
-        text = re.sub(r"\s+", " ", html_to_text(fetch("https://myrapid.com.my/", accept="text/html")))
+        raw = fetch("https://myrapid.com.my/", accept="text/html")
+        text = re.sub(r"\s+", " ", html_to_text(raw))
+        t = re.search(r"(?is)<title>(.*?)</title>", raw)
+        print(f"  [debug] myrapid homepage: {len(raw)} bytes, title={t.group(1).strip()[:60] if t else None!r}, "
+              f"mentions Kelana={'Kelana Jaya' in text}")
         m = re.search(r"Kelana Jaya Line\s*[|\-–]?\s*[|\-–]?\s*([A-Za-z][A-Za-z ]{2,40}?)\s*[|]?\s*KJ\b", text)
         if m:
             status = m.group(1).strip()
@@ -266,8 +275,24 @@ def src_myrapid(now):
                 "source": "Rapid KL", "time": dt.isoformat(), "level": lvl,
                 "stations": stations_in(title),
             })
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"  [debug] myrapid feed failed: {e!r}"[:200])
+        # Fallback: WordPress posts API
+        try:
+            posts = json.loads(fetch("https://myrapid.com.my/wp-json/wp/v2/posts?search=kelana&per_page=10",
+                                     accept="application/json"))
+            out["ok"] = True
+            for p in posts:
+                title = html_to_text(p.get("title", {}).get("rendered", ""))
+                dt = datetime.fromisoformat(p.get("date", "1970-01-01T00:00:00")).replace(tzinfo=MYT)
+                if now - dt > timedelta(hours=LOOKBACK_HOURS + 3) or not mentions_line(title):
+                    continue
+                lvl = 0 if has_any(title, RESTORED_WORDS) else 2 if has_any(title, BAD_WORDS) else 1
+                out["items"].append({"title": title, "url": p.get("link", LINKS["myrapid"]),
+                                     "source": "Rapid KL", "time": dt.isoformat(), "level": lvl,
+                                     "stations": stations_in(title)})
+        except Exception as e2:
+            print(f"  [debug] myrapid wp-json failed: {e2!r}"[:200])
 
     if not out["ok"]:
         out["summary"] = out["summary"] or "Couldn't read the page"
@@ -333,16 +358,38 @@ def src_google_news(now):
 def src_reddit(now):
     out = {"name": "Reddit", "url": "https://www.reddit.com/r/malaysia/search/?q=kelana%20jaya&sort=new",
            "ok": False, "level": 0, "summary": "", "items": []}
-    url = ("https://www.reddit.com/r/malaysia+kualalumpur+malaysians/search.json"
-           "?q=kelana%20jaya%20OR%20lrt&restrict_sr=on&sort=new&t=day&limit=25")
-    try:
-        data = json.loads(fetch(url, accept="application/json"))
-    except Exception as e:
-        out["summary"] = f"Couldn't reach ({type(e).__name__})"
-        return out
+    q = "r/malaysia+kualalumpur+malaysians/search{ext}?q=kelana%20jaya%20OR%20lrt&restrict_sr=on&sort=new&t=day&limit=25"
+    posts, last_err = None, None
+    for host in ("https://www.reddit.com/", "https://old.reddit.com/"):
+        try:
+            data = json.loads(fetch(host + q.format(ext=".json"), accept="application/json"))
+            posts = [c.get("data", {}) for c in data.get("data", {}).get("children", [])]
+            break
+        except Exception as e:
+            last_err = e
+            print(f"  [debug] reddit json {host}: {e!r}"[:160])
+    if posts is None:
+        try:  # RSS/Atom fallback
+            root = ET.fromstring(fetch("https://www.reddit.com/" + q.format(ext=".rss"), accept="application/atom+xml"))
+            ns = {"a": "http://www.w3.org/2005/Atom"}
+            posts = []
+            for en in root.findall("a:entry", ns):
+                upd = en.findtext("a:updated", "", ns) or en.findtext("a:published", "", ns)
+                link = en.find("a:link", ns)
+                cat = en.find("a:category", ns)
+                posts.append({
+                    "title": en.findtext("a:title", "", ns),
+                    "selftext": html_to_text(en.findtext("a:content", "", ns))[:500],
+                    "created_utc": datetime.fromisoformat(upd).timestamp() if upd else 0,
+                    "url_full": link.get("href") if link is not None else "",
+                    "subreddit": cat.get("term") if cat is not None else "",
+                })
+        except Exception as e:
+            print(f"  [debug] reddit rss: {e!r}"[:160])
+            out["summary"] = f"Couldn't reach ({type(last_err or e).__name__})"
+            return out
     out["ok"] = True
-    for child in data.get("data", {}).get("children", []):
-        p = child.get("data", {})
+    for p in posts:
         title = p.get("title", "")
         body = p.get("selftext", "")[:500]
         dt = datetime.fromtimestamp(p.get("created_utc", 0), tz=timezone.utc).astimezone(MYT)
@@ -352,7 +399,7 @@ def src_reddit(now):
         if not (mentions_line(full) or re.search(r"\blrt\b", full, re.I)) or not has_any(full, BAD_WORDS):
             continue
         out["items"].append({
-            "title": title, "url": "https://www.reddit.com" + p.get("permalink", ""),
+            "title": title, "url": p.get("url_full") or "https://www.reddit.com" + p.get("permalink", ""),
             "source": "r/" + p.get("subreddit", ""), "time": dt.isoformat(),
             "level": 1, "stations": stations_in(full),
         })
