@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-02T06:45:28.327553+08:00",
+ "checked_at": "2026-12-02T07:00:46.486330+08:00",
  "level": 0,
  "emoji": "🟢",
  "title": "Looks normal",
@@ -40,7 +40,7 @@
   "myrapid_x": "https://x.com/MyRapidKL",
   "myrapid": "https://myrapid.com.my/"
  },
- "next_alert": "2026-12-02T07:00:00+08:00",
+ "next_alert": "2026-12-02T17:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -48,5 +48,5 @@
   "17:45"
  ],
  "notified": true,
- "slot": "06:45"
+ "slot": "07:00"
 }
