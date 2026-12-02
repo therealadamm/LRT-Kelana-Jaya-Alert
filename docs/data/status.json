@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-02T17:45:30.167538+08:00",
- "level": 1,
- "emoji": "🟡",
- "title": "Some reports",
- "advice": "A few people are reporting delays. Expect longer waits.",
+ "checked_at": "2026-12-03T01:26:37.166036+08:00",
+ "level": 0,
+ "emoji": "🟢",
+ "title": "Looks normal",
+ "advice": "No reports of problems right now.",
  "route": {
   "from": "Alam Megah",
   "to": "Ampang Park",
@@ -14,15 +14,15 @@
    "name": "LRTDown.my",
    "url": "https://lrtdown.my/line/kjl",
    "ok": true,
-   "level": 1,
-   "summary": "No community reports in the past hour · Rapid KL: “Crowding notice” (45 min ago)"
+   "level": 0,
+   "summary": "No community reports in the past hour"
   },
   {
    "name": "Rapid KL (official)",
    "url": "https://myrapid.com.my/",
    "ok": true,
    "level": 0,
-   "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+   "summary": "Line status: Normal Service"
   },
   {
    "name": "News (Google News)",
@@ -32,16 +32,7 @@
    "summary": "Nothing in the past 3 hrs"
   }
  ],
- "items": [
-  {
-   "title": "Rapid KL notice: Crowding notice",
-   "url": "https://lrtdown.my/line/kjl",
-   "source": "MyRapid Alerts (via LRTDown)",
-   "time": "2026-12-02T17:00:00+08:00",
-   "level": 1,
-   "stations": []
-  }
- ],
+ "items": [],
  "links": {
   "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
   "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&filter=recent",
@@ -56,6 +47,6 @@
   "07:00",
   "17:45"
  ],
- "notified": true,
- "slot": "17:45"
+ "notified": false,
+ "slot": null
 }
