@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-04T21:32:33.108560+08:00",
+ "checked_at": "2026-12-05T02:20:59.173373+08:00",
  "level": 0,
  "emoji": "🟢",
  "title": "Looks normal",
@@ -15,14 +15,14 @@
    "url": "https://lrtdown.my/line/kjl",
    "ok": true,
    "level": 0,
-   "summary": "No community reports in the past hour · Rapid KL: “Service restored” (4 hr ago)"
+   "summary": "No community reports in the past hour"
   },
   {
    "name": "Rapid KL (official)",
    "url": "https://myrapid.com.my/",
-   "ok": false,
+   "ok": true,
    "level": 0,
-   "summary": "Page loaded but couldn't read it"
+   "summary": "Line status: Normal Service"
   },
   {
    "name": "News (Google News)",
@@ -32,16 +32,7 @@
    "summary": "Nothing in the past 3 hrs"
   }
  ],
- "items": [
-  {
-   "title": "Rapid KL notice: Service restored",
-   "url": "https://lrtdown.my/line/kjl",
-   "source": "MyRapid Alerts (via LRTDown)",
-   "time": "2026-12-04T17:26:00+08:00",
-   "level": 0,
-   "stations": []
-  }
- ],
+ "items": [],
  "links": {
   "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
   "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&filter=recent",
