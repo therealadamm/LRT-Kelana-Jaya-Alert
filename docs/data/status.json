@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-04T19:25:18.452933+08:00",
+ "checked_at": "2026-12-04T21:32:33.108560+08:00",
  "level": 0,
  "emoji": "🟢",
  "title": "Looks normal",
@@ -15,14 +15,14 @@
    "url": "https://lrtdown.my/line/kjl",
    "ok": true,
    "level": 0,
-   "summary": "No community reports in the past hour · Rapid KL: “Service restored” (1 hr ago)"
+   "summary": "No community reports in the past hour · Rapid KL: “Service restored” (4 hr ago)"
   },
   {
    "name": "Rapid KL (official)",
    "url": "https://myrapid.com.my/",
-   "ok": true,
+   "ok": false,
    "level": 0,
-   "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
+   "summary": "Page loaded but couldn't read it"
   },
   {
    "name": "News (Google News)",
