@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-07T11:58:49.456424+08:00",
- "level": 1,
- "emoji": "🟡",
- "title": "Some reports",
- "advice": "A few people are reporting delays. Expect longer waits.",
+ "checked_at": "2026-12-07T15:59:49.876513+08:00",
+ "level": 0,
+ "emoji": "🟢",
+ "title": "Looks normal",
+ "advice": "No reports of problems right now.",
  "route": {
   "from": "Alam Megah",
   "to": "Ampang Park",
@@ -14,8 +14,8 @@
    "name": "LRTDown.my",
    "url": "https://lrtdown.my/line/kjl",
    "ok": true,
-   "level": 1,
-   "summary": "No community reports in the past hour · Rapid KL: “Crowding notice” (4 hr ago)"
+   "level": 0,
+   "summary": "No community reports in the past hour"
   },
   {
    "name": "Rapid KL (official)",
@@ -32,16 +32,7 @@
    "summary": "Nothing in the past 3 hrs"
   }
  ],
- "items": [
-  {
-   "title": "Rapid KL notice: Crowding notice",
-   "url": "https://lrtdown.my/line/kjl",
-   "source": "MyRapid Alerts (via LRTDown)",
-   "time": "2026-12-07T07:00:00+08:00",
-   "level": 1,
-   "stations": []
-  }
- ],
+ "items": [],
  "links": {
   "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
   "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&filter=recent",
