@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-08T07:16:32.662991+08:00",
- "level": 1,
- "emoji": "🟡",
- "title": "Some reports",
- "advice": "A few people are reporting delays. Expect longer waits.",
+ "checked_at": "2026-12-08T15:40:08.263539+08:00",
+ "level": 0,
+ "emoji": "🟢",
+ "title": "Looks normal",
+ "advice": "No reports of problems right now.",
  "route": {
   "from": "Alam Megah",
   "to": "Ampang Park",
@@ -14,15 +14,15 @@
    "name": "LRTDown.my",
    "url": "https://lrtdown.my/line/kjl",
    "ok": true,
-   "level": 1,
-   "summary": "No community reports in the past hour · Rapid KL: “Crowding notice” (16 min ago)"
+   "level": 0,
+   "summary": "No community reports in the past hour"
   },
   {
    "name": "Rapid KL (official)",
    "url": "https://myrapid.com.my/",
    "ok": true,
    "level": 0,
-   "summary": "Line status: Normal Service"
+   "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
   },
   {
    "name": "News (Google News)",
@@ -34,11 +34,11 @@
  ],
  "items": [
   {
-   "title": "Rapid KL notice: Crowding notice",
-   "url": "https://lrtdown.my/line/kjl",
-   "source": "MyRapid Alerts (via LRTDown)",
-   "time": "2026-12-08T07:00:00+08:00",
-   "level": 1,
+   "title": "Kelana Jaya LRT line resumes normal service - NST Online",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYnZNb21xcXFKa0d4ZFdSc1BIUERwNnNEZHpKdV9zM0pYT1BUZkJBR3lmRllvN3BFWV84NGxLbEF0aTZtOG53bC1XNTdqS1o3S0ExbkZfQ0VsUnFQRFBFZm5ZMGh2T0padjI4cE95QmJaUlVrVEtieVdfYUlXZW9GSHdOUWJyekpiYmljcTdVTkc4XzdIdWhkRUt3UnRaTmRPc1FSS1NrSWZRNWZX0gGfAUFVX3lxTE16X21NMkp6YWlkR2Qxa1lFV3RrWExpb3d5QWl6WFhEUGIwaGZDZjVtMklOWlAzNDFkRkRLSXY2RTc2Zkx1dXYzUF9vSjJGQVBsbXJUcHFVbEp1Njk4T1dxWURleEJ5TEx6YVJ0cDRQS2NfaVFuSms0S1ZPWDFyN0hnTEJMNDk1dVN2MHBKVXczcXdoREgtMy1nbGdTREQtNA?oc=5",
+   "source": "NST Online",
+   "time": "2026-12-08T12:56:53+08:00",
+   "level": 0,
    "stations": []
   }
  ],
