@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-08T17:45:31.586470+08:00",
+ "checked_at": "2026-12-08T18:53:58.050125+08:00",
  "level": 0,
  "emoji": "🟢",
  "title": "Looks normal",
@@ -37,7 +37,7 @@
    "title": "1 riders reported problems on LRTDown.my in the past hour",
    "url": "https://lrtdown.my/line/kjl",
    "source": "LRTDown.my",
-   "time": "2026-12-08T17:45:31.586470+08:00",
+   "time": "2026-12-08T18:53:58.050125+08:00",
    "level": 0,
    "stations": []
   }
@@ -56,6 +56,6 @@
   "07:00",
   "17:45"
  ],
- "notified": true,
- "slot": "17:45"
+ "notified": false,
+ "slot": null
 }
