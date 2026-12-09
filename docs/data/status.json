@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-09T19:13:30.814033+08:00",
- "level": 1,
- "emoji": "🟡",
- "title": "Some reports",
- "advice": "A few people are reporting delays. Expect longer waits.",
+ "checked_at": "2026-12-10T06:30:38.157572+08:00",
+ "level": 0,
+ "emoji": "🟢",
+ "title": "Looks normal",
+ "advice": "No reports of problems right now.",
  "route": {
   "from": "Alam Megah",
   "to": "Ampang Park",
@@ -14,15 +14,15 @@
    "name": "LRTDown.my",
    "url": "https://lrtdown.my/line/kjl",
    "ok": true,
-   "level": 1,
-   "summary": "1 community report in the past hour · Rapid KL: “Crowding notice” (2 hr ago)"
+   "level": 0,
+   "summary": "No community reports in the past hour"
   },
   {
    "name": "Rapid KL (official)",
    "url": "https://myrapid.com.my/",
-   "ok": false,
+   "ok": true,
    "level": 0,
-   "summary": "Page loaded but couldn't read it"
+   "summary": "Line status: Normal Service"
   },
   {
    "name": "News (Google News)",
@@ -32,24 +32,7 @@
    "summary": "Nothing in the past 3 hrs"
   }
  ],
- "items": [
-  {
-   "title": "1 riders reported problems on LRTDown.my in the past hour",
-   "url": "https://lrtdown.my/line/kjl",
-   "source": "LRTDown.my",
-   "time": "2026-12-09T19:13:30.814033+08:00",
-   "level": 0,
-   "stations": []
-  },
-  {
-   "title": "Rapid KL notice: Crowding notice",
-   "url": "https://lrtdown.my/line/kjl",
-   "source": "MyRapid Alerts (via LRTDown)",
-   "time": "2026-12-09T17:00:00+08:00",
-   "level": 1,
-   "stations": []
-  }
- ],
+ "items": [],
  "links": {
   "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
   "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&filter=recent",
@@ -57,13 +40,13 @@
   "myrapid_x": "https://x.com/MyRapidKL",
   "myrapid": "https://myrapid.com.my/"
  },
- "next_alert": "2026-12-10T06:30:00+08:00",
+ "next_alert": "2026-12-10T06:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
   "07:00",
   "17:45"
  ],
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "06:30"
 }
