@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-09T14:44:16.476525+08:00",
+ "checked_at": "2026-12-09T14:55:53.748220+08:00",
  "level": 0,
  "emoji": "🟢",
  "title": "Looks normal",
@@ -20,9 +20,9 @@
   {
    "name": "Rapid KL (official)",
    "url": "https://myrapid.com.my/",
-   "ok": false,
+   "ok": true,
    "level": 0,
-   "summary": "Page loaded but couldn't read it"
+   "summary": "Line status: Normal Service"
   },
   {
    "name": "News (Google News)",
