@@ -6,11 +6,18 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/130.0 Safari/537.36"
-          curl -sL -A "$UA" https://www.webqlo.com/ -o w.html; wc -c w.html
-          grep -oE '<meta[^>]+(theme-color|og:image)[^>]*>' w.html | head
-          grep -oE 'href="[^"]+\.css[^"]*"' w.html | head -15 | sed 's/href="//;s/"$//' > css.txt; cat css.txt
-          : > all.css; cat w.html >> all.css
-          while read u; do case "$u" in http*) ;; //*) u="https:$u";; *) u="https://www.webqlo.com/${u#/}";; esac; curl -sL -A "$UA" "$u" >> all.css; done < css.txt
-          echo "== top colours"; grep -oiE '#[0-9a-f]{6}\b' all.css | tr A-F a-f | sort | uniq -c | sort -rn | head -25
-          echo "== rgb"; grep -oiE 'rgba?\([0-9 ,.]+\)' all.css | sort | uniq -c | sort -rn | head -12
-          echo "== logo imgs"; grep -oiE '<img[^>]+(logo)[^>]*>' w.html | head -5
+          curl -sL -A "$UA" https://www.webqlo.com/images/webqlo.png -o logo.png; file logo.png
+          curl -sL -A "$UA" "https://www.webqlo.com/css/app.css" -o app.css; curl -sL -A "$UA" "https://www.webqlo.com/css/home.css" -o home.css; wc -c app.css home.css
+          echo "== css colours"; cat app.css home.css | grep -oiE '#[0-9a-f]{3,6}\b' | tr A-F a-f | sort | uniq -c | sort -rn | head -20
+          pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from collections import Counter
+          im = Image.open("logo.png").convert("RGBA")
+          c = Counter()
+          for r,g,b,a in im.getdata():
+              if a < 200: continue
+              if max(r,g,b) - min(r,g,b) < 25 and (r > 230 or r < 40): continue  # skip white/black
+              c[(r//8*8, g//8*8, b//8*8)] += 1
+          print("LOGO", im.size, [("#%02x%02x%02x" % k, n) for k, n in c.most_common(8)])
+          PY
