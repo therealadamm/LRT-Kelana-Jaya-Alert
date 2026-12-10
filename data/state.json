@@ -35,6 +35,9 @@
    "06:45",
    "07:00",
    "17:45"
+  ],
+  "2026-12-11": [
+   "06:30"
   ]
  },
  "last_level": 0,
@@ -54,6 +57,20 @@
    "top": [
     "Rapid KL notice (5:00pm, 4 hr ago): Crowding notice"
    ]
+  },
+  "2026-12-11T06:30": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0
+   },
+   "top": []
   }
  }
 }
