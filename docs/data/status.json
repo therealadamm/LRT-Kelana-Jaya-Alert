@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-10T21:42:56.402952+08:00",
+ "checked_at": "2026-12-10T23:14:35.728470+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 4 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 6 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 4 hr ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 6 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-96/",
      "source": "Rapid KL",
      "time": "2026-12-10T17:00:00+08:00",
@@ -129,13 +129,14 @@
   {
    "id": "adam",
    "name": "Adam",
+   "company": "Huawei",
    "holidays": "KL",
    "holiday_today": false,
    "level": 0,
    "routes": [
     {
      "id": "klsentral",
-     "name": "KL Sentral",
+     "name": "Menara Shell",
      "level": 0,
      "legs": [
       {
@@ -196,7 +197,7 @@
     },
     {
      "id": "intermark",
-     "name": "Intermark",
+     "name": "Integra Tower",
      "level": 0,
      "legs": [
       {
@@ -269,7 +270,7 @@
     },
     {
      "id": "intermark-mrt",
-     "name": "Intermark via MRT",
+     "name": "Integra Tower via MRT",
      "level": 0,
      "legs": [
       {
@@ -359,6 +360,7 @@
   {
    "id": "firdaus",
    "name": "Firdaus",
+   "company": "WEBQLO",
    "holidays": "Selangor",
    "holiday_today": false,
    "level": 0,
@@ -417,6 +419,6 @@
   "up": 0,
   "down": 0
  },
- "notified": true,
- "slot": "test"
+ "notified": false,
+ "slot": null
 }
