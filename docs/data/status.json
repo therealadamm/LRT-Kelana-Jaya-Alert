@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-10T09:45:06.482719+08:00",
+ "checked_at": "2026-12-10T17:45:32.725342+08:00",
  "level": 1,
  "emoji": "🟡",
  "title": "Some reports",
@@ -15,7 +15,7 @@
    "url": "https://lrtdown.my/line/kjl",
    "ok": true,
    "level": 1,
-   "summary": "No community reports in the past hour · Rapid KL: “Crowding notice” (2 hr ago)"
+   "summary": "No community reports in the past hour · Rapid KL: “Crowding notice” (45 min ago)"
   },
   {
    "name": "Rapid KL (official)",
@@ -37,7 +37,7 @@
    "title": "Rapid KL notice: Crowding notice",
    "url": "https://lrtdown.my/line/kjl",
    "source": "MyRapid Alerts (via LRTDown)",
-   "time": "2026-12-10T07:00:00+08:00",
+   "time": "2026-12-10T17:00:00+08:00",
    "level": 1,
    "stations": []
   }
@@ -49,13 +49,13 @@
   "myrapid_x": "https://x.com/MyRapidKL",
   "myrapid": "https://myrapid.com.my/"
  },
- "next_alert": "2026-12-10T17:45:00+08:00",
+ "next_alert": "2026-12-11T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
   "07:00",
   "17:45"
  ],
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "17:45"
 }
