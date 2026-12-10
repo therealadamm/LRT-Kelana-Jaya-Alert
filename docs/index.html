@@ -153,6 +153,7 @@ async function load(){
     const c = COLORS[st.level];
     const L = st.links;
     const items = (st.items || []).filter(i => i.level >= 1);
+    const info = (st.items || []).filter(i => i.level < 1);
     const route = st.route.hits.length
       ? `<div class="route">🚩 <b>On your route</b> (${esc(st.route.from)} ↔ ${esc(st.route.to)}): ${esc(st.route.hits.join(", "))}</div>` : "";
     const stale = (Date.now() - new Date(st.checked_at)) > 90*60000;
@@ -182,7 +183,13 @@ async function load(){
           <span class="bar"></span>
           <div><div class="t">${esc(i.title)}</div>
           <div class="s">${(i.stations||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}${esc(i.source)} · ${ago(i.time)}</div></div>
-        </a>`).join("") : '<div class="empty">Nothing reported in the last 3 hours. 👍</div>'}</div>
+        </a>`).join("") : '<div class="empty">Nothing happening right now. 👍</div>'}</div>
+      ${info.length ? `<h2>For info (not counted)</h2><div class="list">${info.map(i => `
+        <a class="row" href="${esc(i.url)}" target="_blank" rel="noopener" style="--c:var(--grey)">
+          <span class="bar"></span>
+          <div><div class="t">${esc(i.title)}</div>
+          <div class="s">${(i.stations||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}${esc(i.source)}</div></div>
+        </a>`).join("")}</div>` : ""}
 
       <h2>This week at alert times</h2>
       ${weekGrid(hist, st.alert_slots)}

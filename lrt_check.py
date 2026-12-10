@@ -40,8 +40,10 @@ ROUTE_TO = "Ampang Park"
 # red (a confirmed disruption) on a weekday between 6am and 10pm.
 URGENT_ALERTS_BETWEEN_SLOTS = False
 
-# How far back to look for reports (hours)
-LOOKBACK_HOURS = 3
+# Only reports this fresh can change the colour (minutes before the check).
+# Older ones are still shown, marked as old.
+NOTICE_FRESH_MIN = 30   # Rapid KL notices
+NEWS_FRESH_MIN = 60     # news headlines (they lag a bit)
 # ==========================================================================
 
 MYT = timezone(timedelta(hours=8))
@@ -69,10 +71,12 @@ BAD_WORDS = [
     "delay", "delays", "delayed", "disruption", "disrupted", "breakdown",
     "broke down", "stuck", "stalled", "halted", "suspended", "technical",
     "fault", "signalling", "signaling", "longer waiting", "long wait",
-    "waiting time", "slow", "crowded", "packed", "not moving", "shuttle",
+    "waiting time", "slow", "not moving", "shuttle",
     "gangguan", "lambat", "kelewatan", "rosak", "tergendala", "terhenti",
-    "tersekat", "sesak", "lama tunggu", "tunggu lama", "tak gerak",
+    "tersekat", "lama tunggu", "tunggu lama", "tak gerak",
 ]
+# Peak-hour crowding is routine, so it's shown as info and never turns the alert yellow.
+CROWD_WORDS = ["crowding", "crowded", "packed", "sesak", "kesesakan", "padat"]
 RESTORED_WORDS = [
     "restored", "resumed", "back to normal", "normal service", "pulih",
     "seperti biasa", "sediakala", "beroperasi semula",
@@ -80,7 +84,7 @@ RESTORED_WORDS = [
 
 LINKS = {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
-    "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&filter=recent",
+    "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
     "lrtdown": "https://lrtdown.my/line/kjl",
     "myrapid_x": "https://x.com/MyRapidKL",
     "myrapid": "https://myrapid.com.my/",
@@ -184,11 +188,12 @@ def src_lrtdown(now):
     out = {"name": "LRTDown.my", "url": LINKS["lrtdown"], "ok": False,
            "level": 0, "summary": "", "items": []}
     try:
-        text = html_to_text(fetch(LINKS["lrtdown"], accept="text/html"))
+        raw = fetch(LINKS["lrtdown"], accept="text/html")
     except Exception as e:
         out["summary"] = f"Couldn't reach ({type(e).__name__})"
         return out
 
+    text = html_to_text(raw)
     flat = re.sub(r"\s+", " ", text)
     m = re.search(r"(\d+)\s+independent community signals?\s+in the past hour", flat, re.I)
     m2 = re.search(r"rolling hour:?\s*(\d+)\s+unique devices?", flat, re.I)
@@ -200,11 +205,10 @@ def src_lrtdown(now):
     signals = int(m.group(1)) if m else 0
     devices = int(m2.group(1)) if m2 else 0
     count = max(signals, devices)
-    quiet = re.search(r"No problems reported|Good to travel", flat, re.I) is not None
 
     if count >= 5:
         out["level"] = 2
-    elif count >= 2 or (count >= 1 and not quiet):
+    elif count >= 2:  # one lone report is too often noise
         out["level"] = 1
     out["summary"] = (
         f"{count} community report{'s' if count != 1 else ''} in the past hour"
@@ -230,16 +234,34 @@ def src_lrtdown(now):
         except ValueError:
             dt = None
         notice = n.group(3).strip()[:200]
-        fresh = dt and (now - dt) <= timedelta(hours=LOOKBACK_HOURS + 3)
-        if fresh:
-            lvl = 0 if has_any(notice, RESTORED_WORDS) else (2 if has_any(notice, BAD_WORDS) else 1)
+        # The statement itself lives on Rapid KL's site; link there, not to LRTDown.
+        link = re.search(r'href="(https://(?:www\.)?myrapid\.com\.my/[^"]+)"[^>]*>[^<]*(?:statement|kenyataan)', raw, re.I) \
+            or re.search(r'href="(https://(?:www\.)?myrapid\.com\.my/(?!wp-|bus-train)[^"]+)"', raw)
+        url = link.group(1) if link else LINKS["lrtdown"]
+        # station names in the link come after "stesen" (e.g. ...-stesen-kerinchi-bangsar-...)
+        slug = url.replace("-", " ").split(" stesen ", 1)
+        stations = stations_in(notice + (" station " + slug[1] if len(slug) > 1 else ""))
+        age_min = (now - dt).total_seconds() / 60 if dt else 9999
+        if has_any(notice, RESTORED_WORDS):
+            lvl, kind = 0, "restored"
+        elif has_any(notice, CROWD_WORDS):
+            lvl, kind = 0, "crowding (routine)"
+        elif has_any(notice, BAD_WORDS):
+            lvl, kind = 2, "problem"
+        else:
+            lvl, kind = 0, "info"
+        fresh = age_min <= NOTICE_FRESH_MIN
+        if not fresh:
+            lvl = 0
+        if age_min <= 12 * 60:
+            label = f"Rapid KL notice ({dt.strftime('%-I:%M%p').lower()}, {ago(dt, now)}): {notice}"
             out["items"].append({
-                "title": f"Rapid KL notice: {notice}", "url": LINKS["lrtdown"],
-                "source": "MyRapid Alerts (via LRTDown)", "time": dt.isoformat(),
-                "level": lvl, "stations": stations_in(notice),
+                "title": label, "url": url, "source": "Rapid KL",
+                "time": dt.isoformat(), "level": lvl, "stations": stations,
             })
             out["level"] = max(out["level"], lvl)
-            out["summary"] += f" · Rapid KL: “{notice}” ({ago(dt, now)})"
+            note = "" if fresh and lvl else " (not counted: " + ("old" if not fresh else kind) + ")"
+            out["summary"] += f" · Rapid KL: “{notice}” {ago(dt, now)}{note}"
     return out
 
 
@@ -317,7 +339,7 @@ def src_google_news(now):
             title = html.unescape(it.findtext("title") or "")
             key = title.lower()[:60]
             dt = parse_rss_date(it.findtext("pubDate") or "")
-            if key in seen or not dt or now - dt > timedelta(hours=LOOKBACK_HOURS) or not mentions_line(title):
+            if key in seen or not dt or now - dt > timedelta(minutes=NEWS_FRESH_MIN) or not mentions_line(title):
                 continue
             seen.add(key)
             if has_any(title, RESTORED_WORDS):
@@ -338,61 +360,7 @@ def src_google_news(now):
     bad = [i for i in out["items"] if i["level"] >= 1]
     out["level"] = 2 if len(bad) >= 3 else 1 if bad else 0
     out["summary"] = (f"{len(bad)} news report{'s' if len(bad) != 1 else ''} about problems "
-                      f"in the past {LOOKBACK_HOURS} hrs") if bad else f"Nothing in the past {LOOKBACK_HOURS} hrs"
-    return out
-
-
-def src_reddit(now):
-    out = {"name": "Reddit", "url": "https://www.reddit.com/r/malaysia/search/?q=kelana%20jaya&sort=new",
-           "ok": False, "level": 0, "summary": "", "items": []}
-    q = "r/malaysia+kualalumpur+malaysians/search{ext}?q=kelana%20jaya%20OR%20lrt&restrict_sr=on&sort=new&t=day&limit=25"
-    posts, last_err = None, None
-    for host in ("https://www.reddit.com/", "https://old.reddit.com/"):
-        try:
-            data = json.loads(fetch(host + q.format(ext=".json"), accept="application/json"))
-            posts = [c.get("data", {}) for c in data.get("data", {}).get("children", [])]
-            break
-        except Exception as e:
-            last_err = e
-            print(f"  [debug] reddit json {host}: {e!r}"[:160])
-    if posts is None:
-        try:  # RSS/Atom fallback
-            root = ET.fromstring(fetch("https://www.reddit.com/" + q.format(ext=".rss"), accept="application/atom+xml"))
-            ns = {"a": "http://www.w3.org/2005/Atom"}
-            posts = []
-            for en in root.findall("a:entry", ns):
-                upd = en.findtext("a:updated", "", ns) or en.findtext("a:published", "", ns)
-                link = en.find("a:link", ns)
-                cat = en.find("a:category", ns)
-                posts.append({
-                    "title": en.findtext("a:title", "", ns),
-                    "selftext": html_to_text(en.findtext("a:content", "", ns))[:500],
-                    "created_utc": datetime.fromisoformat(upd).timestamp() if upd else 0,
-                    "url_full": link.get("href") if link is not None else "",
-                    "subreddit": cat.get("term") if cat is not None else "",
-                })
-        except Exception as e:
-            print(f"  [debug] reddit rss: {e!r}"[:160])
-            out["summary"] = f"Couldn't reach ({type(last_err or e).__name__})"
-            return out
-    out["ok"] = True
-    for p in posts:
-        title = p.get("title", "")
-        body = p.get("selftext", "")[:500]
-        dt = datetime.fromtimestamp(p.get("created_utc", 0), tz=timezone.utc).astimezone(MYT)
-        if now - dt > timedelta(hours=LOOKBACK_HOURS):
-            continue
-        full = f"{title} {body}"
-        if not (mentions_line(full) or re.search(r"\blrt\b", full, re.I)) or not has_any(full, BAD_WORDS):
-            continue
-        out["items"].append({
-            "title": title, "url": p.get("url_full") or "https://www.reddit.com" + p.get("permalink", ""),
-            "source": "r/" + p.get("subreddit", ""), "time": dt.isoformat(),
-            "level": 1, "stations": stations_in(full),
-        })
-    out["level"] = 1 if out["items"] else 0
-    out["summary"] = (f"{len(out['items'])} post{'s' if len(out['items']) != 1 else ''} about problems"
-                      if out["items"] else f"Nothing in the past {LOOKBACK_HOURS} hrs")
+                      f"in the past {NEWS_FRESH_MIN} min") if bad else f"Nothing in the past {NEWS_FRESH_MIN} min"
     return out
 
 
