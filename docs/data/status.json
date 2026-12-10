@@ -1,59 +1,410 @@
 {
- "checked_at": "2026-12-10T20:59:30.583001+08:00",
- "level": 0,
- "emoji": "🟢",
- "title": "Looks normal",
- "advice": "No reports of problems right now.",
- "route": {
-  "from": "Alam Megah",
-  "to": "Ampang Park",
-  "hits": []
- },
- "sources": [
-  {
-   "name": "LRTDown.my",
-   "url": "https://lrtdown.my/line/kjl",
-   "ok": true,
+ "checked_at": "2026-12-10T21:42:56.402952+08:00",
+ "lines": {
+  "kjl": {
+   "id": "kjl",
+   "name": "Kelana Jaya Line",
+   "short": "Kelana Jaya",
+   "color": "#D50032",
    "level": 0,
-   "summary": "No community reports in the past hour · Rapid KL: “Crowding notice” 3 hr ago (not counted: old)"
+   "sources": [
+    {
+     "name": "LRTDown.my",
+     "url": "https://lrtdown.my/line/kjl",
+     "ok": true,
+     "level": 0,
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 4 hr ago (not counted: old)"
+    },
+    {
+     "name": "Rapid KL (official)",
+     "url": "https://myrapid.com.my/",
+     "ok": true,
+     "level": 0,
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+    },
+    {
+     "name": "News (Google News)",
+     "url": "https://news.google.com/search?q=%22Kelana%20Jaya%22%20LRT",
+     "ok": true,
+     "level": 0,
+     "summary": "Nothing in the past 60 min"
+    }
+   ],
+   "items": [
+    {
+     "title": "Rapid KL notice (5:00pm, 4 hr ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-96/",
+     "source": "Rapid KL",
+     "time": "2026-12-10T17:00:00+08:00",
+     "level": 0,
+     "stations": [
+      "KL Sentral",
+      "Bangsar",
+      "Abdullah Hukum",
+      "Kerinchi"
+     ],
+     "line": "kjl"
+    }
+   ],
+   "links": {
+    "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
+    "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
+    "lrtdown": "https://lrtdown.my/line/kjl"
+   }
   },
-  {
-   "name": "Rapid KL (official)",
-   "url": "https://myrapid.com.my/",
-   "ok": true,
+  "spl": {
+   "id": "spl",
+   "name": "Sri Petaling Line",
+   "short": "Sri Petaling",
+   "color": "#76232F",
    "level": 0,
-   "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+   "sources": [
+    {
+     "name": "LRTDown.my",
+     "url": "https://lrtdown.my/line/spl",
+     "ok": true,
+     "level": 0,
+     "summary": "No rider reports in the past hour"
+    },
+    {
+     "name": "Rapid KL (official)",
+     "url": "https://myrapid.com.my/",
+     "ok": true,
+     "level": 0,
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+    },
+    {
+     "name": "News (Google News)",
+     "url": "https://news.google.com/search?q=%22LRT%20Sri%20Petaling%22",
+     "ok": true,
+     "level": 0,
+     "summary": "Nothing in the past 60 min"
+    }
+   ],
+   "items": [],
+   "links": {
+    "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
+    "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
+    "lrtdown": "https://lrtdown.my/line/spl"
+   }
   },
-  {
-   "name": "News (Google News)",
-   "url": "https://news.google.com/search?q=lrt%20kelana%20jaya",
-   "ok": true,
+  "pyl": {
+   "id": "pyl",
+   "name": "MRT Putrajaya Line",
+   "short": "Putrajaya",
+   "color": "#FFCD00",
    "level": 0,
-   "summary": "Nothing in the past 60 min"
+   "sources": [
+    {
+     "name": "LRTDown.my",
+     "url": "https://lrtdown.my/line/pyl",
+     "ok": true,
+     "level": 0,
+     "summary": "No rider reports in the past hour"
+    },
+    {
+     "name": "Rapid KL (official)",
+     "url": "https://myrapid.com.my/",
+     "ok": true,
+     "level": 0,
+     "summary": "Line status: Normal Service"
+    },
+    {
+     "name": "News (Google News)",
+     "url": "https://news.google.com/search?q=%22MRT%20Putrajaya%22",
+     "ok": true,
+     "level": 0,
+     "summary": "Nothing in the past 60 min"
+    }
+   ],
+   "items": [],
+   "links": {
+    "x": "https://x.com/search?q=%22mrt%20putrajaya%22%20OR%20%22putrajaya%20line%22&f=live",
+    "threads": "https://www.threads.com/search?q=mrt%20putrajaya&serp_type=default&filter=recent",
+    "lrtdown": "https://lrtdown.my/line/pyl"
+   }
   }
- ],
- "items": [
+ },
+ "people": [
   {
-   "title": "Rapid KL notice (5:00pm, 3 hr ago): Crowding notice",
-   "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-96/",
-   "source": "Rapid KL",
-   "time": "2026-12-10T17:00:00+08:00",
+   "id": "adam",
+   "name": "Adam",
+   "holidays": "KL",
+   "holiday_today": false,
    "level": 0,
-   "stations": [
-    "KL Sentral",
-    "Bangsar",
-    "Abdullah Hukum",
-    "Kerinchi"
+   "routes": [
+    {
+     "id": "klsentral",
+     "name": "KL Sentral",
+     "level": 0,
+     "legs": [
+      {
+       "line": "kjl",
+       "from": "Alam Megah",
+       "to": "KL Sentral",
+       "stations": [
+        "Alam Megah",
+        "USJ 21",
+        "Wawasan",
+        "Taipan",
+        "USJ 7",
+        "SS 18",
+        "SS 15",
+        "Subang Jaya",
+        "Glenmarie",
+        "Ara Damansara",
+        "Lembah Subang",
+        "Kelana Jaya",
+        "Taman Bahagia",
+        "Taman Paramount",
+        "Asia Jaya",
+        "Taman Jaya",
+        "Universiti",
+        "Kerinchi",
+        "Abdullah Hukum",
+        "Bangsar",
+        "KL Sentral"
+       ],
+       "codes": [
+        "KJ35",
+        "KJ34",
+        "KJ33",
+        "KJ32",
+        "KJ31",
+        "KJ30",
+        "KJ29",
+        "KJ28",
+        "KJ27",
+        "KJ26",
+        "KJ25",
+        "KJ24",
+        "KJ23",
+        "KJ22",
+        "KJ21",
+        "KJ20",
+        "KJ19",
+        "KJ18",
+        "KJ17",
+        "KJ16",
+        "KJ15"
+       ]
+      }
+     ],
+     "hits": [],
+     "note": "",
+     "summary": "Alam Megah → KL Sentral"
+    },
+    {
+     "id": "intermark",
+     "name": "Intermark",
+     "level": 0,
+     "legs": [
+      {
+       "line": "kjl",
+       "from": "Alam Megah",
+       "to": "Ampang Park",
+       "stations": [
+        "Alam Megah",
+        "USJ 21",
+        "Wawasan",
+        "Taipan",
+        "USJ 7",
+        "SS 18",
+        "SS 15",
+        "Subang Jaya",
+        "Glenmarie",
+        "Ara Damansara",
+        "Lembah Subang",
+        "Kelana Jaya",
+        "Taman Bahagia",
+        "Taman Paramount",
+        "Asia Jaya",
+        "Taman Jaya",
+        "Universiti",
+        "Kerinchi",
+        "Abdullah Hukum",
+        "Bangsar",
+        "KL Sentral",
+        "Pasar Seni",
+        "Masjid Jamek",
+        "Dang Wangi",
+        "Kampung Baru",
+        "KLCC",
+        "Ampang Park"
+       ],
+       "codes": [
+        "KJ35",
+        "KJ34",
+        "KJ33",
+        "KJ32",
+        "KJ31",
+        "KJ30",
+        "KJ29",
+        "KJ28",
+        "KJ27",
+        "KJ26",
+        "KJ25",
+        "KJ24",
+        "KJ23",
+        "KJ22",
+        "KJ21",
+        "KJ20",
+        "KJ19",
+        "KJ18",
+        "KJ17",
+        "KJ16",
+        "KJ15",
+        "KJ14",
+        "KJ13",
+        "KJ12",
+        "KJ11",
+        "KJ10",
+        "KJ9"
+       ]
+      }
+     ],
+     "hits": [],
+     "note": "",
+     "summary": "Alam Megah → Ampang Park"
+    },
+    {
+     "id": "intermark-mrt",
+     "name": "Intermark via MRT",
+     "level": 0,
+     "legs": [
+      {
+       "line": "kjl",
+       "from": "Alam Megah",
+       "to": "Putra Heights",
+       "stations": [
+        "Alam Megah",
+        "Subang Alam",
+        "Putra Heights"
+       ],
+       "codes": [
+        "KJ35",
+        "KJ36",
+        "KJ37"
+       ]
+      },
+      {
+       "line": "spl",
+       "from": "Putra Heights",
+       "to": "Sungai Besi",
+       "stations": [
+        "Putra Heights",
+        "Puchong Prima",
+        "Puchong Perdana",
+        "Bandar Puteri",
+        "Taman Perindustrian Puchong",
+        "Pusat Bandar Puchong",
+        "IOI Puchong Jaya",
+        "Kinrara BK5",
+        "Alam Sutera",
+        "Muhibbah",
+        "Awan Besar",
+        "Sri Petaling",
+        "Bukit Jalil",
+        "Sungai Besi"
+       ],
+       "codes": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "line": "pyl",
+       "from": "Sungai Besi",
+       "to": "Ampang Park",
+       "stations": [
+        "Sungai Besi",
+        "Taman Naga Emas",
+        "Kuchai",
+        "Chan Sow Lin",
+        "Tun Razak Exchange",
+        "Conlay",
+        "Persiaran KLCC",
+        "Ampang Park"
+       ],
+       "codes": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ],
+     "hits": [],
+     "note": "",
+     "summary": "Alam Megah → Ampang Park"
+    }
+   ]
+  },
+  {
+   "id": "firdaus",
+   "name": "Firdaus",
+   "holidays": "Selangor",
+   "holiday_today": false,
+   "level": 0,
+   "routes": [
+    {
+     "id": "ara",
+     "name": "Ara Damansara",
+     "level": 0,
+     "legs": [
+      {
+       "line": "kjl",
+       "from": "Alam Megah",
+       "to": "Ara Damansara",
+       "stations": [
+        "Alam Megah",
+        "USJ 21",
+        "Wawasan",
+        "Taipan",
+        "USJ 7",
+        "SS 18",
+        "SS 15",
+        "Subang Jaya",
+        "Glenmarie",
+        "Ara Damansara"
+       ],
+       "codes": [
+        "KJ35",
+        "KJ34",
+        "KJ33",
+        "KJ32",
+        "KJ31",
+        "KJ30",
+        "KJ29",
+        "KJ28",
+        "KJ27",
+        "KJ26"
+       ]
+      }
+     ],
+     "hits": [],
+     "note": "",
+     "summary": "Alam Megah → Ara Damansara"
+    }
    ]
   }
  ],
- "links": {
-  "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
-  "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
-  "lrtdown": "https://lrtdown.my/line/kjl",
-  "myrapid_x": "https://x.com/MyRapidKL",
-  "myrapid": "https://myrapid.com.my/"
- },
  "next_alert": "2026-12-11T06:30:00+08:00",
  "alert_slots": [
   "06:30",
@@ -61,6 +412,11 @@
   "07:00",
   "17:45"
  ],
- "notified": false,
- "slot": null
+ "myrapid_x": "https://x.com/MyRapidKL",
+ "feedback": {
+  "up": 0,
+  "down": 0
+ },
+ "notified": true,
+ "slot": "test"
 }
