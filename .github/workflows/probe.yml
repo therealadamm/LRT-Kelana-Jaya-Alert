@@ -1,0 +1,16 @@
+name: probe (temporary)
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/130.0 Safari/537.36"
+          curl -sL -A "$UA" https://www.webqlo.com/ -o w.html; wc -c w.html
+          grep -oE '<meta[^>]+(theme-color|og:image)[^>]*>' w.html | head
+          grep -oE 'href="[^"]+\.css[^"]*"' w.html | head -15 | sed 's/href="//;s/"$//' > css.txt; cat css.txt
+          : > all.css; cat w.html >> all.css
+          while read u; do case "$u" in http*) ;; //*) u="https:$u";; *) u="https://www.webqlo.com/${u#/}";; esac; curl -sL -A "$UA" "$u" >> all.css; done < css.txt
+          echo "== top colours"; grep -oiE '#[0-9a-f]{6}\b' all.css | tr A-F a-f | sort | uniq -c | sort -rn | head -25
+          echo "== rgb"; grep -oiE 'rgba?\([0-9 ,.]+\)' all.css | sort | uniq -c | sort -rn | head -12
+          echo "== logo imgs"; grep -oiE '<img[^>]+(logo)[^>]*>' w.html | head -5
