@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-10T17:45:32.725342+08:00",
+ "checked_at": "2026-12-10T18:22:58.291631+08:00",
  "level": 1,
  "emoji": "🟡",
  "title": "Some reports",
@@ -15,7 +15,7 @@
    "url": "https://lrtdown.my/line/kjl",
    "ok": true,
    "level": 1,
-   "summary": "No community reports in the past hour · Rapid KL: “Crowding notice” (45 min ago)"
+   "summary": "No community reports in the past hour · Rapid KL: “Crowding notice” (1 hr ago)"
   },
   {
    "name": "Rapid KL (official)",
@@ -56,6 +56,6 @@
   "07:00",
   "17:45"
  ],
- "notified": true,
- "slot": "17:45"
+ "notified": false,
+ "slot": null
 }
