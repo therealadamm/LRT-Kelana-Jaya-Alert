@@ -16,7 +16,8 @@
 <link rel="icon" href="icon-192.png">
 <script>
   // Apply the saved theme before first paint so there's no flash
-  try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    document.documentElement.dataset.person = localStorage.getItem("person") || "adam"; } catch (e) {}
 </script>
 <style>
   :root {
@@ -48,12 +49,34 @@
     color-scheme: dark;
   }
 
+  /* Each person gets their company's colour. Huawei red; WEBQLO indigo on navy */
+  :root, [data-person="adam"] { --acc: #cf0a2c; --acc-2: #8a061d; --acc-ink: #b00925; --tint: rgba(207, 10, 44, 0.16); }
+  [data-person="firdaus"] { --acc: #574ce3; --acc-2: #262a5a; --acc-ink: #4a40d0; --tint: rgba(87, 76, 227, 0.16); }
+  :root { --glass: rgba(255, 255, 255, 0.72); --rim: rgba(255, 255, 255, 0.9); --lift: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.16); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --glass: rgba(28, 28, 30, 0.62); --rim: rgba(255, 255, 255, 0.07); --lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -12px rgba(0, 0, 0, 0.7); }
+    :root:not([data-theme="light"])[data-person="adam"] { --acc-ink: #ff5a6e; --tint: rgba(207, 10, 44, 0.32); }
+    :root:not([data-theme="light"])[data-person="firdaus"] { --acc-ink: #90a5e8; --tint: rgba(87, 76, 227, 0.34); }
+  }
+  :root[data-theme="dark"] { --glass: rgba(28, 28, 30, 0.62); --rim: rgba(255, 255, 255, 0.07); --lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -12px rgba(0, 0, 0, 0.7); }
+  :root[data-theme="dark"][data-person="adam"] { --acc-ink: #ff5a6e; --tint: rgba(207, 10, 44, 0.32); }
+  :root[data-theme="dark"][data-person="firdaus"] { --acc-ink: #90a5e8; --tint: rgba(87, 76, 227, 0.34); }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; background: var(--bg); transition: background-color 200ms ease; }
   body { font: 100%/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
   a { color: inherit; text-decoration: none; }
   button, a { touch-action: manipulation; font: inherit; color: inherit; }
   button, .row, .seg button, summary, .pill { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+  /* Tinted wash behind the glass; one layer per person so switching crossfades */
+  .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg); }
+  .backdrop i { position: absolute; inset: 0; opacity: 0; transition: opacity 400ms var(--ease-out);
+    background: radial-gradient(140% 55% at 50% -8%, var(--t) 0%, transparent 70%), radial-gradient(90% 40% at 100% 30%, var(--t2) 0%, transparent 70%); }
+  .backdrop .adam { --t: rgba(207, 10, 44, 0.22); --t2: rgba(207, 10, 44, 0.08); }
+  .backdrop .firdaus { --t: rgba(87, 76, 227, 0.24); --t2: rgba(144, 165, 232, 0.12); }
+  [data-person="adam"] .backdrop .adam, [data-person="firdaus"] .backdrop .firdaus { opacity: 1; }
+  html { background: var(--bg); }
 
   .page { max-width: 560px; margin: 0 auto; padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 
@@ -82,17 +105,44 @@
 
   header.title { padding: 4px 4px 16px; }
   .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 15px; }
-  .code { font: 600 12px/1 var(--mono); padding: 4px 6px; border-radius: 6px; background: var(--brand); color: #fff; }
+  .company { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+    padding: 5px 10px 5px 8px; border-radius: 999px; color: var(--acc-ink); background: color-mix(in srgb, var(--acc) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 22%, transparent); transition: color 300ms ease, background-color 300ms ease; }
+  .company i { width: 8px; height: 8px; border-radius: 4px; background: var(--acc); }
   h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin-top: 6px; }
 
   .seg { display: flex; padding: 2px; border-radius: 10px; background: var(--surface-2); margin-bottom: 16px; }
   .seg button { flex: 1; border: 0; background: transparent; padding: 7px 8px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text-2); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
-  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 1px var(--hairline); }
+  .seg { background: color-mix(in srgb, var(--surface-2) 80%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--acc-ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 1px var(--hairline); }
 
-  .card { background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: 0 0 0 1px var(--hairline); }
+  .card, .list, .week {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: inset 0 1px 0 var(--rim), 0 0 0 1px var(--hairline), var(--lift);
+  }
+  .card { border-radius: 20px; padding: 20px; }
+  @media (prefers-reduced-transparency: reduce) { .card, .list, .week { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+  /* The one rich moment: the summary card in the person's company colour */
+  .summary {
+    position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(155deg, var(--acc) 0%, var(--acc-2) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.06), var(--lift);
+  }
+  .summary::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%); }
+  .summary > * { position: relative; }
+  .chip-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94); color: #1d1d1f; font-size: 13px; font-weight: 600; }
+  .chip-status i { width: 8px; height: 8px; border-radius: 4px; background: var(--c); }
+  .summary h2 { margin-top: 12px; font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; color: #fff; }
+  .summary .advice { color: rgba(255, 255, 255, 0.88); }
+  .summary .meta { color: rgba(255, 255, 255, 0.72); }
+  .summary .meta b { color: #fff; }
+  .summary .stale { color: #fff; }
   .status-head { display: flex; align-items: center; gap: 10px; }
   .dot { width: 10px; height: 10px; border-radius: 5px; background: var(--c); box-shadow: 0 0 0 4px var(--c-soft); flex: none; }
-  .summary h2 { font-size: 24px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; color: var(--c); }
   .summary .advice { margin-top: 8px; font-size: 16px; max-width: 40ch; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; font-size: 13px; color: var(--text-2); }
   .meta b { font-weight: 500; color: var(--text); }
@@ -106,7 +156,7 @@
   .route-sub { font-size: 13px; color: var(--text-2); margin-top: 2px; }
   .strip { position: relative; height: 36px; margin-top: 12px; }
   .strip svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .strip i { position: absolute; top: 18px; border-radius: 50%; background: var(--surface); transform: translate(-50%, -50%); }
+  .strip i { position: absolute; top: 18px; border-radius: 50%; background: var(--surface-solid, var(--surface)); transform: translate(-50%, -50%); }
   .route-ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--text-2); }
   .route-ends span:last-child { text-align: right; }
   .route-ends em { font: 500 11px/1 var(--mono); font-style: normal; color: var(--text-3); margin-left: 4px; }
@@ -118,7 +168,7 @@
   h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin: 32px 4px 10px; }
   h3 small { font-size: 13px; font-weight: 400; color: var(--text-2); margin-left: 6px; letter-spacing: 0; }
 
-  .list { background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--hairline); }
+  .list { border-radius: 16px; overflow: hidden; }
   .row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; position: relative; transition: background-color 160ms ease; }
   .row + .row::before, details + details::before, details + .row::before, .row + details::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 1px solid var(--hairline); }
   a.row:active, summary:active { background: var(--surface-2); }
@@ -145,7 +195,7 @@
   .pill { font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); transition: transform 160ms var(--ease-out); }
   .pill:active { transform: scale(0.96); }
 
-  .week { background: var(--surface); border-radius: 16px; padding: 16px; box-shadow: 0 0 0 1px var(--hairline); }
+  .week { border-radius: 16px; padding: 16px; }
   .wk { display: grid; grid-template-columns: 56px repeat(4, 1fr); gap: 6px; align-items: center; }
   .wk + .wk { margin-top: 6px; }
   .wk.head { font: 500 11px/1 var(--mono); color: var(--text-3); text-align: center; margin-bottom: 4px; }
@@ -164,24 +214,19 @@
   footer { margin-top: 32px; padding: 0 4px; font-size: 12px; line-height: 1.5; color: var(--text-3); }
   .err { padding: 20px; border-radius: 16px; background: var(--surface); color: var(--text-2); box-shadow: 0 0 0 1px var(--hairline); }
 
-  /* One entrance on first load; switching person or refreshing doesn't replay it */
-  .enter > * { animation: rise 320ms var(--ease-out) both; }
-  .enter > :nth-child(1) { animation-delay: 0ms; }
-  .enter > :nth-child(2) { animation-delay: 40ms; }
-  .enter > :nth-child(n+3) { animation-delay: 70ms; }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  /* No entrance animation: this screen is opened many times a day, and fading glass layers
+     in breaks their blur on some browsers. */
   @media (prefers-reduced-motion: reduce) {
-    .enter > * { animation: fade 200ms ease both; animation-delay: 0ms !important; }
-    @keyframes fade { from { opacity: 0; } }
     .icon-btn.loading svg { animation: none; opacity: 0.5; }
   }
   @media (hover: hover) and (pointer: fine) {
     a.row:hover, summary:hover, .pill:hover, .icon-btn:hover { background: var(--surface-2); }
   }
-  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 8px; }
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"><i class="adam"></i><i class="firdaus"></i></div>
 <div class="page">
   <div class="bar" id="bar">
     <span class="bar-title" id="bartitle">Routes</span>
@@ -192,7 +237,7 @@
   </div>
 
   <header class="title">
-    <div class="eyebrow"><span class="code">KJ</span> Klang Valley rail</div>
+    <div class="eyebrow" id="eyebrow">Klang Valley rail</div>
     <h1 id="title">Routes</h1>
   </header>
 
@@ -333,7 +378,7 @@ const itemRow = (i, lines, info) => `
   </a>`;
 
 /* ---------- page ---------- */
-let first = true, data = null, hist = [], pid = store.get("person");
+let data = null, hist = [], pid = store.get("person");
 
 function render() {
   const st = data, people = st.people;
@@ -342,6 +387,8 @@ function render() {
   const lines = st.lines;
   const mine = [...new Set(p.routes.flatMap(r => r.legs.map(l => l.line)))];
 
+  document.documentElement.dataset.person = p.id;
+  document.getElementById("eyebrow").innerHTML = p.company ? `<span class="company"><i></i>${esc(p.company)}</span>` : "Klang Valley rail";
   document.getElementById("people").innerHTML = people.map(x =>
     `<button aria-pressed="${x.id === pid}" data-id="${x.id}">${esc(x.name)}</button>`).join("");
   const t = `${p.name}'s routes`;
@@ -357,9 +404,10 @@ function render() {
   const items = mine.flatMap(l => lines[l].items).sort((a, b) => b.time.localeCompare(a.time));
   const problems = items.filter(i => i.level >= 1), info = items.filter(i => i.level < 1);
 
-  document.getElementById("app").innerHTML = `<div class="${first ? "enter" : ""}">
+  document.getElementById("app").innerHTML = `<div>
     <section class="card summary" style="${style(lvl)}">
-      <div class="status-head"><span class="dot"></span><h2>${title}</h2></div>
+      <span class="chip-status"><i></i>${LEVEL[lvl].word}</span>
+      <h2>${title}</h2>
       <p class="advice">${esc(advice)}</p>
       <div class="meta">
         <span class="${stale ? "stale" : ""}">Checked <b id="checked">${ago(st.checked_at)}</b>${stale ? " · may be out of date" : ""}</span>
@@ -398,7 +446,6 @@ function render() {
       <div class="card fb"><div><b>${st.feedback.up}</b>Marked right</div><div><b>${st.feedback.down}</b>Marked wrong</div></div>` : ""}
     </div>
   </div>`;
-  first = false;
 }
 
 document.getElementById("people").addEventListener("click", e => {

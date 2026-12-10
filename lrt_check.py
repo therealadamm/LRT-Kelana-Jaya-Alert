@@ -30,16 +30,16 @@ ALERT_SLOTS = [(6, 30, 15), (6, 45, 15), (7, 0, 30), (17, 45, 45)]
 # TELEGRAM_CHAT_ID secret). "holidays" is where they work: "KL" or "Selangor".
 # Each leg is (line, from station, to station), spelled as in LINES below.
 PEOPLE = [
-    {"id": "adam", "name": "Adam", "holidays": "KL", "telegram": True, "routes": [
-        {"id": "klsentral", "name": "KL Sentral", "legs": [("kjl", "Alam Megah", "KL Sentral")]},
-        {"id": "intermark", "name": "Intermark", "legs": [("kjl", "Alam Megah", "Ampang Park")]},
-        {"id": "intermark-mrt", "name": "Intermark via MRT", "legs": [
+    {"id": "adam", "name": "Adam", "company": "Huawei", "holidays": "KL", "telegram": True, "routes": [
+        {"id": "klsentral", "name": "Menara Shell", "legs": [("kjl", "Alam Megah", "KL Sentral")]},
+        {"id": "intermark", "name": "Integra Tower", "legs": [("kjl", "Alam Megah", "Ampang Park")]},
+        {"id": "intermark-mrt", "name": "Integra Tower via MRT", "legs": [
             ("kjl", "Alam Megah", "Putra Heights"),
             ("spl", "Putra Heights", "Sungai Besi"),
             ("pyl", "Sungai Besi", "Ampang Park"),
         ]},
     ]},
-    {"id": "firdaus", "name": "Firdaus", "holidays": "Selangor", "telegram": False, "routes": [
+    {"id": "firdaus", "name": "Firdaus", "company": "WEBQLO", "holidays": "Selangor", "telegram": False, "routes": [
         {"id": "ara", "name": "Ara Damansara", "legs": [("kjl", "Alam Megah", "Ara Damansara")]},
     ]},
 ]
@@ -581,7 +581,7 @@ def main():
     people = []
     for p in PEOPLE:
         routes = [assess_route(r, lines) for r in p["routes"]]
-        people.append({"id": p["id"], "name": p["name"], "holidays": p["holidays"],
+        people.append({"id": p["id"], "name": p["name"], "company": p.get("company", ""), "holidays": p["holidays"],
                        "holiday_today": now.strftime("%Y-%m-%d") in HOLIDAYS.get(p["holidays"], []),
                        "level": max(r["level"] for r in routes), "routes": routes})
 
