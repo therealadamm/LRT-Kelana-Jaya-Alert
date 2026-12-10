@@ -1,1 +1,40 @@
-[]
+[
+ {
+  "alert": "2026-12-11T06:30",
+  "vote": "up",
+  "tapped_at": "2026-12-11T07:00:44.999048+08:00",
+  "snapshot": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0
+   },
+   "top": []
+  }
+ },
+ {
+  "alert": "2026-12-11T06:45",
+  "vote": "up",
+  "tapped_at": "2026-12-11T07:00:46.041593+08:00",
+  "snapshot": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0
+   },
+   "top": []
+  }
+ }
+]

@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-11T06:45:29.513997+08:00",
+ "checked_at": "2026-12-11T07:00:44.588723+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -392,7 +392,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-11T07:00:00+08:00",
+ "next_alert": "2026-12-11T17:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -401,9 +401,9 @@
  ],
  "myrapid_x": "https://x.com/MyRapidKL",
  "feedback": {
-  "up": 0,
+  "up": 2,
   "down": 0
  },
  "notified": true,
- "slot": "06:45"
+ "slot": "07:00"
 }
