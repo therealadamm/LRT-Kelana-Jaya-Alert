@@ -4,211 +4,412 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KJ Line</title>
-<meta name="theme-color" content="#0e1116">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="KJ Line">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-  :root{
-    --bg:#0e1116; --card:#171b22; --card2:#1e232c; --line:#2a303b;
-    --text:#e9edf2; --muted:#8b95a5; --kj:#d50032;
-    --green:#2fbf71; --amber:#f2b33d; --red:#ff4d5e; --grey:#6b7280;
+  :root {
+    --bg: #f5f5f7; --surface: #ffffff; --surface-2: #f0f0f2;
+    --text: #1d1d1f; --text-2: #6e6e73; --text-3: #8e8e93;
+    --hairline: rgba(0, 0, 0, 0.08);
+    --line: #d50032;                 /* Kelana Jaya line colour */
+    --ok: #248a3d; --warn: #b25000; --bad: #d70015; --none: #8e8e93;
+    --ok-soft: rgba(36, 138, 61, 0.12); --warn-soft: rgba(178, 80, 0, 0.12); --bad-soft: rgba(215, 0, 21, 0.10);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-  body{padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px);max-width:560px;margin:0 auto}
-  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
-  .pill{background:var(--kj);color:#fff;font-weight:800;font-size:13px;padding:4px 9px;border-radius:7px}
-  .refresh{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px}
-  .hero{border-radius:20px;padding:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;opacity:.16;background:radial-gradient(120% 90% at 0% 0%,var(--c) 0%,transparent 60%)}
-  .hero > *{position:relative}
-  .status{display:flex;align-items:center;gap:12px}
-  .dot{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
-  .level-2 .dot{animation:pulse 1.4s infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--c) 8%,transparent)}}
-  .status h1{font-size:28px;line-height:1.1;letter-spacing:-.4px}
-  .advice{margin-top:10px;color:#cfd6df}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chip{font-size:12.5px;color:var(--muted);background:var(--card2);border:1px solid var(--line);padding:5px 9px;border-radius:999px}
-  .chip b{color:var(--text);font-weight:600}
-  .route{margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--red) 14%,var(--card2));border:1px solid color-mix(in srgb,var(--red) 35%,var(--line));font-size:14px}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin:22px 4px 10px;font-weight:600}
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .links a{display:flex;align-items:center;gap:10px;padding:13px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
-  .links a small{display:block;color:var(--muted);font-weight:400;font-size:12px}
-  .links .ic{font-size:20px}
-  .list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .row{display:flex;gap:12px;padding:13px 14px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
-  .row:first-child{border-top:0}
-  .bar{width:4px;border-radius:4px;flex:none;background:var(--c)}
-  .row .t{font-size:14.5px}
-  .row .s{font-size:12.5px;color:var(--muted);margin-top:3px}
-  .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;background:var(--card2);border:1px solid var(--line);margin-right:4px;color:#cfd6df}
-  .empty{padding:18px 14px;color:var(--muted);font-size:14px}
-  .week{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-  .wk-head,.wk-row{display:grid;grid-template-columns:62px repeat(4,1fr);gap:6px;align-items:center}
-  .wk-head{font-size:11.5px;color:var(--muted);margin-bottom:8px;text-align:center}
-  .wk-head span:first-child{text-align:left}
-  .wk-row{margin-top:6px}
-  .wk-row .d{font-size:13px;color:#cfd6df}
-  .cell{height:26px;border-radius:7px;background:var(--card2);border:1px solid var(--line)}
-  .cell.l0{background:color-mix(in srgb,var(--green) 55%,var(--card2));border-color:transparent}
-  .cell.l1{background:color-mix(in srgb,var(--amber) 70%,var(--card2));border-color:transparent}
-  .cell.l2{background:var(--red);border-color:transparent}
-  .legend{display:flex;gap:12px;margin-top:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-  .src{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
-  .src:first-child{border-top:0}
-  .src .n{font-weight:600;font-size:14px}
-  .src .m{font-size:12.5px;color:var(--muted);margin-top:2px}
-  .src .b{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;height:fit-content;white-space:nowrap;color:#0e1116;background:var(--c)}
-  footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center}
-  .err{padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e;
+      --text: #f5f5f7; --text-2: #a1a1a6; --text-3: #6e6e73;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --line: #ff2d55;
+      --ok: #30d158; --warn: #ff9f0a; --bad: #ff453a; --none: #6e6e73;
+      --ok-soft: rgba(48, 209, 88, 0.14); --warn-soft: rgba(255, 159, 10, 0.14); --bad-soft: rgba(255, 69, 58, 0.16);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+  }
+  body {
+    font: 100%/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, a { touch-action: manipulation; }
+  button, .row, .tile { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+  .page {
+    max-width: 560px; margin: 0 auto;
+    padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 40px);
+  }
+
+  /* Translucent bar; the hairline only shows once content scrolls under it */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    margin: 0 -16px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease;
+  }
+  .bar.scrolled { border-bottom-color: var(--hairline); }
+  .bar-title { font-size: 17px; font-weight: 600; opacity: 0; transition: opacity 200ms ease; }
+  .bar.scrolled .bar-title { opacity: 1; }
+  @media (prefers-reduced-transparency: reduce) {
+    .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 18px; border: 0;
+    display: grid; place-items: center;
+    background: var(--surface); color: var(--text-2);
+    box-shadow: 0 0 0 1px var(--hairline);
+    transition: transform 160ms var(--ease-out), background-color 160ms ease;
+    cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn.loading svg { animation: spin 600ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  header.title { padding: 4px 4px 20px; }
+  .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 15px; }
+  .code {
+    font: 600 12px/1 var(--mono); letter-spacing: 0.02em;
+    padding: 4px 6px; border-radius: 6px; background: var(--line); color: #fff;
+  }
+  h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin-top: 6px; }
+
+  /* Status: the one place colour carries meaning */
+  .status { background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: 0 0 0 1px var(--hairline); }
+  .status-head { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 5px; background: var(--c); box-shadow: 0 0 0 4px var(--c-soft); flex: none; }
+  .status h2 { font-size: 24px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; color: var(--c); }
+  .status p.advice { margin-top: 8px; font-size: 16px; color: var(--text); max-width: 40ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 16px; font-size: 13px; color: var(--text-2); }
+  .meta b { font-weight: 500; color: var(--text); }
+  .stale { color: var(--warn); }
+
+  /* Route strip */
+  .route { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+  .route svg { display: block; width: 100%; height: 44px; overflow: visible; }
+  .ticks { position: absolute; inset: 0; pointer-events: none; }
+  .ticks i { position: absolute; top: 22px; border-radius: 50%; background: var(--surface); transform: translate(-50%, -50%); }
+  .route-ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; }
+  .route-ends span { display: flex; flex-direction: column; gap: 2px; }
+  .route-ends span:last-child { text-align: right; align-items: flex-end; }
+  .route-ends em { font: 500 11px/1 var(--mono); font-style: normal; color: var(--text-3); }
+  .route-note { margin-top: 12px; font-size: 14px; color: var(--text); }
+  .route-note b { font-weight: 600; color: var(--c); }
+
+  h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin: 32px 4px 10px; }
+  h3 small { font-size: 13px; font-weight: 400; color: var(--text-2); margin-left: 6px; letter-spacing: 0; }
+
+  /* Inset grouped list */
+  .list { background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--hairline); }
+  .row {
+    display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px;
+    position: relative; transition: background-color 160ms ease;
+  }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 1px solid var(--hairline); }
+  a.row:active { background: var(--surface-2); }
+  .row .ind { width: 8px; height: 8px; border-radius: 4px; background: var(--c); margin-top: 7px; flex: none; }
+  .row .body { flex: 1; min-width: 0; }
+  .row .t { font-size: 15px; line-height: 1.35; }
+  .row .s { font-size: 13px; color: var(--text-2); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+  .row .chev { color: var(--text-3); width: 16px; height: 16px; margin-top: 3px; flex: none; }
+  .stn { font: 500 11px/1 var(--mono); padding: 3px 5px; border-radius: 4px; background: var(--surface-2); color: var(--text-2); }
+  .empty { padding: 16px; font-size: 15px; color: var(--text-2); }
+  .info .row .t { color: var(--text-2); }
+
+  /* Quick links */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile {
+    display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px;
+    background: var(--surface); box-shadow: 0 0 0 1px var(--hairline);
+    transition: transform 160ms var(--ease-out);
+  }
+  .tile:active { transform: scale(0.97); }
+  .tile svg { width: 20px; height: 20px; color: var(--text-2); flex: none; }
+  .tile b { display: block; font-size: 15px; font-weight: 500; }
+  .tile span { display: block; font-size: 12px; color: var(--text-2); margin-top: 1px; }
+
+  /* Week */
+  .week { background: var(--surface); border-radius: 16px; padding: 16px; box-shadow: 0 0 0 1px var(--hairline); }
+  .wk { display: grid; grid-template-columns: 56px repeat(4, 1fr); gap: 6px; align-items: center; }
+  .wk + .wk { margin-top: 6px; }
+  .wk.head { font: 500 11px/1 var(--mono); color: var(--text-3); text-align: center; margin-bottom: 4px; }
+  .wk .d { font-size: 13px; color: var(--text-2); }
+  .cell { height: 24px; border-radius: 6px; background: var(--surface-2); }
+  .cell.l0 { background: var(--ok-soft); }
+  .cell.l1 { background: var(--warn); opacity: 0.85; }
+  .cell.l2 { background: var(--bad); }
+  .cell.now { box-shadow: inset 0 0 0 1.5px var(--text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 12px; color: var(--text-2); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  /* Sources */
+  .src-state { font-size: 13px; font-weight: 500; color: var(--c); white-space: nowrap; margin-top: 1px; }
+
+  footer { margin-top: 32px; padding: 0 4px; font-size: 12px; line-height: 1.5; color: var(--text-3); }
+  .err { padding: 20px; border-radius: 16px; background: var(--surface); color: var(--text-2); box-shadow: 0 0 0 1px var(--hairline); }
+
+  /* One entrance, first load only: status leads, the rest follows close behind */
+  .enter > * { animation: rise 320ms var(--ease-out) both; }
+  .enter > :nth-child(1) { animation-delay: 0ms; }
+  .enter > :nth-child(2) { animation-delay: 40ms; }
+  .enter > :nth-child(n+3) { animation-delay: 70ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .enter > * { animation: fade 200ms ease both; animation-delay: 0ms !important; }
+    @keyframes fade { from { opacity: 0; } }
+    .icon-btn.loading svg { animation: none; opacity: 0.5; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a.row:hover { background: var(--surface-2); }
+    .tile:hover, .icon-btn:hover { background: var(--surface-2); }
+  }
+  :focus-visible { outline: 2px solid var(--line); outline-offset: 2px; border-radius: 8px; }
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><span class="pill">KJ</span> Kelana Jaya Line</div>
-  <button class="refresh" onclick="load()">↻ Refresh</button>
-</header>
+<div class="page">
+  <div class="bar" id="bar">
+    <span class="bar-title">Kelana Jaya Line</span>
+    <button class="icon-btn" id="refresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+    </button>
+  </div>
 
-<main id="app"><div class="err">Loading…</div></main>
+  <header class="title">
+    <div class="eyebrow"><span class="code">KJ</span> Rapid KL · LRT</div>
+    <h1>Kelana Jaya Line</h1>
+  </header>
 
-<footer>Updates every 30 min on weekdays (6am–10pm) and at each alert time.<br>Free sources only: LRTDown.my, Rapid KL official status, news.</footer>
+  <main id="app"><div class="err">Loading</div></main>
+
+  <footer>
+    Checked every 30 minutes on weekdays from 6am to 10pm, and at each alert time. Sources: Rapid KL's status page, rider reports on LRTDown.my, and news. Rider reports are unofficial.
+  </footer>
+</div>
 
 <script>
-const COLORS = {"-1":"var(--grey)",0:"var(--green)",1:"var(--amber)",2:"var(--red)"};
-const LABEL = {"-1":"No data",0:"Normal",1:"Some reports",2:"Disruption"};
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATIONS = ["Gombak","Taman Melati","Wangsa Maju","Sri Rampai","Setiawangsa","Jelatek","Dato' Keramat","Damai","Ampang Park","KLCC","Kampung Baru","Dang Wangi","Masjid Jamek","Pasar Seni","KL Sentral","Bangsar","Abdullah Hukum","Kerinchi","Universiti","Taman Jaya","Asia Jaya","Taman Paramount","Taman Bahagia","Kelana Jaya","Lembah Subang","Ara Damansara","Glenmarie","Subang Jaya","SS 15","SS 18","USJ 7","Taipan","Wawasan","USJ 21","Alam Megah","Subang Alam","Putra Heights"];
+const code = s => "KJ" + (STATIONS.indexOf(s) + 1);
 
-function ago(iso){
+const LEVEL = {
+  "-1": { c: "--none", title: "Couldn't check", advice: "None of the sources responded. Use the links below to check yourself." },
+  "0":  { c: "--ok",   title: "Running normally", advice: "No problems reported right now" },
+  "1":  { c: "--warn", title: "Delays reported", advice: "Riders are reporting delays. Allow extra time" },
+  "2":  { c: "--bad",  title: "Disruption", advice: "Service is disrupted. Consider driving or leaving earlier" },
+};
+const SOFT = { "--ok": "--ok-soft", "--warn": "--warn-soft", "--bad": "--bad-soft" };
+const style = l => `--c:var(${LEVEL[l].c});--c-soft:var(${SOFT[LEVEL[l].c] || "--hairline"})`;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TZ = { timeZone: "Asia/Kuala_Lumpur" };
+
+function ago(iso) {
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
   if (m < 1) return "just now";
-  if (m < 60) return m + " min ago";
+  if (m < 60) return `${m} min ago`;
   const h = Math.floor(m / 60);
-  return h < 24 ? h + " hr ago" : Math.floor(h / 24) + " day" + (h >= 48 ? "s" : "") + " ago";
+  if (h < 24) return `${h} hr ago`;
+  return new Date(iso).toLocaleDateString("en-MY", { ...TZ, day: "numeric", month: "short" });
 }
-function clock(iso){
-  return new Date(iso).toLocaleString("en-MY",{timeZone:"Asia/Kuala_Lumpur",weekday:"short",hour:"numeric",minute:"2-digit"});
-}
-function slotLabel(s){ const [h,m]=s.split(":").map(Number); return ((h%12)||12)+":"+String(m).padStart(2,"0")+(h<12?"am":"pm"); }
-function mytDate(iso){ return new Date(iso).toLocaleDateString("en-CA",{timeZone:"Asia/Kuala_Lumpur"}); }
+const clock = iso => new Date(iso).toLocaleString("en-MY", { ...TZ, weekday: "short", hour: "numeric", minute: "2-digit" });
+const slotLabel = s => { const [h, m] = s.split(":").map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, "0")}${h < 12 ? "a" : "p"}`; };
+const mytDate = iso => new Date(iso).toLocaleDateString("en-CA", TZ);
 
-function weekGrid(history, slots){
-  // last 5 weekdays, worst level seen around each alert slot
-  const days = [];
-  const d = new Date();
-  while (days.length < 5){
-    const wd = new Date(d.toLocaleString("en-US",{timeZone:"Asia/Kuala_Lumpur"})).getDay();
+const ICON = {
+  chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  at: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  train: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".5"/><circle cx="15" cy="14" r=".5"/></svg>',
+};
+
+function routeStrip(st) {
+  const a = STATIONS.indexOf(st.route.from), b = STATIONS.indexOf(st.route.to);
+  const seq = a <= b ? STATIONS.slice(a, b + 1) : STATIONS.slice(b, a + 1).reverse();
+  const n = seq.length, W = 1000, pad = 8;
+  const x = i => pad + (i * (W - 2 * pad)) / (n - 1);
+  const hit = new Set(st.route.hits);
+  const idx = seq.map((s, i) => hit.has(s) ? i : -1).filter(i => i >= 0);
+  const lvl = st.level;
+
+  let svg = `<svg viewBox="0 0 ${W} 44" preserveAspectRatio="none" role="img" aria-label="Your route, ${esc(seq[0])} to ${esc(seq[n - 1])}">`;
+  svg += `<line x1="${x(0)}" y1="22" x2="${x(n - 1)}" y2="22" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>`;
+  if (idx.length) {
+    const lo = Math.min(...idx), hi = Math.max(...idx);
+    // The affected stretch reads as a broken line
+    svg += `<line x1="${x(lo)}" y1="22" x2="${x(hi)}" y2="22" stroke="var(--surface)" stroke-width="10"/>`;
+    svg += `<line x1="${x(lo)}" y1="22" x2="${x(hi)}" y2="22" stroke="var(${LEVEL[lvl].c})" stroke-width="4" stroke-dasharray="12 10"/>`;
+  }
+  svg += `</svg>`;
+  // Station ticks as HTML so they stay round when the SVG stretches
+  const ticks = seq.map((s, i) => {
+    const on = hit.has(s), end = i === 0 || i === n - 1;
+    // ends and affected stations get a ringed marker; the rest are small station ticks
+    const big = on || end, ring = on ? `var(${LEVEL[lvl].c})` : "var(--line)";
+    return `<i title="${esc(s)} ${code(s)}" style="left:${(x(i) / W) * 100}%;width:${big ? 12 : 3}px;height:${big ? 12 : 3}px;box-shadow:0 0 0 ${big ? 2.5 : 0}px ${ring}"></i>`;
+  }).join("");
+
+  let note = `<p class="route-note" style="color:var(--text-2)">Your route, ${n} stations</p>`;
+  if (idx.length) {
+    const s1 = seq[Math.min(...idx)], s2 = seq[Math.max(...idx)];
+    note = `<p class="route-note"><b>Affected:</b> ${esc(s1)} <span class="stn">${code(s1)}</span>${s1 !== s2 ? ` to ${esc(s2)} <span class="stn">${code(s2)}</span>` : ""}</p>`;
+  }
+  return `<div class="route">
+    <div style="position:relative">${svg}<div class="ticks">${ticks}</div></div>
+    <div class="route-ends">
+      <span>${esc(seq[0])}<em>${code(seq[0])}</em></span>
+      <span>${esc(seq[n - 1])}<em>${code(seq[n - 1])}</em></span>
+    </div>
+    ${note}
+  </div>`;
+}
+
+function weekGrid(history, slots) {
+  const days = [], d = new Date();
+  while (days.length < 5) {
+    const wd = new Date(d.toLocaleString("en-US", TZ)).getDay();
     if (wd !== 0 && wd !== 6) days.push(new Date(d));
     d.setDate(d.getDate() - 1);
   }
   const byDay = {};
-  for (const h of history){ (byDay[mytDate(h.t)] ||= []).push(h); }
-  const rows = days.map(day => {
+  for (const h of history) (byDay[mytDate(h.t)] ||= []).push(h);
+  const today = mytDate(new Date().toISOString());
+  const rows = days.reverse().map(day => {
     const key = mytDate(day.toISOString());
-    const entries = byDay[key] || [];
     const cells = slots.map(s => {
-      const hit = entries.filter(e => e.slot === s);
+      const hit = (byDay[key] || []).filter(e => e.slot === s);
       if (!hit.length) return '<div class="cell"></div>';
       const lvl = Math.max(...hit.map(e => e.level));
-      return `<div class="cell l${lvl}" title="${esc(hit[0].top || LABEL[lvl])}"></div>`;
+      return `<div class="cell l${lvl}" title="${esc(hit[0].top || LEVEL[lvl].title)}"></div>`;
     }).join("");
-    const label = day.toLocaleDateString("en-MY",{timeZone:"Asia/Kuala_Lumpur",weekday:"short",day:"numeric"});
-    return `<div class="wk-row"><span class="d">${label}</span>${cells}</div>`;
+    const label = day.toLocaleDateString("en-MY", { ...TZ, weekday: "short", day: "numeric" });
+    return `<div class="wk"><span class="d"${key === today ? ' style="color:var(--text);font-weight:500"' : ""}>${label}</span>${cells}</div>`;
   }).join("");
   return `<div class="week">
-    <div class="wk-head"><span></span>${slots.map(s=>`<span>${slotLabel(s)}</span>`).join("")}</div>
+    <div class="wk head"><span></span>${slots.map(s => `<span>${slotLabel(s)}</span>`).join("")}</div>
     ${rows}
-    <div class="legend"><span><i style="background:var(--green)"></i>Normal</span><span><i style="background:var(--amber)"></i>Some reports</span><span><i style="background:var(--red)"></i>Disruption</span><span><i style="background:var(--card2);border:1px solid var(--line)"></i>No check</span></div>
+    <div class="legend"><span><i style="background:var(--ok-soft)"></i>Normal</span><span><i style="background:var(--warn)"></i>Delays</span><span><i style="background:var(--bad)"></i>Disruption</span><span><i style="background:var(--surface-2)"></i>No check</span></div>
   </div>`;
 }
 
-function incidents(history){
-  const bad = history.filter(h => h.level >= 1 && h.top);
+function incidents(history) {
   const seen = new Set(), out = [];
-  for (const h of bad.reverse()){
-    const k = mytDate(h.t) + h.top.slice(0,40);
-    if (seen.has(k)) continue; seen.add(k); out.push(h);
-    if (out.length >= 8) break;
+  for (const h of history.filter(h => h.level >= 1 && h.top).reverse()) {
+    const k = mytDate(h.t) + h.top.slice(0, 40);
+    if (seen.has(k)) continue;
+    seen.add(k); out.push(h);
+    if (out.length >= 6) break;
   }
-  if (!out.length) return '<div class="list"><div class="empty">No problems logged yet.</div></div>';
-  return '<div class="list">' + out.map(h => `<div class="row" style="--c:${COLORS[h.level]}"><span class="bar"></span><div><div class="t">${esc(h.top)}</div><div class="s">${clock(h.t)} · ${ago(h.t)}</div></div></div>`).join("") + '</div>';
+  if (!out.length) return '<div class="list"><div class="empty">Nothing logged yet</div></div>';
+  return '<div class="list">' + out.map(h => `<div class="row" style="${style(h.level)}"><span class="ind"></span><div class="body"><div class="t">${esc(h.top)}</div><div class="s">${clock(h.t)}</div></div></div>`).join("") + "</div>";
 }
 
-async function load(){
-  const app = document.getElementById("app");
-  try{
+const itemRow = (i, info) => `
+  <a class="row" href="${esc(i.url)}" target="_blank" rel="noopener" style="${style(info ? -1 : i.level)}">
+    <span class="ind"></span>
+    <div class="body"><div class="t">${esc(i.title)}</div>
+      <div class="s"><span>${esc(i.source)}${info ? "" : " · " + ago(i.time)}</span>${(i.stations || []).map(s => `<span class="stn">${code(s)} ${esc(s)}</span>`).join("")}</div>
+    </div>${ICON.chev}
+  </a>`;
+
+let first = true, data = null;
+
+function render(st, hist) {
+  const L = st.links, lvl = String(st.level);
+  const items = (st.items || []).filter(i => i.level >= 1);
+  const info = (st.items || []).filter(i => i.level < 1);
+  const stale = Date.now() - new Date(st.checked_at) > 90 * 60000;
+
+  document.getElementById("app").innerHTML = `<div class="${first ? "enter" : ""}">
+    <section class="status" style="${style(lvl)}">
+      <div class="status-head"><span class="dot"></span><h2>${LEVEL[lvl].title}</h2></div>
+      <p class="advice">${LEVEL[lvl].advice}</p>
+      <div class="meta">
+        <span class="${stale ? "stale" : ""}">Checked <b id="checked">${ago(st.checked_at)}</b>${stale ? " · may be out of date" : ""}</span>
+        ${st.next_alert ? `<span>Next alert <b>${clock(st.next_alert)}</b></span>` : ""}
+      </div>
+      ${routeStrip(st)}
+    </section>
+
+    <div>
+      <h3>Reports${items.length ? `<small>${items.length}</small>` : ""}</h3>
+      <div class="list">${items.length ? items.map(i => itemRow(i)).join("") : '<div class="empty">Nothing reported right now</div>'}</div>
+      ${info.length ? `<h3>For info<small>not counted</small></h3><div class="list info">${info.map(i => itemRow(i, true)).join("")}</div>` : ""}
+    </div>
+
+    <div>
+      <h3>Live posts</h3>
+      <div class="tiles">
+        <a class="tile" href="${L.x}" target="_blank" rel="noopener">${ICON.x}<div><b>X</b><span>Latest posts</span></div></a>
+        <a class="tile" href="${L.threads}" target="_blank" rel="noopener">${ICON.at}<div><b>Threads</b><span>Recent posts</span></div></a>
+        <a class="tile" href="${L.lrtdown}" target="_blank" rel="noopener">${ICON.users}<div><b>LRTDown.my</b><span>Rider reports</span></div></a>
+        <a class="tile" href="${L.myrapid_x}" target="_blank" rel="noopener">${ICON.train}<div><b>Rapid KL</b><span>Official on X</span></div></a>
+      </div>
+
+      <h3>This week<small>at alert times</small></h3>
+      ${weekGrid(hist, st.alert_slots)}
+
+      <h3>Recent problems</h3>
+      ${incidents(hist.slice())}
+
+      <h3>Sources</h3>
+      <div class="list">${st.sources.map(s => {
+        const sl = s.ok ? String(s.level) : "-1";
+        return `<div class="row" style="${style(sl)}"><div class="body"><div class="t">${esc(s.name)}</div><div class="s">${esc(s.summary)}</div></div><span class="src-state">${s.ok ? (sl === "0" ? "Normal" : LEVEL[sl].title) : "Offline"}</span></div>`;
+      }).join("")}</div>
+    </div>
+  </div>`;
+  first = false;
+}
+
+async function load() {
+  const btn = document.getElementById("refresh");
+  btn.classList.add("loading");
+  const started = Date.now();
+  try {
     const bust = "?t=" + Date.now();
     const [st, hist] = await Promise.all([
       fetch("data/status.json" + bust).then(r => r.json()),
-      fetch("data/history.json" + bust).then(r => r.ok ? r.json() : []).catch(() => [])
+      fetch("data/history.json" + bust).then(r => r.ok ? r.json() : []).catch(() => []),
     ]);
-    const c = COLORS[st.level];
-    const L = st.links;
-    const items = (st.items || []).filter(i => i.level >= 1);
-    const info = (st.items || []).filter(i => i.level < 1);
-    const route = st.route.hits.length
-      ? `<div class="route">🚩 <b>On your route</b> (${esc(st.route.from)} ↔ ${esc(st.route.to)}): ${esc(st.route.hits.join(", "))}</div>` : "";
-    const stale = (Date.now() - new Date(st.checked_at)) > 90*60000;
-
-    app.innerHTML = `
-      <section class="hero level-${st.level}" style="--c:${c}">
-        <div class="status"><span class="dot"></span><h1>${esc(st.title)}</h1></div>
-        <p class="advice">${esc(st.advice)}</p>
-        ${route}
-        <div class="meta">
-          <span class="chip">Checked <b>${ago(st.checked_at)}</b>${stale ? " ⚠️" : ""}</span>
-          ${st.next_alert ? `<span class="chip">Next alert <b>${clock(st.next_alert)}</b></span>` : ""}
-        </div>
-      </section>
-
-      <h2>Live posts (tap to open)</h2>
-      <div class="links">
-        <a href="${L.x}" target="_blank" rel="noopener"><span class="ic">𝕏</span><span>X live<small>Latest posts</small></span></a>
-        <a href="${L.threads}" target="_blank" rel="noopener"><span class="ic">@</span><span>Threads<small>Recent posts</small></span></a>
-        <a href="${L.lrtdown}" target="_blank" rel="noopener"><span class="ic">📍</span><span>LRTDown.my<small>Rider reports</small></span></a>
-        <a href="${L.myrapid_x}" target="_blank" rel="noopener"><span class="ic">🚆</span><span>Rapid KL<small>Official on X</small></span></a>
-      </div>
-
-      <h2>Reports right now</h2>
-      <div class="list">${items.length ? items.map(i => `
-        <a class="row" href="${esc(i.url)}" target="_blank" rel="noopener" style="--c:${COLORS[i.level]}">
-          <span class="bar"></span>
-          <div><div class="t">${esc(i.title)}</div>
-          <div class="s">${(i.stations||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}${esc(i.source)} · ${ago(i.time)}</div></div>
-        </a>`).join("") : '<div class="empty">Nothing happening right now. 👍</div>'}</div>
-      ${info.length ? `<h2>For info (not counted)</h2><div class="list">${info.map(i => `
-        <a class="row" href="${esc(i.url)}" target="_blank" rel="noopener" style="--c:var(--grey)">
-          <span class="bar"></span>
-          <div><div class="t">${esc(i.title)}</div>
-          <div class="s">${(i.stations||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}${esc(i.source)}</div></div>
-        </a>`).join("")}</div>` : ""}
-
-      <h2>This week at alert times</h2>
-      ${weekGrid(hist, st.alert_slots)}
-
-      <h2>Recent problems</h2>
-      ${incidents(hist.slice())}
-
-      <h2>Sources</h2>
-      <div class="list">${st.sources.map(s => {
-        const sc = s.ok ? COLORS[s.level] : "var(--grey)";
-        return `<div class="src" style="--c:${sc}"><div><div class="n">${esc(s.name)}</div><div class="m">${esc(s.summary)}</div></div><span class="b">${s.ok ? LABEL[s.level] : "Offline"}</span></div>`;
-      }).join("")}</div>`;
-  }catch(e){
-    app.innerHTML = '<div class="err">No data yet. Run the check once on GitHub (Actions → Run workflow), wait a minute, then refresh.</div>';
+    data = st;
+    render(st, hist);
+  } catch (e) {
+    if (!data) document.getElementById("app").innerHTML = '<div class="err">No data yet. Run the check once on GitHub, then refresh.</div>';
+  } finally {
+    // keep the spinner long enough to register as feedback
+    setTimeout(() => btn.classList.remove("loading"), Math.max(0, 400 - (Date.now() - started)));
   }
 }
-load();
+
+document.getElementById("refresh").addEventListener("click", load);
+const bar = document.getElementById("bar");
+addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 40), { passive: true });
+setInterval(() => { const el = document.getElementById("checked"); if (el && data) el.textContent = ago(data.checked_at); }, 30000);
 setInterval(load, 5 * 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+load();
 </script>
 </body>
 </html>
