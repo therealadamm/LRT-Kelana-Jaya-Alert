@@ -1,11 +1,10 @@
 """
-LRT Kelana Jaya alert
----------------------
-Checks free public sources for Kelana Jaya Line problems, sends a Telegram
-message at your alert times, and updates the dashboard data.
+Klang Valley rail alert
+-----------------------
+Checks free public sources for problems on the lines your family uses, sends
+Telegram alerts at set times, logs 👍/👎 feedback, and updates the dashboard.
 
-You normally never need to edit this file. The only part you might change is
-the SETTINGS block right below.
+Everything you might want to change is in the SETTINGS block below.
 """
 
 import html
@@ -13,117 +12,158 @@ import json
 import os
 import re
 import sys
-import urllib.parse
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from functools import lru_cache
 from pathlib import Path
 
 # ============================== SETTINGS ==================================
-# Alert times (Malaysia time, 24h), Monday-Friday only.
-# Each entry: (hour, minute, how many minutes after that a late run still counts)
-ALERT_SLOTS = [
-    (6, 30, 15),
-    (6, 45, 15),
-    (7, 0, 30),
-    (17, 45, 45),
+# Telegram alert times (Malaysia time, 24h), Monday-Friday.
+# (hour, minute, how many minutes after that a late run still counts)
+ALERT_SLOTS = [(6, 30, 15), (6, 45, 15), (7, 0, 30), (17, 45, 45)]
+
+# Who travels where. "telegram": True gets the Telegram alerts (one person, the
+# TELEGRAM_CHAT_ID secret). "holidays" is where they work: "KL" or "Selangor".
+# Each leg is (line, from station, to station), spelled as in LINES below.
+PEOPLE = [
+    {"id": "adam", "name": "Adam", "holidays": "KL", "telegram": True, "routes": [
+        {"id": "klsentral", "name": "KL Sentral", "legs": [("kjl", "Alam Megah", "KL Sentral")]},
+        {"id": "intermark", "name": "Intermark", "legs": [("kjl", "Alam Megah", "Ampang Park")]},
+        {"id": "intermark-mrt", "name": "Intermark via MRT", "legs": [
+            ("kjl", "Alam Megah", "Putra Heights"),
+            ("spl", "Putra Heights", "Sungai Besi"),
+            ("pyl", "Sungai Besi", "Ampang Park"),
+        ]},
+    ]},
+    {"id": "firdaus", "name": "Firdaus", "holidays": "Selangor", "telegram": False, "routes": [
+        {"id": "ara", "name": "Ara Damansara", "legs": [("kjl", "Alam Megah", "Ara Damansara")]},
+    ]},
 ]
 
-# Your stations. The alert says "on your route" when a report mentions any
-# station between these two (inclusive).
-ROUTE_FROM = "Alam Megah"
-ROUTE_TO = "Ampang Park"
+# Public holidays on weekdays (no Telegram alerts these days). Update once a
+# year. Islamic dates can still move by a day after moon sighting.
+HOLIDAYS = {
+    "KL": ["2026-12-25", "2027-01-01", "2027-01-22", "2027-02-01", "2027-02-08", "2027-02-24",
+           "2027-03-10", "2027-03-11", "2027-05-17", "2027-05-20", "2027-06-07", "2027-08-16",
+           "2027-08-31", "2027-09-16", "2027-10-28"],
+    "Selangor": ["2026-12-11", "2026-12-25", "2027-01-01", "2027-01-22", "2027-02-08", "2027-02-24",
+                 "2027-03-10", "2027-03-11", "2027-05-17", "2027-05-20", "2027-06-07", "2027-08-16",
+                 "2027-08-31", "2027-09-16", "2027-10-28"],
+}
 
-# True = also message you outside the alert times, but ONLY when the line goes
-# red (a confirmed disruption) on a weekday between 6am and 10pm.
+# True = also message outside the alert times when a route goes red (weekdays 6am-10pm).
 URGENT_ALERTS_BETWEEN_SLOTS = False
 
 # Only reports this fresh can change the colour (minutes before the check).
-# Older ones are still shown, marked as old.
 NOTICE_FRESH_MIN = 30   # Rapid KL notices
 NEWS_FRESH_MIN = 60     # news headlines (they lag a bit)
 # ==========================================================================
+
+LINES = {
+    "kjl": {
+        "name": "Kelana Jaya Line", "short": "Kelana Jaya", "table": "Kelana Jaya Line", "color": "#D50032",
+        "match": r"kelana jaya|\bkjl\b|lrt kj\b|laluan kelana",
+        "news": ['"Kelana Jaya" LRT', '"LRT Kelana Jaya"'],
+        "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
+        "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
+        "stations": ["Gombak", "Taman Melati", "Wangsa Maju", "Sri Rampai", "Setiawangsa", "Jelatek",
+                     "Dato' Keramat", "Damai", "Ampang Park", "KLCC", "Kampung Baru", "Dang Wangi",
+                     "Masjid Jamek", "Pasar Seni", "KL Sentral", "Bangsar", "Abdullah Hukum", "Kerinchi",
+                     "Universiti", "Taman Jaya", "Asia Jaya", "Taman Paramount", "Taman Bahagia",
+                     "Kelana Jaya", "Lembah Subang", "Ara Damansara", "Glenmarie", "Subang Jaya", "SS 15",
+                     "SS 18", "USJ 7", "Taipan", "Wawasan", "USJ 21", "Alam Megah", "Subang Alam",
+                     "Putra Heights"],
+        "code": "KJ",  # codes are KJ1..KJ37 in station order
+    },
+    "spl": {
+        "name": "Sri Petaling Line", "short": "Sri Petaling", "table": "Sri Petaling Line", "color": "#76232F",
+        "match": r"sri petaling|ampang/sri petaling|\bspl\b",
+        "news": ['"LRT Sri Petaling"', '"Sri Petaling line"'],
+        "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
+        "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
+        "stations": ["Sentul Timur", "Sentul", "Titiwangsa", "PWTC", "Sultan Ismail", "Bandaraya",
+                     "Masjid Jamek", "Plaza Rakyat", "Hang Tuah", "Pudu", "Chan Sow Lin", "Cheras",
+                     "Salak Selatan", "Bandar Tun Razak", "Bandar Tasik Selatan", "Sungai Besi", "Bukit Jalil",
+                     "Sri Petaling", "Awan Besar", "Muhibbah", "Alam Sutera", "Kinrara BK5", "IOI Puchong Jaya",
+                     "Pusat Bandar Puchong", "Taman Perindustrian Puchong", "Bandar Puteri", "Puchong Perdana",
+                     "Puchong Prima", "Putra Heights"],
+    },
+    "pyl": {
+        "name": "MRT Putrajaya Line", "short": "Putrajaya", "table": "Putrajaya Line", "color": "#FFCD00",
+        "match": r"mrt putrajaya|putrajaya line|laluan putrajaya|\bpyl\b",
+        "news": ['"MRT Putrajaya"', '"Putrajaya line" MRT'],
+        "x": "https://x.com/search?q=%22mrt%20putrajaya%22%20OR%20%22putrajaya%20line%22&f=live",
+        "threads": "https://www.threads.com/search?q=mrt%20putrajaya&serp_type=default&filter=recent",
+        "stations": ["Kwasa Damansara", "Kampung Selamat", "Sungai Buloh", "Damansara Damai",
+                     "Sri Damansara Barat", "Sri Damansara Sentral", "Sri Damansara Timur", "Metro Prima",
+                     "Kepong Baru", "Jinjang", "Sri Delima", "Kampung Batu", "Kentonmen", "Jalan Ipoh",
+                     "Sentul Barat", "Titiwangsa", "Hospital Kuala Lumpur", "Raja Uda", "Ampang Park",
+                     "Persiaran KLCC", "Conlay", "Tun Razak Exchange", "Chan Sow Lin", "Kuchai",
+                     "Taman Naga Emas", "Sungai Besi", "Serdang Raya Utara", "Serdang Raya Selatan",
+                     "Serdang Jaya", "UPM", "Taman Equine", "Putra Permai", "16 Sierra", "Cyberjaya Utara",
+                     "Cyberjaya City Centre", "Putrajaya Sentral"],
+    },
+}
+for _k, _l in LINES.items():
+    _l["id"] = _k
+    _l["lrtdown"] = f"https://lrtdown.my/line/{_k}"
+
+# Station names that are also line or area names only count with "station"/"stesen" next to them
+AMBIGUOUS = {"Kelana Jaya", "Universiti", "Sri Petaling", "Putra Heights", "Sentul", "Cheras", "Ampang Park"}
 
 MYT = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "docs" / "data"
 STATE_FILE = ROOT / "data" / "state.json"
-
-UA = (
-    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36"
-)
-
-STATIONS = [
-    "Gombak", "Taman Melati", "Wangsa Maju", "Sri Rampai", "Setiawangsa",
-    "Jelatek", "Dato' Keramat", "Damai", "Ampang Park", "KLCC",
-    "Kampung Baru", "Dang Wangi", "Masjid Jamek", "Pasar Seni", "KL Sentral",
-    "Bangsar", "Abdullah Hukum", "Kerinchi", "Universiti", "Taman Jaya",
-    "Asia Jaya", "Taman Paramount", "Taman Bahagia", "Kelana Jaya",
-    "Lembah Subang", "Ara Damansara", "Glenmarie", "Subang Jaya", "SS 15",
-    "SS 18", "USJ 7", "Taipan", "Wawasan", "USJ 21", "Alam Megah",
-    "Subang Alam", "Putra Heights",
-]
+FEEDBACK_FILE = ROOT / "data" / "feedback.json"
+UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36")
+MYRAPID = "https://myrapid.com.my/"
+MYRAPID_X = "https://x.com/MyRapidKL"
 
 BAD_WORDS = [
     "delay", "delays", "delayed", "disruption", "disrupted", "breakdown",
     "broke down", "stuck", "stalled", "halted", "suspended", "technical",
     "fault", "signalling", "signaling", "longer waiting", "long wait",
-    "waiting time", "slow", "not moving", "shuttle",
+    "waiting time", "slow", "not moving", "shuttle", "revised service", "turn back",
     "gangguan", "lambat", "kelewatan", "rosak", "tergendala", "terhenti",
     "tersekat", "lama tunggu", "tunggu lama", "tak gerak",
 ]
-# Peak-hour crowding is routine, so it's shown as info and never turns the alert yellow.
+# Peak-hour crowding is routine, so it's shown as info and never turns an alert yellow.
 CROWD_WORDS = ["crowding", "crowded", "packed", "sesak", "kesesakan", "padat"]
-RESTORED_WORDS = [
-    "restored", "resumed", "back to normal", "normal service", "pulih",
-    "seperti biasa", "sediakala", "beroperasi semula",
-]
-
-LINKS = {
-    "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
-    "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
-    "lrtdown": "https://lrtdown.my/line/kjl",
-    "myrapid_x": "https://x.com/MyRapidKL",
-    "myrapid": "https://myrapid.com.my/",
-}
+RESTORED_WORDS = ["restored", "resumed", "back to normal", "normal service", "pulih",
+                  "seperti biasa", "sediakala", "beroperasi semula"]
 
 
 # ------------------------------------------------------------------ helpers
 def now_myt():
     override = os.environ.get("FAKE_NOW")  # for testing only
-    if override:
-        return datetime.fromisoformat(override).replace(tzinfo=MYT)
-    return datetime.now(MYT)
+    return datetime.fromisoformat(override).replace(tzinfo=MYT) if override else datetime.now(MYT)
 
 
-def fetch(url, timeout=20, accept="*/*"):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": UA,
-            "Accept": accept,
-            "Accept-Language": "en-MY,en;q=0.9,ms;q=0.8",
-        },
-    )
+def fetch(url, timeout=20, accept="*/*", data=None):
+    req = urllib.request.Request(url, data=data, headers={
+        "User-Agent": UA, "Accept": accept, "Accept-Language": "en-MY,en;q=0.9,ms;q=0.8",
+        **({"Content-Type": "application/json"} if data else {}),
+    })
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as e:
-        print(f"  [debug] HTTP {e.code} from {url[:80]}")
+        print(f"  [debug] HTTP {e.code} from {url.split('/bot')[0][:80]}")
         raise
 
 
 def html_to_text(raw):
     raw = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", raw)
     raw = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h\d|tr|td|span|section)>", "\n", raw)
-    raw = re.sub(r"<[^>]+>", " ", raw)
-    raw = html.unescape(raw)
+    raw = html.unescape(re.sub(r"<[^>]+>", " ", raw))
     raw = re.sub(r"[ \t\r\f\v]+", " ", raw)
-    raw = re.sub(r"\n\s*\n+", "\n", raw)
-    return raw.strip()
+    return re.sub(r"\n\s*\n+", "\n", raw).strip()
 
 
 def has_any(text, words):
@@ -131,205 +171,182 @@ def has_any(text, words):
     return any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t) for w in words)
 
 
-def stations_in(text):
+def stations_in(text, line):
     t = text.lower()
     found = []
-    for s in STATIONS:
-        pat = re.escape(s.lower()).replace(r"\ ", r"\s?")
-        if s == "Kelana Jaya":
-            # "Kelana Jaya" is also the line name; only count "Kelana Jaya station"
-            pat = r"kelana jaya (?:lrt )?(?:station|stesen)|stesen (?:lrt )?kelana jaya"
-        if s == "Universiti":
-            pat = r"universiti (?:station|lrt)|stesen universiti"
-        if re.search(r"(?<![a-z])" + pat + r"(?![a-z])", t):
+    for s in LINES[line]["stations"]:
+        name = re.escape(s.lower()).replace(r"\ ", r"\s?")
+        pat = rf"{name} (?:lrt |mrt )?(?:stations?|stesen)|stesen (?:lrt |mrt )?{name}" if s in AMBIGUOUS else name
+        if re.search(r"(?<![a-z])(?:" + pat + r")(?![a-z])", t):
             found.append(s)
+    # "between Pasar Seni and Universiti" means every station in between
+    if len(found) == 2 and re.search(r"\b(between|antara|from)\b", t):
+        found = leg_stations(line, *found)
     return found
 
 
-def route_stations():
-    a, b = STATIONS.index(ROUTE_FROM), STATIONS.index(ROUTE_TO)
-    lo, hi = min(a, b), max(a, b)
-    return set(STATIONS[lo:hi + 1])
+def leg_stations(line, a, b):
+    st = LINES[line]["stations"]
+    i, j = st.index(a), st.index(b)
+    return st[i:j + 1] if i <= j else st[j:i + 1][::-1]
+
+
+def code(line, s):
+    c = LINES[line].get("code")
+    return f"{c}{LINES[line]['stations'].index(s) + 1}" if c else ""
 
 
 def ago(dt, now):
-    if not dt:
-        return ""
     mins = int((now - dt).total_seconds() // 60)
     if mins < 1:
         return "just now"
     if mins < 60:
         return f"{mins} min ago"
-    h = mins // 60
-    return f"{h} hr ago" if h < 24 else f"{h // 24} day ago"
+    return f"{mins // 60} hr ago" if mins < 1440 else f"{mins // 1440} day ago"
 
 
 def parse_rss_date(s):
     try:
         d = parsedate_to_datetime(s)
-        if d.tzinfo is None:
-            d = d.replace(tzinfo=timezone.utc)
-        return d.astimezone(MYT)
+        return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).astimezone(MYT)
     except Exception:
         return None
 
 
-def mentions_line(text):
-    t = text.lower()
-    return bool(re.search(r"kelana jaya|\bkjl\b|lrt kj\b|laluan kelana", t))
+def mentions(text, line):
+    return bool(re.search(LINES[line]["match"], text.lower()))
+
+
+def item(title, url, source, time, level, stations, line):
+    return {"title": title, "url": url, "source": source, "time": time.isoformat(),
+            "level": level, "stations": stations, "line": line}
+
+
+def new_source(name, url):
+    return {"name": name, "url": url, "ok": False, "level": 0, "summary": "", "items": []}
 
 
 # ------------------------------------------------------------------ sources
-# Each source returns a dict:
-#   name, ok (bool), level (0 green / 1 amber / 2 red), summary, items[list]
-# items: {title, url, source, time (iso), level, stations}
-
-def src_lrtdown(now):
-    out = {"name": "LRTDown.my", "url": LINKS["lrtdown"], "ok": False,
-           "level": 0, "summary": "", "items": []}
+def src_lrtdown(line, now):
+    L = LINES[line]
+    out = new_source("LRTDown.my", L["lrtdown"])
     try:
-        raw = fetch(LINKS["lrtdown"], accept="text/html")
+        raw = fetch(L["lrtdown"], accept="text/html")
     except Exception as e:
         out["summary"] = f"Couldn't reach ({type(e).__name__})"
         return out
-
-    text = html_to_text(raw)
-    flat = re.sub(r"\s+", " ", text)
+    flat = re.sub(r"\s+", " ", html_to_text(raw))
     m = re.search(r"(\d+)\s+independent community signals?\s+in the past hour", flat, re.I)
     m2 = re.search(r"rolling hour:?\s*(\d+)\s+unique devices?", flat, re.I)
-    if not m and not m2 and "Kelana Jaya" not in flat:
+    if not m and not m2:
         out["summary"] = "Page loaded but couldn't read it"
         return out
-
     out["ok"] = True
-    signals = int(m.group(1)) if m else 0
-    devices = int(m2.group(1)) if m2 else 0
-    count = max(signals, devices)
-
-    if count >= 5:
-        out["level"] = 2
-    elif count >= 2:  # one lone report is too often noise
-        out["level"] = 1
-    out["summary"] = (
-        f"{count} community report{'s' if count != 1 else ''} in the past hour"
-        if count else "No community reports in the past hour"
-    )
+    count = max(int(m.group(1)) if m else 0, int(m2.group(1)) if m2 else 0)
+    out["level"] = 2 if count >= 5 else 1 if count >= 2 else 0  # one lone report is too often noise
+    out["summary"] = (f"{count} rider report{'s' if count != 1 else ''} in the past hour"
+                      if count else "No rider reports in the past hour")
     if count:
-        out["items"].append({
-            "title": f"{count} riders reported problems on LRTDown.my in the past hour",
-            "url": LINKS["lrtdown"], "source": "LRTDown.my",
-            "time": now.isoformat(), "level": out["level"], "stations": [],
-        })
+        out["items"].append(item(f"{count} riders reported problems on LRTDown.my in the past hour",
+                                 L["lrtdown"], "LRTDown.my", now, out["level"], [], line))
 
-    # Official operator notice shown on LRTDown (e.g. "Official 29 Nov, 08:30 · Service restored · MyRapid Alerts")
-    n = re.search(
-        r"Official\s*(\d{1,2}\s+[A-Za-z]{3}),?\s*(\d{1,2}:\d{2})\s*[·\-|]?\s*(.+?)\s*[·\-|]\s*MyRapid",
-        flat,
-    )
-    if n:
-        try:
-            dt = datetime.strptime(f"{n.group(1)} {now.year} {n.group(2)}", "%d %b %Y %H:%M").replace(tzinfo=MYT)
-            if dt > now + timedelta(days=1):
-                dt = dt.replace(year=now.year - 1)
-        except ValueError:
-            dt = None
-        notice = n.group(3).strip()[:200]
-        # The statement itself lives on Rapid KL's site; link there, not to LRTDown.
-        link = re.search(r'href="(https://(?:www\.)?myrapid\.com\.my/[^"]+)"[^>]*>[^<]*(?:statement|kenyataan)', raw, re.I) \
-            or re.search(r'href="(https://(?:www\.)?myrapid\.com\.my/(?!wp-|bus-train)[^"]+)"', raw)
-        url = link.group(1) if link else LINKS["lrtdown"]
-        # station names in the link come after "stesen" (e.g. ...-stesen-kerinchi-bangsar-...)
-        slug = url.replace("-", " ").split(" stesen ", 1)
-        stations = stations_in(notice + (" station " + slug[1] if len(slug) > 1 else ""))
-        age_min = (now - dt).total_seconds() / 60 if dt else 9999
-        if has_any(notice, RESTORED_WORDS):
-            lvl, kind = 0, "restored"
-        elif has_any(notice, CROWD_WORDS):
-            lvl, kind = 0, "crowding (routine)"
-        elif has_any(notice, BAD_WORDS):
-            lvl, kind = 2, "problem"
-        else:
-            lvl, kind = 0, "info"
-        fresh = age_min <= NOTICE_FRESH_MIN
-        if not fresh:
-            lvl = 0
-        if age_min <= 12 * 60:
-            label = f"Rapid KL notice ({dt.strftime('%-I:%M%p').lower()}, {ago(dt, now)}): {notice}"
-            out["items"].append({
-                "title": label, "url": url, "source": "Rapid KL",
-                "time": dt.isoformat(), "level": lvl, "stations": stations,
-            })
-            out["level"] = max(out["level"], lvl)
-            note = "" if fresh and lvl else " (not counted: " + ("old" if not fresh else kind) + ")"
-            out["summary"] += f" · Rapid KL: “{notice}” {ago(dt, now)}{note}"
+    # Operator notice shown on LRTDown, e.g. "Official 29 Nov, 08:30 · Service restored · MyRapid Alerts"
+    n = re.search(r"Official\s*(\d{1,2}\s+[A-Za-z]{3}),?\s*(\d{1,2}:\d{2})\s*[·\-|]?\s*(.+?)\s*[·\-|]\s*MyRapid", flat)
+    if not n:
+        return out
+    try:
+        dt = datetime.strptime(f"{n.group(1)} {now.year} {n.group(2)}", "%d %b %Y %H:%M").replace(tzinfo=MYT)
+        if dt > now + timedelta(days=1):
+            dt = dt.replace(year=now.year - 1)
+    except ValueError:
+        return out
+    notice = n.group(3).strip()[:200]
+    # The statement itself lives on Rapid KL's site; link there, not to LRTDown.
+    link = (re.search(r'href="(https://(?:www\.)?myrapid\.com\.my/[^"]+)"[^>]*>[^<]*(?:statement|kenyataan)', raw, re.I)
+            or re.search(r'href="(https://(?:www\.)?myrapid\.com\.my/(?!wp-|bus-train)[^"]+)"', raw))
+    url = link.group(1) if link else L["lrtdown"]
+    # station names in the link come after "stesen" (e.g. ...-stesen-kerinchi-bangsar-...)
+    slug = url.replace("-", " ").split(" stesen ", 1)
+    stations = stations_in(notice + (" station " + slug[1] if len(slug) > 1 else ""), line)
+    age_min = (now - dt).total_seconds() / 60
+    if has_any(notice, RESTORED_WORDS):
+        lvl, kind = 0, "restored"
+    elif has_any(notice, CROWD_WORDS):
+        lvl, kind = 0, "routine crowding"
+    elif has_any(notice, BAD_WORDS):
+        lvl, kind = 2, "problem"
+    else:
+        lvl, kind = 0, "info"
+    fresh = age_min <= NOTICE_FRESH_MIN
+    if not fresh:
+        lvl = 0
+    if age_min <= 12 * 60:
+        when = dt.strftime("%-I:%M%p").lower()
+        out["items"].append(item(f"Rapid KL notice ({when}, {ago(dt, now)}): {notice}", url, "Rapid KL",
+                                 dt, lvl, stations, line))
+        out["level"] = max(out["level"], lvl)
+        note = "" if fresh and lvl else f" (not counted: {'old' if not fresh else kind})"
+        out["summary"] += f" · Rapid KL: “{notice}” {ago(dt, now)}{note}"
     return out
 
 
-def src_myrapid(now):
+@lru_cache(maxsize=1)
+def myrapid_page():
+    raw = fetch(MYRAPID, accept="text/html")
+    rows = {}
+    for row in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", raw):
+        cells = [html_to_text(c) for c in re.findall(r"(?is)<td[^>]*>(.*?)</td>", row)]
+        if len(cells) >= 4:
+            rows[cells[0].strip().lower()] = (cells[2].strip(), cells[3].strip())
+    ticker = [(u, html_to_text(t)) for u, t in
+              re.findall(r'(?is)<a href="([^"]+)"[^>]*class="ticker-content-link"[^>]*>(.*?)</a>', raw)]
+    return rows, ticker
+
+
+def src_myrapid(line, now):
     """Rapid KL homepage: official status table + scrolling alerts strip."""
-    out = {"name": "Rapid KL (official)", "url": LINKS["myrapid"], "ok": False,
-           "level": 0, "summary": "", "items": []}
+    L = LINES[line]
+    out = new_source("Rapid KL (official)", MYRAPID)
     try:
-        raw = fetch("https://myrapid.com.my/", accept="text/html")
+        rows, ticker = myrapid_page()
     except Exception as e:
         out["summary"] = f"Couldn't reach ({type(e).__name__})"
         return out
-
-    # 1) Status table row:  <td>Kelana Jaya Line</td><td>'-</td><td>Normal Service</td><td>details</td><td>KJ</td>
-    status, detail = None, ""
-    for row in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", raw):
-        cells = [html_to_text(c) for c in re.findall(r"(?is)<td[^>]*>(.*?)</td>", row)]
-        if len(cells) >= 5 and cells[0].strip().lower() == "kelana jaya line" and "KJ" in cells:
-            status = cells[2].strip()
-            detail = cells[3].strip()
-            break
-
-    # 2) Alerts strip (newest first), e.g. "Perkhidmatan Pulih: Laluan Kelana Jaya"
-    ticker = re.findall(r'(?is)<a href="([^"]+)"[^>]*class="ticker-content-link"[^>]*>(.*?)</a>', raw)
-    kj_alerts = [(u, html_to_text(t)) for u, t in ticker if mentions_line(html_to_text(t))]
-
+    status, detail = rows.get(L["table"].lower(), (None, ""))
+    alerts = [(u, t) for u, t in ticker if mentions(t, line)]
     if status is None and not ticker:
         out["summary"] = "Page loaded but couldn't read it"
         return out
     out["ok"] = True
-
     parts = []
     if status:
         if status.lower() != "normal service":
             out["level"] = 2
-            out["items"].append({
-                "title": f"Rapid KL status: {status}" + (f" — {detail}" if detail else ""),
-                "url": LINKS["myrapid"], "source": "Rapid KL", "time": now.isoformat(),
-                "level": 2, "stations": stations_in(detail),
-            })
+            out["items"].append(item(f"Rapid KL status: {status}" + (f" — {detail}" if detail else ""),
+                                     MYRAPID, "Rapid KL", now, 2, stations_in(detail, line), line))
         parts.append(f"Line status: {status}" + (f" ({detail[:120]})" if detail else ""))
-    if kj_alerts:
-        url, title = kj_alerts[0]
-        restored = has_any(title, RESTORED_WORDS)
-        lvl = 0 if restored else (2 if has_any(title, BAD_WORDS) else 1)
+    if alerts:
+        url, title = alerts[0]
+        lvl = 0 if has_any(title, RESTORED_WORDS) else (2 if has_any(title, BAD_WORDS) else 1)
         # The strip has no times; only trust a "problem" headline if the status table agrees
-        # or the table couldn't be read.
         if lvl and status and status.lower() == "normal service":
             lvl = 0
         if lvl:
-            out["items"].append({"title": f"Rapid KL alert: {title}", "url": url, "source": "Rapid KL",
-                                 "time": now.isoformat(), "level": lvl, "stations": stations_in(title)})
+            out["items"].append(item(f"Rapid KL alert: {title}", url, "Rapid KL", now, lvl,
+                                     stations_in(title, line), line))
             out["level"] = max(out["level"], lvl)
         parts.append(f"latest alert: “{title}”")
-    out["summary"] = " · ".join(parts) if parts else "No Kelana Jaya info shown"
+    out["summary"] = " · ".join(parts) or f"No {L['short']} info shown"
     return out
 
 
-def src_google_news(now):
-    out = {"name": "News (Google News)", "url": "https://news.google.com/search?q=lrt%20kelana%20jaya",
-           "ok": False, "level": 0, "summary": "", "items": []}
-    feeds = [
-        ("%22Kelana%20Jaya%22%20LRT%20when%3A1d", "en-MY", "MY:en"),
-        ("%22LRT%20Kelana%20Jaya%22%20when%3A1d", "ms-MY", "MY:ms"),
-    ]
+def src_google_news(line, now):
+    L = LINES[line]
+    out = new_source("News (Google News)", "https://news.google.com/search?q=" + urllib.parse.quote(L["news"][0]))
     seen = set()
-    for q, hl, ceid in feeds:
-        url = f"https://news.google.com/rss/search?q={q}&hl={hl}&gl=MY&ceid={urllib.parse.quote(ceid)}"
+    for q, hl, ceid in [(L["news"][0], "en-MY", "MY:en"), (L["news"][1], "ms-MY", "MY:ms")]:
+        url = (f"https://news.google.com/rss/search?q={urllib.parse.quote(q + ' when:1d')}"
+               f"&hl={hl}&gl=MY&ceid={urllib.parse.quote(ceid)}")
         try:
             root = ET.fromstring(fetch(url, accept="application/rss+xml"))
         except Exception:
@@ -339,7 +356,7 @@ def src_google_news(now):
             title = html.unescape(it.findtext("title") or "")
             key = title.lower()[:60]
             dt = parse_rss_date(it.findtext("pubDate") or "")
-            if key in seen or not dt or now - dt > timedelta(minutes=NEWS_FRESH_MIN) or not mentions_line(title):
+            if key in seen or not dt or now - dt > timedelta(minutes=NEWS_FRESH_MIN) or not mentions(title, line):
                 continue
             seen.add(key)
             if has_any(title, RESTORED_WORDS):
@@ -347,32 +364,88 @@ def src_google_news(now):
             elif has_any(title, BAD_WORDS):
                 lvl = 1
             else:
-                continue  # not about a problem
+                continue
             src = it.find("source")
-            out["items"].append({
-                "title": title, "url": it.findtext("link") or "",
-                "source": (src.text if src is not None and src.text else "News"),
-                "time": dt.isoformat(), "level": lvl, "stations": stations_in(title),
-            })
+            out["items"].append(item(title, it.findtext("link") or "", src.text if src is not None and src.text else "News",
+                                     dt, lvl, stations_in(title, line), line))
     if not out["ok"]:
         out["summary"] = "Couldn't reach"
         return out
     bad = [i for i in out["items"] if i["level"] >= 1]
     out["level"] = 2 if len(bad) >= 3 else 1 if bad else 0
-    out["summary"] = (f"{len(bad)} news report{'s' if len(bad) != 1 else ''} about problems "
-                      f"in the past {NEWS_FRESH_MIN} min") if bad else f"Nothing in the past {NEWS_FRESH_MIN} min"
+    out["summary"] = (f"{len(bad)} news report{'s' if len(bad) != 1 else ''} about problems in the past "
+                      f"{NEWS_FRESH_MIN} min") if bad else f"Nothing in the past {NEWS_FRESH_MIN} min"
     return out
 
 
-# ------------------------------------------------------------------ logic
-def current_slot(now, state, test):
-    """Return the alert slot label (e.g. '06:30') if a message should go out now."""
+def check_line(line, now):
+    sources = []
+    for fn in (src_lrtdown, src_myrapid, src_google_news):
+        try:
+            sources.append(fn(line, now))
+        except Exception as e:  # never let one source break the run
+            sources.append({**new_source(fn.__name__, ""), "summary": f"Error: {e}"})
+    ok = [s for s in sources if s["ok"]]
+    items = sorted((i for s in sources for i in s["items"]), key=lambda i: i["time"], reverse=True)
+    for s in sources:
+        print(f"[{line}] [{s['name']}] ok={s['ok']} level={s['level']} :: {s['summary']}")
+    return {"id": line, "name": LINES[line]["name"], "short": LINES[line]["short"], "color": LINES[line]["color"],
+            "level": max((s["level"] for s in ok), default=-1),
+            "sources": [{k: s[k] for k in ("name", "url", "ok", "level", "summary")} for s in sources],
+            "items": items, "links": {"x": LINES[line]["x"], "threads": LINES[line]["threads"],
+                                      "lrtdown": LINES[line]["lrtdown"]}}
+
+
+def assess_route(route, lines):
+    """A problem with known stations off your stretch is only a heads-up (yellow), not red."""
+    level, hits, elsewhere, legs, unknown, general = 0, [], [], [], False, False
+    for line, a, b in route["legs"]:
+        lr = lines[line]
+        stretch = leg_stations(line, a, b)
+        legs.append({"line": line, "from": a, "to": b, "stations": stretch,
+                     "codes": [code(line, s) for s in stretch]})
+        if lr["level"] < 0:
+            unknown = True
+            continue
+        located = any(i["level"] >= 1 and i["stations"] for i in lr["items"])
+        for i in lr["items"]:
+            if i["level"] < 1:
+                continue
+            if not i["stations"] and located:
+                continue  # a report with no station is taken as the same incident the located ones describe
+            on = [s for s in i["stations"] if s in stretch]
+            if on:
+                hits += [(line, s) for s in on if (line, s) not in hits]
+                level = max(level, i["level"])
+            elif i["stations"]:
+                elsewhere += [(line, s) for s in i["stations"] if (line, s) not in elsewhere]
+                level = max(level, 1)
+            else:
+                general = True
+                level = max(level, i["level"])
+    if unknown and level == 0:
+        level = -1
+    if hits:
+        order = [(l, s) for leg in legs for s in leg["stations"] for l in [leg["line"]]]
+        hits.sort(key=lambda h: order.index(h) if h in order else 0)
+        first, last = hits[0], hits[-1]
+        note = f"Affected: {first[1]}" + (f" to {last[1]}" if last != first else "") + f" ({LINES[first[0]]['short']})"
+    elif elsewhere and not general:
+        note = f"Problem elsewhere on the line ({', '.join(s for _, s in elsewhere[:3])}), not on your stretch"
+    else:
+        note = ""
+    return {"id": route["id"], "name": route["name"], "level": level, "legs": legs,
+            "hits": [{"line": l, "station": s} for l, s in hits], "note": note,
+            "summary": f"{route['legs'][0][1]} → {route['legs'][-1][2]}"}
+
+
+# ------------------------------------------------------------------ alert timing
+def current_slot(now, state, test, person):
     if test:
         return "test"
-    if now.weekday() >= 5:  # Sat/Sun
+    if now.weekday() >= 5 or now.strftime("%Y-%m-%d") in HOLIDAYS.get(person["holidays"], []):
         return None
-    today = now.strftime("%Y-%m-%d")
-    sent = state.get("sent", {}).get(today, [])
+    sent = state.get("sent", {}).get(now.strftime("%Y-%m-%d"), [])
     for h, m, window in ALERT_SLOTS:
         start = now.replace(hour=h, minute=m, second=0, microsecond=0)
         label = f"{h:02d}:{m:02d}"
@@ -381,90 +454,108 @@ def current_slot(now, state, test):
     return None
 
 
-def overall(sources):
-    ok = [s for s in sources if s["ok"]]
-    if not ok:
-        return -1
-    return max(s["level"] for s in ok)
-
-
 VERDICT = {
-    -1: ("⚪", "Couldn't check", "None of the sources could be reached. Tap the links below to check yourself."),
-    0: ("🟢", "Looks normal", "No reports of problems right now."),
-    1: ("🟡", "Some reports", "A few people are reporting delays. Expect longer waits."),
-    2: ("🔴", "Disruption", "Breakdown or serious delays reported. Consider driving or leaving earlier."),
+    -1: ("⚪", "Couldn't check"),
+    0: ("🟢", "Normal"),
+    1: ("🟡", "Delays"),
+    2: ("🔴", "Disruption"),
 }
 
 
 def fmt_time(h_m):
     h, m = map(int, h_m.split(":"))
-    suffix = "am" if h < 12 else "pm"
-    return f"{(h % 12) or 12}:{m:02d}{suffix}"
+    return f"{(h % 12) or 12}:{m:02d}{'am' if h < 12 else 'pm'}"
 
 
-def build_message(now, slot, level, sources, items, route_hits, dashboard_url):
-    emoji, title, advice = VERDICT[level]
-    when = {"test": "🧪 Test message", "urgent": "⚡ Urgent alert"}.get(slot) or f"{fmt_time(slot)} check"
-    direction = (f"{ROUTE_FROM} → {ROUTE_TO}" if now.hour < 12 else f"{ROUTE_TO} → {ROUTE_FROM}")
-    e = html.escape
-    lines = [
-        f"{emoji} <b>LRT Kelana Jaya: {title}</b>",
-        f"<i>{when} · {now.strftime('%a %d %b, %I:%M%p').replace(' 0', ' ')}</i>",
-        "",
-        e(advice),
-    ]
-    if route_hits:
-        lines += ["", f"🚩 <b>On your route ({e(direction)}):</b> {e(', '.join(sorted(route_hits)))}"]
-    lines.append("")
-    for s in sources:
-        icon = "✖️" if not s["ok"] else ["✅", "⚠️", "🚨"][s["level"]]
-        lines.append(f"{icon} <b>{e(s['name'])}</b>: {e(s['summary'])}")
-    problem_items = [i for i in items if i["level"] >= 1][:4]
-    if problem_items:
-        lines += ["", "<b>Latest reports</b>"]
-        for i in problem_items:
-            t = datetime.fromisoformat(i["time"])
-            lines.append(f"• <a href=\"{e(i['url'])}\">{e(i['title'][:110])}</a> "
-                         f"<i>({e(i['source'])}, {ago(t, now)})</i>")
-    lines += ["", "X and Threads posts aren't read automatically. Tap the buttons below for live posts."]
-    text = "\n".join(lines)
-
-    buttons = [
-        [{"text": "🐦 X live posts", "url": LINKS["x"]},
-         {"text": "🧵 Threads", "url": LINKS["threads"]}],
-        [{"text": "📍 LRTDown.my", "url": LINKS["lrtdown"]},
-         {"text": "🚆 Rapid KL on X", "url": LINKS["myrapid_x"]}],
-    ]
-    if dashboard_url:
-        buttons.insert(0, [{"text": "📊 Open dashboard", "url": dashboard_url}])
-    return text, {"inline_keyboard": buttons}
-
-
-def send_telegram(text, keyboard):
+# ------------------------------------------------------------------ telegram
+def tg(method, payload):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat:
-        print("!! TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing. Check your GitHub secrets.")
-        return False
-    payload = json.dumps({
-        "chat_id": chat, "text": text, "parse_mode": "HTML",
-        "disable_web_page_preview": True, "reply_markup": keyboard,
-    }).encode()
-    req = urllib.request.Request(
-        f"https://api.telegram.org/bot{token}/sendMessage", data=payload,
-        headers={"Content-Type": "application/json"},
-    )
+    if not token:
+        return None
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            ok = json.loads(r.read()).get("ok", False)
-            print("Telegram sent." if ok else "Telegram said not ok.")
-            return ok
+        return json.loads(fetch(f"https://api.telegram.org/bot{token}/{method}",
+                                data=json.dumps(payload).encode(), accept="application/json"))
     except urllib.error.HTTPError as e:
-        print("!! Telegram error:", e.code, e.read().decode(errors="replace")[:300])
-        return False
+        print(f"!! Telegram {method} error:", e.code, e.read().decode(errors="replace")[:300])
     except Exception as e:
-        print("!! Telegram error:", e)
-        return False
+        print(f"!! Telegram {method} error:", e)
+    return None
+
+
+def build_message(now, slot, person, routes, lines, dashboard_url):
+    e = html.escape
+    worst = max(r["level"] for r in routes)
+    n = len(routes)
+    hit = [r for r in routes if r["level"] == worst]
+    if worst == 0:
+        head = "🟢 <b>All your routes look normal</b>" if n > 1 else "🟢 <b>Looks normal</b>"
+    elif worst < 0:
+        head = "⚪ <b>Couldn't check</b>"
+    else:
+        word = "Disruption" if worst == 2 else "Delays"
+        head = f"{VERDICT[worst][0]} <b>{word}" + (f" on {len(hit)} of {n} routes</b>" if n > 1 else "</b>")
+        best = min(routes, key=lambda r: (r["level"] if r["level"] >= 0 else 9))
+        if n > 1 and best["level"] < worst:
+            head += f"\nBest option: {e(best['name'])}"
+    when = {"test": "🧪 Test message", "urgent": "⚡ Urgent alert"}.get(slot) or f"{fmt_time(slot)} check"
+    lines_txt = [head, f"<i>{when} · {now.strftime('%a %d %b, %I:%M%p').replace(' 0', ' ')}</i>", ""]
+    for r in routes:
+        lines_txt.append(f"{VERDICT[r['level']][0]} <b>{e(r['name'])}</b>  {e(r['summary'])}")
+        if r["note"]:
+            lines_txt.append(f"     {e(r['note'])}")
+    lines_txt.append("")
+    for lr in lines.values():
+        icon = "✖️" if lr["level"] < 0 else ["✅", "⚠️", "🚨"][lr["level"]]
+        bits = [s["summary"] for s in lr["sources"] if s["ok"] and s["level"] >= 1]
+        lines_txt.append(f"{icon} {e(lr['name'])}" + (f": {e(bits[0])}" if bits else ""))
+    problems = sorted((i for lr in lines.values() for i in lr["items"] if i["level"] >= 1),
+                      key=lambda i: i["time"], reverse=True)[:4]
+    if problems:
+        lines_txt += ["", "<b>Latest reports</b>"]
+        for i in problems:
+            lines_txt.append(f"• <a href=\"{e(i['url'])}\">{e(i['title'][:110])}</a> "
+                             f"<i>({e(i['source'])}, {ago(datetime.fromisoformat(i['time']), now)})</i>")
+    lines_txt += ["", "Was this right? Tap below. It's logged at the next check."]
+    key = now.strftime("%Y-%m-%dT%H:%M")
+    kb = [[{"text": "👍 Right", "callback_data": f"fb|{key}|up"},
+           {"text": "👎 Wrong", "callback_data": f"fb|{key}|down"}],
+          [{"text": "X live posts", "url": LINES["kjl"]["x"]}, {"text": "Threads", "url": LINES["kjl"]["threads"]}],
+          [{"text": "LRTDown.my", "url": LINES["kjl"]["lrtdown"]}, {"text": "Rapid KL on X", "url": MYRAPID_X}]]
+    if dashboard_url:
+        kb.insert(1, [{"text": "Open dashboard", "url": dashboard_url}])
+    return "\n".join(lines_txt), {"inline_keyboard": kb}, key
+
+
+def process_feedback(state, alerts):
+    """Read 👍/👎 taps since the last run, log them, and swap the buttons for a confirmation."""
+    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    res = tg("getUpdates", {"offset": state.get("tg_offset", 0) + 1, "allowed_updates": ["callback_query"],
+                            "timeout": 0})
+    if not res or not res.get("ok"):
+        return
+    log = load_json(FEEDBACK_FILE, [])
+    for up in res["result"]:
+        state["tg_offset"] = up["update_id"]
+        cq = up.get("callback_query")
+        if not cq or str(cq.get("message", {}).get("chat", {}).get("id")) != chat:
+            continue  # only the owner's taps count
+        parts = (cq.get("data") or "").split("|")
+        if len(parts) != 3 or parts[0] != "fb":
+            continue
+        _, key, vote = parts
+        log = [f for f in log if f["alert"] != key] + [{  # last tap wins
+            "alert": key, "vote": vote, "tapped_at": now_myt().isoformat(), "snapshot": alerts.get(key)}]
+        tg("answerCallbackQuery", {"callback_query_id": cq["id"], "text": "Logged, thanks"})
+        kb = cq["message"].get("reply_markup", {}).get("inline_keyboard", [])
+        if kb:
+            kb[0] = [{"text": "✓ Marked right" if vote == "up" else "✓ Marked wrong, thanks",
+                      "callback_data": f"fb|{key}|{vote}"}]
+            tg("editMessageReplyMarkup", {"chat_id": cq["message"]["chat"]["id"],
+                                          "message_id": cq["message"]["message_id"],
+                                          "reply_markup": {"inline_keyboard": kb}})
+        print(f"Feedback logged: {key} {vote}")
+    FEEDBACK_FILE.parent.mkdir(parents=True, exist_ok=True)
+    FEEDBACK_FILE.write_text(json.dumps(log[-500:], ensure_ascii=False, indent=1))
 
 
 def load_json(path, default):
@@ -474,56 +565,61 @@ def load_json(path, default):
         return default
 
 
+# ------------------------------------------------------------------ main
 def main():
     now = now_myt()
     test = os.environ.get("TEST_MODE", "").lower() == "true"
     dashboard_url = os.environ.get("DASHBOARD_URL", "").strip()
-    state = load_json(STATE_FILE, {"sent": {}, "last_level": 0})
+    state = load_json(STATE_FILE, {"sent": {}})
+    state.setdefault("alerts", {})
 
-    sources = []
-    for fn in (src_lrtdown, src_myrapid, src_google_news):
-        try:
-            sources.append(fn(now))
-        except Exception as e:  # never let one source break the run
-            sources.append({"name": fn.__name__.replace("src_", ""), "url": "", "ok": False,
-                            "level": 0, "summary": f"Error: {e}", "items": []})
-    for s in sources:
-        print(f"[{s['name']}] ok={s['ok']} level={s['level']} :: {s['summary']}")
+    process_feedback(state, state["alerts"])
 
-    level = overall(sources)
-    items = sorted((i for s in sources for i in s["items"]), key=lambda i: i["time"], reverse=True)
-    route = route_stations()
-    route_hits = {st for i in items if i["level"] >= 1 for st in i["stations"] if st in route}
+    used = sorted({leg[0] for p in PEOPLE for r in p["routes"] for leg in r["legs"]}, key=list(LINES).index)
+    lines = {l: check_line(l, now) for l in used}
 
-    slot = current_slot(now, state, test)
-    urgent = (
-        URGENT_ALERTS_BETWEEN_SLOTS and slot is None and level == 2
-        and state.get("last_level", 0) < 2 and now.weekday() < 5 and 6 <= now.hour < 22
-    )
+    people = []
+    for p in PEOPLE:
+        routes = [assess_route(r, lines) for r in p["routes"]]
+        people.append({"id": p["id"], "name": p["name"], "holidays": p["holidays"],
+                       "holiday_today": now.strftime("%Y-%m-%d") in HOLIDAYS.get(p["holidays"], []),
+                       "level": max(r["level"] for r in routes), "routes": routes})
 
-    sent_msg = False
-    if slot or urgent:
-        text, kb = build_message(now, slot or "urgent", level, sources, items, route_hits, dashboard_url)
-        print("\n----- message -----\n" + text + "\n-------------------")
-        sent_msg = send_telegram(text, kb)
-        if slot and slot != "test" and sent_msg:
-            today = now.strftime("%Y-%m-%d")
-            state.setdefault("sent", {}).setdefault(today, []).append(slot)
-    else:
-        print("Not an alert time. Updating the dashboard only.")
+    sent_msg, slot = False, None
+    owner = next((p for p in PEOPLE if p.get("telegram")), None)
+    if owner:
+        me = next(x for x in people if x["id"] == owner["id"])
+        slot = current_slot(now, state, test, owner)
+        urgent = (URGENT_ALERTS_BETWEEN_SLOTS and slot is None and me["level"] == 2
+                  and state.get("last_level", 0) < 2 and now.weekday() < 5 and 6 <= now.hour < 22)
+        if slot or urgent:
+            text, kb, key = build_message(now, slot or "urgent", owner, me["routes"], lines, dashboard_url)
+            print("\n----- message -----\n" + text + "\n-------------------")
+            res = tg("sendMessage", {"chat_id": os.environ.get("TELEGRAM_CHAT_ID", "").strip(), "text": text,
+                                     "parse_mode": "HTML", "disable_web_page_preview": True, "reply_markup": kb})
+            sent_msg = bool(res and res.get("ok"))
+            if not os.environ.get("TELEGRAM_BOT_TOKEN"):
+                print("!! TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing. Check your GitHub secrets.")
+            if sent_msg:
+                state["alerts"][key] = {"level": me["level"], "routes": {r["id"]: r["level"] for r in me["routes"]},
+                                        "lines": {l: v["level"] for l, v in lines.items()},
+                                        "top": [i["title"] for v in lines.values() for i in v["items"]][:3]}
+                if slot and slot != "test":
+                    state.setdefault("sent", {}).setdefault(now.strftime("%Y-%m-%d"), []).append(slot)
+        else:
+            print("Not an alert time. Updating the dashboard only.")
+        state["last_level"] = max(me["level"], 0)
 
-    # keep only the last 7 days of "sent" records
-    cutoff = (now - timedelta(days=7)).strftime("%Y-%m-%d")
+    cutoff = (now - timedelta(days=14)).strftime("%Y-%m-%d")
     state["sent"] = {d: v for d, v in state.get("sent", {}).items() if d >= cutoff}
-    state["last_level"] = max(level, 0)
+    state["alerts"] = {k: v for k, v in state["alerts"].items() if k >= cutoff}
 
     # ---- dashboard data
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    emoji, title, advice = VERDICT[level]
     next_slot = None
-    for d in range(0, 8):
+    for d in range(0, 10):
         day = now + timedelta(days=d)
-        if day.weekday() >= 5:
+        if day.weekday() >= 5 or (owner and day.strftime("%Y-%m-%d") in HOLIDAYS.get(owner["holidays"], [])):
             continue
         for h, m, _ in ALERT_SLOTS:
             t = day.replace(hour=h, minute=m, second=0, microsecond=0)
@@ -533,30 +629,33 @@ def main():
         if next_slot:
             break
 
+    fb = load_json(FEEDBACK_FILE, [])
+    week = (now - timedelta(days=7)).isoformat()
     status = {
         "checked_at": now.isoformat(),
-        "level": level, "emoji": emoji, "title": title, "advice": advice,
-        "route": {"from": ROUTE_FROM, "to": ROUTE_TO, "hits": sorted(route_hits)},
-        "sources": [{k: s[k] for k in ("name", "url", "ok", "level", "summary")} for s in sources],
-        "items": items[:30],
-        "links": LINKS,
+        "lines": lines,
+        "people": people,
         "next_alert": next_slot,
         "alert_slots": [f"{h:02d}:{m:02d}" for h, m, _ in ALERT_SLOTS],
-        "notified": bool(sent_msg),
-        "slot": slot,
+        "myrapid_x": MYRAPID_X,
+        "feedback": {"up": sum(f["vote"] == "up" for f in fb if f["tapped_at"] >= week),
+                     "down": sum(f["vote"] == "down" for f in fb if f["tapped_at"] >= week)},
+        "notified": sent_msg, "slot": slot,
     }
     (DATA_DIR / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
 
+    all_items = sorted((i for v in lines.values() for i in v["items"]), key=lambda i: i["time"], reverse=True)
+    top = next((i["title"][:120] for i in all_items if i["level"] >= 1), "")
     history = load_json(DATA_DIR / "history.json", [])
-    history.append({"t": now.isoformat(), "level": level, "slot": slot,
-                    "top": (items[0]["title"][:120] if items and items[0]["level"] >= 1 else "")})
-    history = history[-600:]
-    (DATA_DIR / "history.json").write_text(json.dumps(history, ensure_ascii=False))
+    history.append({"t": now.isoformat(), "slot": slot, "top": top,
+                    "level": people[0]["level"] if people else 0,
+                    "people": {p["id"]: {r["id"]: r["level"] for r in p["routes"]} for p in people}})
+    (DATA_DIR / "history.json").write_text(json.dumps(history[-800:], ensure_ascii=False))
 
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     STATE_FILE.write_text(json.dumps(state, indent=1))
 
-    if (slot or urgent) and not sent_msg:
+    if owner and slot and not sent_msg:
         sys.exit(1)  # makes the GitHub run show red so you notice
 
 
