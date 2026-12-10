@@ -1,6 +1,6 @@
 {
- "name": "KJ Line Status",
- "short_name": "KJ Line",
+ "name": "TrenOk",
+ "short_name": "TrenOk",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
