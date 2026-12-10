@@ -219,7 +219,7 @@
     box-shadow: inset 0 1px 0 var(--rim), 0 0 0 1px var(--hairline), var(--lift);
     transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
   .here.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-  .here .pin { width: 10px; height: 10px; border-radius: 5px; background: #e0115f; box-shadow: 0 0 0 4px rgba(224, 17, 95, 0.18); flex: none; }
+  .here .pin { width: 10px; height: 10px; border-radius: 5px; background: var(--pin, #e0115f); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pin, #e0115f) 20%, transparent); flex: none; }
   .here.off .pin { background: var(--none); box-shadow: 0 0 0 4px var(--none-soft); }
   .here b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
   .here small { display: block; font-size: 13px; color: var(--text-2); margin-top: 1px; }
@@ -245,7 +245,7 @@
 <div class="page">
   <div class="bar" id="bar">
     <span class="bar-title" id="bartitle">Routes</span>
-    <button class="icon-btn" id="where" aria-label="Where am I on the Kelana Jaya line">
+    <button class="icon-btn" id="where" aria-label="Where am I on the train">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8z"/></svg>
     </button>
     <button class="icon-btn" id="theme" aria-label="Theme"></button>
@@ -493,57 +493,69 @@ async function load() {
   }
 }
 
-/* ---------- where am I: snap a GPS fix onto the Kelana Jaya line ---------- */
-// KJ1..KJ37 in order, [name, lat, lon] (Wikipedia; Ampang Park and KLCC approximate, they're underground anyway)
-const KJ = [["Gombak",3.23245,101.72436],["Taman Melati",3.21944,101.72167],["Wangsa Maju",3.20556,101.73139],["Sri Rampai",3.19889,101.73694],
-  ["Setiawangsa",3.17571,101.73586],["Jelatek",3.1673,101.7353],["Dato' Keramat",3.165,101.73167],["Damai",3.16444,101.72417],
-  ["Ampang Park",3.16004,101.71882],["KLCC",3.15894,101.71349],["Kampung Baru",3.16111,101.70639],["Dang Wangi",3.15667,101.70167],
-  ["Masjid Jamek",3.14967,101.69642],["Pasar Seni",3.1425,101.69528],["KL Sentral",3.1343,101.6864],["Bangsar",3.1275,101.67903],
-  ["Abdullah Hukum",3.11861,101.67278],["Kerinchi",3.11528,101.66806],["Universiti",3.11444,101.66167],["Taman Jaya",3.10389,101.645],
-  ["Asia Jaya",3.10417,101.63778],["Taman Paramount",3.10444,101.62306],["Taman Bahagia",3.11056,101.6125],["Kelana Jaya",3.11274,101.60201],
-  ["Lembah Subang",3.1121,101.5912],["Ara Damansara",3.10836,101.58647],["Glenmarie",3.0958,101.5905],["Subang Jaya",3.08472,101.58806],
-  ["SS15",3.0758,101.5861],["SS18",3.06711,101.58609],["USJ 7",3.05489,101.59188],["Taipan",3.04784,101.59014],
-  ["Wawasan",3.03507,101.58807],["USJ 21",3.03,101.58222],["Alam Megah",3.02336,101.57211],["Subang Alam",3.00972,101.57222],["Putra Heights",2.99606,101.57556]];
+/* ---------- where am I: snap a GPS fix onto the Kelana Jaya or Sri Petaling line ---------- */
+// Stations in line order, [name, lat, lon] (Wikipedia; Ampang Park and KLCC approximate, they're underground anyway)
+const GEO = {
+  kjl: { name: "Kelana Jaya", color: "#e0115f", st: [["Gombak",3.23245,101.72436],["Taman Melati",3.21944,101.72167],["Wangsa Maju",3.20556,101.73139],["Sri Rampai",3.19889,101.73694],
+    ["Setiawangsa",3.17571,101.73586],["Jelatek",3.1673,101.7353],["Dato' Keramat",3.165,101.73167],["Damai",3.16444,101.72417],
+    ["Ampang Park",3.16004,101.71882],["KLCC",3.15894,101.71349],["Kampung Baru",3.16111,101.70639],["Dang Wangi",3.15667,101.70167],
+    ["Masjid Jamek",3.14967,101.69642],["Pasar Seni",3.1425,101.69528],["KL Sentral",3.1343,101.6864],["Bangsar",3.1275,101.67903],
+    ["Abdullah Hukum",3.11861,101.67278],["Kerinchi",3.11528,101.66806],["Universiti",3.11444,101.66167],["Taman Jaya",3.10389,101.645],
+    ["Asia Jaya",3.10417,101.63778],["Taman Paramount",3.10444,101.62306],["Taman Bahagia",3.11056,101.6125],["Kelana Jaya",3.11274,101.60201],
+    ["Lembah Subang",3.1121,101.5912],["Ara Damansara",3.10836,101.58647],["Glenmarie",3.0958,101.5905],["Subang Jaya",3.08472,101.58806],
+    ["SS 15",3.0758,101.5861],["SS 18",3.06711,101.58609],["USJ 7",3.05489,101.59188],["Taipan",3.04784,101.59014],
+    ["Wawasan",3.03507,101.58807],["USJ 21",3.03,101.58222],["Alam Megah",3.02336,101.57211],["Subang Alam",3.00972,101.57222],["Putra Heights",2.99606,101.57556]] },
+  spl: { name: "Sri Petaling", color: "#a3313f", st: [["Sentul Timur",3.18583,101.69528],["Sentul",3.17833,101.69528],["Titiwangsa",3.17306,101.69528],["PWTC",3.16639,101.69333],
+    ["Sultan Ismail",3.16111,101.69389],["Bandaraya",3.15556,101.69417],["Masjid Jamek",3.14967,101.69642],["Plaza Rakyat",3.14444,101.70139],
+    ["Hang Tuah",3.14,101.70583],["Pudu",3.13494,101.712],["Chan Sow Lin",3.12778,101.71528],["Cheras",3.1125,101.71417],
+    ["Salak Selatan",3.10194,101.70611],["Bandar Tun Razak",3.08972,101.71222],["Bandar Tasik Selatan",3.07611,101.71056],["Sungai Besi",3.06394,101.708],
+    ["Bukit Jalil",3.05806,101.69194],["Sri Petaling",3.06139,101.68694],["Awan Besar",3.0621,101.6706],["Muhibbah",3.06206,101.6625],
+    ["Alam Sutera",3.05478,101.65644],["Kinrara BK5",3.05056,101.64422],["IOI Puchong Jaya",3.04808,101.62089],["Pusat Bandar Puchong",3.03328,101.61603],
+    ["Taman Perindustrian Puchong",3.02286,101.6135],["Bandar Puteri",3.01706,101.61283],["Puchong Perdana",3.00778,101.60497],["Puchong Prima",2.99994,101.59669],
+    ["Putra Heights",2.99606,101.57556]] },
+};
 
-// Returns pos along the line in station units (12.5 = halfway KJ13-KJ14) and metres off the line
+// Nearest line and spot on it: pos in station units (12.5 = halfway between stations 13 and 14), d = metres off the line
 function snap(lat, lon) {
   const m = ([, a, b]) => [(b - lon) * 111320 * Math.cos(lat * Math.PI / 180), (a - lat) * 110540]; // metres from the fix
   let best = { d: Infinity };
-  for (let i = 0; i < KJ.length - 1; i++) {
-    const [ax, ay] = m(KJ[i]), [bx, by] = m(KJ[i + 1]), dx = bx - ax, dy = by - ay;
+  for (const [line, { st }] of Object.entries(GEO)) for (let i = 0; i < st.length - 1; i++) {
+    const [ax, ay] = m(st[i]), [bx, by] = m(st[i + 1]), dx = bx - ax, dy = by - ay;
     const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy)));
     const d = Math.hypot(ax + t * dx, ay + t * dy);
-    if (d < best.d) best = { d, pos: i + t, seg: Math.hypot(dx, dy) };
+    if (d < best.d) best = { line, d, pos: i + t, seg: Math.hypot(dx, dy) };
   }
   return best;
 }
 
-// +1 = towards Putra Heights, -1 = towards Gombak, 0 = unknown
-function direction(pos) {
+// +1 = along the list order, -1 = against it, 0 = unknown
+function direction(fix) {
   const last = JSON.parse(store.get("here") || "null");
-  if (last && Date.now() - last.t < 10 * 60000 && Math.abs(pos - last.pos) > 0.15) return Math.sign(pos - last.pos);
+  if (last && last.line === fix.line && Date.now() - last.t < 10 * 60000 && Math.abs(fix.pos - last.pos) > 0.15) return Math.sign(fix.pos - last.pos);
   // shortcut: no movement seen yet, so guess from the saved trip: outbound before 2pm, homebound after
-  const leg = data?.people.find(p => p.id === pid)?.routes.flatMap(r => r.legs).find(l => l.line === "kjl");
+  const leg = data?.people.find(p => p.id === pid)?.routes.flatMap(r => r.legs).find(l => l.line === fix.line);
   if (!leg) return 0;
-  const idx = n => KJ.findIndex(s => s[0] === n);
+  const idx = n => GEO[fix.line].st.findIndex(s => s[0] === n);
   const out = Math.sign(idx(leg.to) - idx(leg.from));
   return +new Date().toLocaleString("en-US", { ...TZ, hour: "numeric", hourCycle: "h23" }) < 14 ? out : -out;
 }
 
 function describe(fix, dir) {
-  const i = Math.floor(fix.pos), t = fix.pos - i, a = KJ[i], b = KJ[Math.min(i + 1, KJ.length - 1)];
+  const { name, st } = GEO[fix.line];
+  const i = Math.floor(fix.pos), t = fix.pos - i, a = st[i], b = st[Math.min(i + 1, st.length - 1)];
   const near = t * fix.seg < 200 ? a : (1 - t) * fix.seg < 200 ? b : null;
-  if (fix.d > 1500) return { title: "Not on the Kelana Jaya line", sub: `Nearest station ${(near || (t < 0.5 ? a : b))[0]}, ${(fix.d / 1000).toFixed(1)} km away` };
-  const at = near && KJ.indexOf(near), next = dir === 0 ? null : near ? KJ[at + dir] : dir > 0 ? b : a;
+  if (fix.d > 1500) return { title: "Not on the Kelana Jaya or Sri Petaling line", sub: `Nearest station ${(near || (t < 0.5 ? a : b))[0]}, ${(fix.d / 1000).toFixed(1)} km away` };
+  const at = near && st.indexOf(near), next = dir === 0 ? null : near ? st[at + dir] : dir > 0 ? b : a;
   return {
     title: near ? `At ${near[0]}` : `Between ${a[0]} and ${b[0]}`,
-    sub: next ? `Next stop ${next[0]}` : near ? (at === 0 || at === KJ.length - 1 ? "End of the line" : "Direction not known yet") : "Tap again in a minute to see which way",
+    sub: `${name} line · ` + (next ? `Next stop ${next[0]}` : near ? (at === 0 || at === st.length - 1 ? "End of the line" : "Direction not known yet") : "Tap again in a minute to see which way"),
   };
 }
 
 const here = document.getElementById("here"), whereBtn = document.getElementById("where");
 let hereTimer;
-function showHere(title, sub, off) {
+function showHere(title, sub, off, color) {
+  if (color) here.style.setProperty("--pin", color);
   here.querySelector("b").textContent = title;
   here.querySelector("small").textContent = sub;
   here.classList.toggle("off", !!off);
@@ -556,14 +568,14 @@ whereBtn.addEventListener("click", () => {
   whereBtn.classList.add("loading");
   navigator.geolocation.getCurrentPosition(p => {
     whereBtn.classList.remove("loading");
-    const fix = snap(p.coords.latitude, p.coords.longitude), r = describe(fix, direction(fix.pos));
-    if (fix.d <= 1500) store.set("here", JSON.stringify({ pos: fix.pos, t: Date.now() }));
-    showHere(r.title, p.coords.accuracy > 500 ? `${r.sub} · weak GPS, rough guess` : r.sub);
+    const fix = snap(p.coords.latitude, p.coords.longitude), r = describe(fix, direction(fix));
+    if (fix.d <= 1500) store.set("here", JSON.stringify({ line: fix.line, pos: fix.pos, t: Date.now() }));
+    showHere(r.title, p.coords.accuracy > 500 ? `${r.sub} · weak GPS, rough guess` : r.sub, false, GEO[fix.line].color);
   }, err => {
     whereBtn.classList.remove("loading");
     if (err.code === 1) return showHere("Location is blocked", "Allow location for this page in your phone's settings", true);
     const last = JSON.parse(store.get("here") || "null"), mins = last && Math.round((Date.now() - last.t) / 60000);
-    showHere("No GPS signal", last && mins < 20 ? `Last seen near ${KJ[Math.round(last.pos)][0]}, ${mins} min ago` : "Underground from Ampang Park to Masjid Jamek, GPS can't reach", true);
+    showHere("No GPS signal", last?.line && mins < 20 ? `Last seen near ${GEO[last.line]?.st[Math.round(last.pos)][0]}, ${mins} min ago` : "Underground from Ampang Park to Masjid Jamek, GPS can't reach", true);
   }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 10000 });
 });
 
