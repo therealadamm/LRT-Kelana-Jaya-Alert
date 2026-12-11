@@ -89,8 +89,14 @@
     border-bottom: 1px solid transparent; transition: border-color 200ms ease;
   }
   .bar.scrolled { border-bottom-color: var(--hairline); }
-  .bar-title { flex: 1; font-size: 17px; font-weight: 600; opacity: 0; transition: opacity 200ms ease; }
+  /* App name sits top-left; once you scroll, it crossfades to the page title in the same spot */
+  .bar-left { flex: 1; display: grid; min-width: 0; }
+  .bar-left > * { grid-area: 1 / 1; align-self: center; transition: opacity 200ms ease; }
+  .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
+  .brand span { color: var(--acc-ink); }
+  .bar-title { font-size: 17px; font-weight: 600; opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bar.scrolled .bar-title { opacity: 1; }
+  .bar.scrolled .brand { opacity: 0; }
   @media (prefers-reduced-transparency: reduce) { .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
   .icon-btn {
@@ -241,7 +247,11 @@
 <div class="backdrop" aria-hidden="true"><i class="adam"></i><i class="firdaus"></i></div>
 <div class="page">
   <div class="bar" id="bar">
-    <span class="bar-title" id="bartitle">Routes</span>
+    <div class="bar-left">
+      <!-- App name: edit the text here (and in <title> / manifest.webmanifest) to rename -->
+      <div class="brand" id="brand">Tren<span>Ok</span></div>
+      <span class="bar-title" id="bartitle">Routes</span>
+    </div>
     <button class="icon-btn" id="where" aria-label="Where am I on the train">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8z"/></svg>
     </button>
@@ -252,7 +262,7 @@
   </div>
 
   <header class="title">
-    <div class="eyebrow" id="eyebrow">Klang Valley rail</div>
+    <div class="eyebrow" id="eyebrow">Commute</div>
     <h1 id="title">Routes</h1>
   </header>
 
