@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-11T07:00:44.588723+08:00",
+ "checked_at": "2026-12-11T10:53:23.974184+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -20,7 +20,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -404,6 +404,6 @@
   "up": 2,
   "down": 0
  },
- "notified": true,
- "slot": "07:00"
+ "notified": false,
+ "slot": null
 }
