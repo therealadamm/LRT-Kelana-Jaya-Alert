@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-11T19:40:25.605709+08:00",
+ "checked_at": "2026-12-11T19:54:05.991070+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -56,7 +56,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
