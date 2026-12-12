@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-12T10:50:15.173429+08:00",
+ "checked_at": "2026-12-12T11:17:38.124324+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -107,6 +107,42 @@
     "x": "https://x.com/search?q=%22mrt%20putrajaya%22%20OR%20%22putrajaya%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20putrajaya&serp_type=default&filter=recent",
     "lrtdown": "https://lrtdown.my/line/pyl"
+   }
+  },
+  "sbk": {
+   "id": "sbk",
+   "name": "MRT Kajang Line",
+   "short": "Kajang",
+   "color": "#047940",
+   "level": 0,
+   "sources": [
+    {
+     "name": "LRTDown.my",
+     "url": "https://lrtdown.my/line/sbk",
+     "ok": true,
+     "level": 0,
+     "summary": "No rider reports in the past hour"
+    },
+    {
+     "name": "Rapid KL (official)",
+     "url": "https://myrapid.com.my/",
+     "ok": true,
+     "level": 0,
+     "summary": "Line status: Normal Service"
+    },
+    {
+     "name": "News (Google News)",
+     "url": "https://news.google.com/search?q=%22MRT%20Kajang%22",
+     "ok": true,
+     "level": 0,
+     "summary": "Nothing in the past 60 min"
+    }
+   ],
+   "items": [],
+   "links": {
+    "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
+    "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
+    "lrtdown": "https://lrtdown.my/line/sbk"
    }
   }
  },
@@ -388,6 +424,70 @@
      "hits": [],
      "note": "",
      "summary": "Alam Megah → Ara Damansara"
+    }
+   ]
+  },
+  {
+   "id": "imran",
+   "name": "Imran",
+   "company": "",
+   "holidays": "KL",
+   "holiday_today": false,
+   "level": 0,
+   "routes": [
+    {
+     "id": "semantan",
+     "name": "Semantan",
+     "level": 0,
+     "legs": [
+      {
+       "line": "kjl",
+       "from": "Setiawangsa",
+       "to": "Pasar Seni",
+       "stations": [
+        "Setiawangsa",
+        "Jelatek",
+        "Dato' Keramat",
+        "Damai",
+        "Ampang Park",
+        "KLCC",
+        "Kampung Baru",
+        "Dang Wangi",
+        "Masjid Jamek",
+        "Pasar Seni"
+       ],
+       "codes": [
+        "KJ5",
+        "KJ6",
+        "KJ7",
+        "KJ8",
+        "KJ9",
+        "KJ10",
+        "KJ11",
+        "KJ12",
+        "KJ13",
+        "KJ14"
+       ]
+      },
+      {
+       "line": "sbk",
+       "from": "Pasar Seni",
+       "to": "Semantan",
+       "stations": [
+        "Pasar Seni",
+        "Muzium Negara",
+        "Semantan"
+       ],
+       "codes": [
+        "",
+        "",
+        ""
+       ]
+      }
+     ],
+     "hits": [],
+     "note": "",
+     "summary": "Setiawangsa → Semantan"
     }
    ]
   }
