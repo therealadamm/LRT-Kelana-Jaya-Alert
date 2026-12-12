@@ -14,12 +14,14 @@ TrenOk checks public sources for breakdowns, delays and long waits on the lines 
 |---|---|
 | **Telegram alerts** | A message at each person's own weekday times saying whether their routes are **Normal**, **Slow** or **Down**, plus an instant message the moment a route goes Down and another when it clears. Each message has 👍 / 👎 buttons so you can tell it when it got things wrong. |
 | **Sign up in one tap** | Family members don't set anything up: send them their link (`t.me/<bot>?start=<their id>`), they tap **Start**, done. `/stop` turns it off. |
-| **Phone dashboard** | A web page you add to your home screen like an app. Shows each person's routes, a status colour per route, and the latest reports with links. Switch between family members with the tabs at the top. |
+| **Phone dashboard** | A web page you add to your home screen like an app. Shows each person's routes, a status colour per route, and the latest reports with links. Tap the name at the top ("Adam's routes ⌄") to pick who's riding; the app then always opens on that person on that phone. |
 | **Where am I?** | The arrow button at the top. Uses your phone's GPS to tell you which station you're at or between, and the next stop. Works on the Kelana Jaya and Sri Petaling lines. Handy when you wake up on a packed train. (No GPS underground: Ampang Park to Masjid Jamek.) |
 | **Holiday aware** | No alerts on public holidays (KL and Selangor lists). |
 | **Light / dark mode** | Follows your phone, or tap the sun/moon button. |
 
-**Lines covered:** LRT Kelana Jaya, LRT Sri Petaling, MRT Putrajaya.
+**Lines covered:** LRT Kelana Jaya, LRT Sri Petaling, MRT Putrajaya, MRT Kajang.
+
+**People on it now:** Adam (Huawei), Firdaus (WEBQLO), Imran (MNRB).
 
 **What the labels mean:**
 - **Down**: Rapid KL confirms a stoppage, or 8+ riders report problems on LRTDown.my within an hour.
@@ -92,7 +94,7 @@ PEOPLE = [
 - `id`: short, lowercase, no spaces. Also used for the logo file name.
 - `telegram: True` for the one person who gets the Telegram messages. Everyone else only shows on the dashboard.
 - `holidays`: `"KL"` or `"Selangor"`, depending on where they work.
-- Each leg is `(line, from, to)`. Line is `kjl`, `spl` or `pyl`. **Station names must be spelled exactly as in the `LINES` list** in the same file (e.g. `"SS 15"`, not `"SS15"`). A route with a transfer has several legs.
+- Each leg is `(line, from, to)`. Line is `kjl`, `spl`, `pyl` or `sbk` (MRT Kajang). **Station names must be spelled exactly as in the `LINES` list** in the same file (e.g. `"SS 15"`, not `"SS15"`). A route with a transfer has several legs.
 
 Then add a logo for each person as `docs/logo-<id>.png` (transparent PNG is best), or skip it and no logo is shown.
 
@@ -126,7 +128,8 @@ GitHub's timer can be 5 to 15 minutes late. For on-time alerts, make free jobs o
 | Add next year's holidays | `HOLIDAYS` in `lrt_check.py` |
 | Rename the app | `id="brand"` and `<title>` in `docs/index.html`, plus `docs/manifest.webmanifest` |
 | Change the word above the name ("Commute") | `id="eyebrow"` in `docs/index.html` |
-| Change a person's colour | The `[data-person="..."]` lines near the top of `docs/index.html`. Only `adam` (red) and `firdaus` (purple) have colours; a new id uses red until you add a line for it. |
+| Change a person's colour | The `[data-person="..."]` lines near the top of `docs/index.html`. `adam` is red, `firdaus` purple, `imran` teal; a new id uses red until you add a line for it. |
+| Go back to the old design (Adam/Firdaus tabs) | The old version is saved on the `old-design` branch |
 
 If something breaks after an edit, open the file on GitHub, tap **History**, and go back to the last working version.
 
