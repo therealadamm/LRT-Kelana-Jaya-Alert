@@ -41,7 +41,7 @@ PEOPLE = [
     ]},
     {"id": "firdaus", "name": "Firdaus", "company": "WEBQLO", "holidays": "Selangor", "telegram": False, "routes": [
         {"id": "ara", "name": "Ara Damansara", "legs": [("kjl", "Alam Megah", "Ara Damansara")]},
-    ]},    {"id": "imran", "name": "Imran", "company": "", "holidays": "KL", "telegram": False, "routes": [
+    ]},    {"id": "imran", "name": "Imran", "company": "MNRB", "holidays": "KL", "telegram": False, "routes": [
         {"id": "semantan", "name": "Semantan", "legs": [("kjl", "Setiawangsa", "Pasar Seni"), ("sbk", "Pasar Seni", "Semantan")]},
     ]},
 ]
