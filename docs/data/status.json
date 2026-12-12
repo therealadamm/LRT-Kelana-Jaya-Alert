@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-12T11:17:38.124324+08:00",
+ "checked_at": "2026-12-12T11:20:23.742488+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -430,7 +430,7 @@
   {
    "id": "imran",
    "name": "Imran",
-   "company": "",
+   "company": "MNRB",
    "holidays": "KL",
    "holiday_today": false,
    "level": 0,
