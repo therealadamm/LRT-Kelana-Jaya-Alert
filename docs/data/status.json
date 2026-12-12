@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-11T22:58:35.745521+08:00",
+ "checked_at": "2026-12-12T10:50:15.173429+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -347,7 +347,7 @@
    "name": "Firdaus",
    "company": "WEBQLO",
    "holidays": "Selangor",
-   "holiday_today": true,
+   "holiday_today": false,
    "level": 0,
    "routes": [
     {
