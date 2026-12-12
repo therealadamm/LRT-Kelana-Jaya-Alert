@@ -25,27 +25,34 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check sources and send alert
+      - name: Check sources, send alerts, save dashboard data
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TEST_MODE: ${{ github.event.inputs.test }}
           DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python3 lrt_check.py
-
-      - name: Save dashboard data
-        if: always()
         run: |
           git config user.name "lrt-bot"
           git config user.email "lrt-bot@users.noreply.github.com"
-          git add docs/data data
-          if git diff --staged --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Update LRT status" -q
-          for i in 1 2 3; do
-            git pull --rebase -q && git push -q && exit 0
-            sleep 5
+          failed=0
+          # In rush hour this run keeps checking every 5 min for ~30 min (until the next run takes over),
+          # so a breakdown is caught within minutes even if GitHub starts the run late.
+          for i in 1 2 3 4 5 6; do
+            python3 lrt_check.py || failed=1
+            git add docs/data data
+            if ! git diff --staged --quiet; then
+              git commit -m "Update LRT status" -q
+              for t in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            fi
+            [ "$TEST_MODE" = "true" ] && break
+            hm=$((10#$(TZ=Asia/Kuala_Lumpur date +%H%M))); dow=$(TZ=Asia/Kuala_Lumpur date +%u)
+            rush=0
+            if [ "$dow" -le 5 ] && { [ $hm -ge 555 ] && [ $hm -lt 930 ] || [ $hm -ge 1625 ] && [ $hm -lt 2000 ]; }; then rush=1; fi
+            [ $rush = 1 ] && [ $i -lt 6 ] || break
+            sleep 290
           done
+          exit $failed

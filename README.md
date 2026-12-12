@@ -12,13 +12,22 @@ TrenOk checks public sources for breakdowns, delays and long waits on the lines 
 
 | Feature | What you get |
 |---|---|
-| **Telegram alerts** | A message on weekday mornings (6:30, 6:45, 7:00) and evening (5:45pm) saying whether your routes look normal, slow or disrupted. Each message has 👍 / 👎 buttons so you can tell it when it got things wrong. |
+| **Telegram alerts** | A message at each person's own weekday times saying whether their routes are **Normal**, **Slow** or **Down**, plus an instant message the moment a route goes Down and another when it clears. Each message has 👍 / 👎 buttons so you can tell it when it got things wrong. |
+| **Sign up in one tap** | Family members don't set anything up: send them their link (`t.me/<bot>?start=<their id>`), they tap **Start**, done. `/stop` turns it off. |
 | **Phone dashboard** | A web page you add to your home screen like an app. Shows each person's routes, a status colour per route, and the latest reports with links. Switch between family members with the tabs at the top. |
 | **Where am I?** | The arrow button at the top. Uses your phone's GPS to tell you which station you're at or between, and the next stop. Works on the Kelana Jaya and Sri Petaling lines. Handy when you wake up on a packed train. (No GPS underground: Ampang Park to Masjid Jamek.) |
 | **Holiday aware** | No alerts on public holidays (KL and Selangor lists). |
 | **Light / dark mode** | Follows your phone, or tap the sun/moon button. |
 
 **Lines covered:** LRT Kelana Jaya, LRT Sri Petaling, MRT Putrajaya.
+
+**What the labels mean:**
+- **Down**: Rapid KL confirms a stoppage, or 8+ riders report problems on LRTDown.my within an hour.
+- **Slow**: delays or long waits (Rapid KL says "delay", or 2+ rider reports, or news of delays).
+- **Unconfirmed**: a single rider report. Shown on the dashboard, never alerted on.
+- **Normal**: nothing reported.
+
+**How fast:** every 5 minutes in rush hour (6–9:30am, 4:30–8pm), every 30 minutes otherwise, weekdays 6am–10pm.
 
 **Where the status comes from:** [LRTDown.my](https://lrtdown.my), Rapid KL's own notices, and Google News headlines. The alerts also link to live X and Threads searches so you can see what riders are posting.
 
@@ -109,8 +118,11 @@ GitHub's timer can be 5 to 15 minutes late. For on-time alerts, make free jobs o
 
 | I want to… | Change this |
 |---|---|
-| Change alert times | `ALERT_SLOTS` in `lrt_check.py` **and** the matching `cron:` lines in `.github/workflows/lrt.yml` (those are UTC, Malaysia time minus 8 hours) |
-| Get messages any time a route goes red | `URGENT_ALERTS_BETWEEN_SLOTS = True` in `lrt_check.py` |
+| Change your alert times | `ALERT_SLOTS` in `lrt_check.py`. Inside rush hour that's all; outside it, also add a matching `cron:` line in `.github/workflows/lrt.yml` (UTC = Malaysia time minus 8 hours) |
+| Change someone else's alert times | Their `"alerts"` list in `PEOPLE`, e.g. `[(8, 0, 30), (18, 0, 45)]` |
+| Sign someone up for alerts | Send them `t.me/<your bot>?start=<their id>` and ask them to tap Start |
+| Turn off instant Down alerts | `URGENT_ALERTS_BETWEEN_SLOTS = False` in `lrt_check.py` |
+| Make "Down" stricter or looser | `LRTDOWN_DOWN` (rider reports per hour) and `DOWN_WORDS` in `lrt_check.py` |
 | Add next year's holidays | `HOLIDAYS` in `lrt_check.py` |
 | Rename the app | `id="brand"` and `<title>` in `docs/index.html`, plus `docs/manifest.webmanifest` |
 | Change the word above the name ("Commute") | `id="eyebrow"` in `docs/index.html` |

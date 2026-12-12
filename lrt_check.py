@@ -24,10 +24,14 @@ from pathlib import Path
 # ============================== SETTINGS ==================================
 # Telegram alert times (Malaysia time, 24h), Monday-Friday.
 # (hour, minute, how many minutes after that a late run still counts)
+# This is the default; a person can have their own "alerts" list in PEOPLE.
 ALERT_SLOTS = [(6, 30, 15), (6, 45, 15), (7, 0, 30), (17, 45, 45)]
 
-# Who travels where. "telegram": True gets the Telegram alerts (one person, the
-# TELEGRAM_CHAT_ID secret). "holidays" is where they work: "KL" or "Selangor".
+# Who travels where. "telegram": True is the owner, who gets alerts on the
+# TELEGRAM_CHAT_ID secret. Anyone else gets alerts by tapping their own link,
+# t.me/<your bot>?start=<id> (e.g. ?start=imran), then Start. No setup on their side.
+# "alerts" = their own alert times (leave out to use ALERT_SLOTS).
+# "holidays" is where they work: "KL" or "Selangor".
 # Each leg is (line, from station, to station), spelled as in LINES below.
 PEOPLE = [
     {"id": "adam", "name": "Adam", "company": "Huawei", "holidays": "KL", "telegram": True, "routes": [
@@ -39,9 +43,11 @@ PEOPLE = [
             ("pyl", "Sungai Besi", "Ampang Park"),
         ]},
     ]},
-    {"id": "firdaus", "name": "Firdaus", "company": "WEBQLO", "holidays": "Selangor", "telegram": False, "routes": [
+    {"id": "firdaus", "name": "Firdaus", "company": "WEBQLO", "holidays": "Selangor", "telegram": False,
+     "alerts": [(8, 0, 30), (18, 0, 45)], "routes": [
         {"id": "ara", "name": "Ara Damansara", "legs": [("kjl", "Alam Megah", "Ara Damansara")]},
-    ]},    {"id": "imran", "name": "Imran", "company": "MNRB", "holidays": "KL", "telegram": False, "routes": [
+    ]},    {"id": "imran", "name": "Imran", "company": "MNRB", "holidays": "KL", "telegram": False,
+     "alerts": [(8, 0, 30), (18, 0, 45)], "routes": [
         {"id": "semantan", "name": "Semantan", "legs": [("kjl", "Setiawangsa", "Pasar Seni"), ("sbk", "Pasar Seni", "Semantan")]},
     ]},
 ]
@@ -57,12 +63,14 @@ HOLIDAYS = {
                  "2027-08-31", "2027-09-16", "2027-10-28"],
 }
 
-# True = also message outside the alert times when a route goes red (weekdays 6am-10pm).
-URGENT_ALERTS_BETWEEN_SLOTS = False
+# True = message right away when someone's route goes Down (and again when it clears),
+# not just at their alert times. Weekdays 6am-10pm.
+URGENT_ALERTS_BETWEEN_SLOTS = True
 
 # Only reports this fresh can change the colour (minutes before the check).
 NOTICE_FRESH_MIN = 30   # Rapid KL notices
 NEWS_FRESH_MIN = 60     # news headlines (they lag a bit)
+LRTDOWN_DOWN = 8        # riders reporting on LRTDown.my in an hour before a line counts as Down
 # ==========================================================================
 
 LINES = {
@@ -148,6 +156,13 @@ BAD_WORDS = [
     "waiting time", "slow", "not moving", "shuttle", "revised service", "turn back",
     "gangguan", "lambat", "kelewatan", "rosak", "tergendala", "terhenti",
     "tersekat", "lama tunggu", "tunggu lama", "tak gerak",
+]
+# Words that mean the service is actually down, not just slow. Everything else in
+# BAD_WORDS counts as "Slow".
+DOWN_WORDS = [
+    "disruption", "disrupted", "breakdown", "broke down", "stalled", "halted", "suspended",
+    "not in service", "shuttle", "turn back", "service interruption", "stuck",
+    "gangguan", "tergendala", "terhenti", "rosak", "tersekat", "tak gerak",
 ]
 # Peak-hour crowding is routine, so it's shown as info and never turns an alert yellow.
 CROWD_WORDS = ["crowding", "crowded", "packed", "sesak", "kesesakan", "padat"]
@@ -259,10 +274,14 @@ def src_lrtdown(line, now):
         return out
     out["ok"] = True
     count = max(int(m.group(1)) if m else 0, int(m2.group(1)) if m2 else 0)
-    out["level"] = 2 if count >= 5 else 1 if count >= 2 else 0  # one lone report is too often noise
+    # Down = a big cluster of riders; Slow = a few; one lone report is shown but unconfirmed
+    out["level"] = 2 if count >= LRTDOWN_DOWN else 1 if count >= 2 else 0
     out["summary"] = (f"{count} rider report{'s' if count != 1 else ''} in the past hour"
                       if count else "No rider reports in the past hour")
-    if count:
+    if count == 1:
+        out["items"].append(item("1 rider reported a problem on LRTDown.my (unconfirmed)",
+                                 L["lrtdown"], "LRTDown.my", now, 0, [], line))
+    elif count:
         out["items"].append(item(f"{count} riders reported problems on LRTDown.my in the past hour",
                                  L["lrtdown"], "LRTDown.my", now, out["level"], [], line))
 
@@ -289,8 +308,10 @@ def src_lrtdown(line, now):
         lvl, kind = 0, "restored"
     elif has_any(notice, CROWD_WORDS):
         lvl, kind = 0, "routine crowding"
-    elif has_any(notice, BAD_WORDS):
+    elif has_any(notice, DOWN_WORDS):
         lvl, kind = 2, "problem"
+    elif has_any(notice, BAD_WORDS):
+        lvl, kind = 1, "delay"
     else:
         lvl, kind = 0, "info"
     fresh = age_min <= NOTICE_FRESH_MIN
@@ -337,13 +358,14 @@ def src_myrapid(line, now):
     parts = []
     if status:
         if status.lower() != "normal service":
-            out["level"] = 2
+            # Official, so trust it; but "delay" is Slow, only a real stoppage is Down
+            out["level"] = 1 if has_any(f"{status} {detail}", BAD_WORDS) and not has_any(f"{status} {detail}", DOWN_WORDS) else 2
             out["items"].append(item(f"Rapid KL status: {status}" + (f" — {detail}" if detail else ""),
-                                     MYRAPID, "Rapid KL", now, 2, stations_in(detail, line), line))
+                                     MYRAPID, "Rapid KL", now, out["level"], stations_in(detail, line), line))
         parts.append(f"Line status: {status}" + (f" ({detail[:120]})" if detail else ""))
     if alerts:
         url, title = alerts[0]
-        lvl = 0 if has_any(title, RESTORED_WORDS) else (2 if has_any(title, BAD_WORDS) else 1)
+        lvl = 0 if has_any(title, RESTORED_WORDS) else (2 if has_any(title, DOWN_WORDS) else 1 if has_any(title, BAD_WORDS) else 0)
         # The strip has no times; only trust a "problem" headline if the status table agrees
         if lvl and status and status.lower() == "normal service":
             lvl = 0
@@ -456,25 +478,46 @@ def assess_route(route, lines):
 
 
 # ------------------------------------------------------------------ alert timing
+def slots_for(person):
+    return person.get("alerts") or ALERT_SLOTS
+
+
+def workday(day, person):
+    return day.weekday() < 5 and day.strftime("%Y-%m-%d") not in HOLIDAYS.get(person["holidays"], [])
+
+
 def current_slot(now, state, test, person):
     if test:
         return "test"
-    if now.weekday() >= 5 or now.strftime("%Y-%m-%d") in HOLIDAYS.get(person["holidays"], []):
+    if not workday(now, person):
         return None
     sent = state.get("sent", {}).get(now.strftime("%Y-%m-%d"), [])
-    for h, m, window in ALERT_SLOTS:
+    for h, m, window in slots_for(person):
         start = now.replace(hour=h, minute=m, second=0, microsecond=0)
         label = f"{h:02d}:{m:02d}"
-        if start - timedelta(minutes=3) <= now < start + timedelta(minutes=window) and label not in sent:
+        tag = label if person.get("telegram") else f"{person['id']} {label}"  # owner keeps plain labels
+        if start - timedelta(minutes=3) <= now < start + timedelta(minutes=window) and tag not in sent:
             return label
+    return None
+
+
+def next_alert(now, person):
+    for d in range(10):
+        day = now + timedelta(days=d)
+        if not workday(day, person):
+            continue
+        for h, m, _ in slots_for(person):
+            t = day.replace(hour=h, minute=m, second=0, microsecond=0)
+            if t > now:
+                return t.isoformat()
     return None
 
 
 VERDICT = {
     -1: ("⚪", "Couldn't check"),
     0: ("🟢", "Normal"),
-    1: ("🟡", "Delays"),
-    2: ("🔴", "Disruption"),
+    1: ("🟡", "Slow"),
+    2: ("🔴", "Down"),
 }
 
 
@@ -508,23 +551,24 @@ def build_message(now, slot, person, routes, lines, dashboard_url):
     elif worst < 0:
         head = "⚪ <b>Couldn't check</b>"
     else:
-        word = "Disruption" if worst == 2 else "Delays"
+        word = VERDICT[worst][1]
         head = f"{VERDICT[worst][0]} <b>{word}" + (f" on {len(hit)} of {n} routes</b>" if n > 1 else "</b>")
         best = min(routes, key=lambda r: (r["level"] if r["level"] >= 0 else 9))
         if n > 1 and best["level"] < worst:
             head += f"\nBest option: {e(best['name'])}"
-    when = {"test": "🧪 Test message", "urgent": "⚡ Urgent alert"}.get(slot) or f"{fmt_time(slot)} check"
+    when = {"test": "🧪 Test message", "urgent": "⚡ Just now", "clear": "✅ Cleared"}.get(slot) or f"{fmt_time(slot)} check"
     lines_txt = [head, f"<i>{when} · {now.strftime('%a %d %b, %I:%M%p').replace(' 0', ' ')}</i>", ""]
     for r in routes:
         lines_txt.append(f"{VERDICT[r['level']][0]} <b>{e(r['name'])}</b>  {e(r['summary'])}")
         if r["note"]:
             lines_txt.append(f"     {e(r['note'])}")
     lines_txt.append("")
-    for lr in lines.values():
+    mine = [lines[l] for l in dict.fromkeys(leg["line"] for r in routes for leg in r["legs"])]
+    for lr in mine:
         icon = "✖️" if lr["level"] < 0 else ["✅", "⚠️", "🚨"][lr["level"]]
         bits = [s["summary"] for s in lr["sources"] if s["ok"] and s["level"] >= 1]
         lines_txt.append(f"{icon} {e(lr['name'])}" + (f": {e(bits[0])}" if bits else ""))
-    problems = sorted((i for lr in lines.values() for i in lr["items"] if i["level"] >= 1),
+    problems = sorted((i for lr in mine for i in lr["items"] if i["level"] >= 1),
                       key=lambda i: i["time"], reverse=True)[:4]
     if problems:
         lines_txt += ["", "<b>Latest reports</b>"]
@@ -535,32 +579,62 @@ def build_message(now, slot, person, routes, lines, dashboard_url):
     key = now.strftime("%Y-%m-%dT%H:%M")
     kb = [[{"text": "👍 Right", "callback_data": f"fb|{key}|up"},
            {"text": "👎 Wrong", "callback_data": f"fb|{key}|down"}],
-          [{"text": "X live posts", "url": LINES["kjl"]["x"]}, {"text": "Threads", "url": LINES["kjl"]["threads"]}],
-          [{"text": "LRTDown.my", "url": LINES["kjl"]["lrtdown"]}, {"text": "Rapid KL on X", "url": MYRAPID_X}]]
+          [{"text": "X live posts", "url": LINES[mine[0]["id"]]["x"]}, {"text": "Threads", "url": LINES[mine[0]["id"]]["threads"]}],
+          [{"text": "LRTDown.my", "url": LINES[mine[0]["id"]]["lrtdown"]}, {"text": "Rapid KL on X", "url": MYRAPID_X}]]
     if dashboard_url:
-        kb.insert(1, [{"text": "Open dashboard", "url": dashboard_url}])
+        kb.insert(1, [{"text": "Open dashboard", "url": f"{dashboard_url}?p={person['id']}"}])
     return "\n".join(lines_txt), {"inline_keyboard": kb}, key
 
 
-def process_feedback(state, alerts):
-    """Read 👍/👎 taps since the last run, log them, and swap the buttons for a confirmation."""
-    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    res = tg("getUpdates", {"offset": state.get("tg_offset", 0) + 1, "allowed_updates": ["callback_query"],
+def chat_of(person, state):
+    if person.get("telegram"):
+        return os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    return state.get("subs", {}).get(person["id"], "")
+
+
+def process_updates(state):
+    """Since the last run: log 👍/👎 taps, and sign people up when they tap their /start link."""
+    res = tg("getUpdates", {"offset": state.get("tg_offset", 0) + 1, "allowed_updates": ["callback_query", "message"],
                             "timeout": 0})
     if not res or not res.get("ok"):
         return
+    subs = state.setdefault("subs", {})
+    known = {chat_of(p, state): p["id"] for p in PEOPLE if chat_of(p, state)}
     log = load_json(FEEDBACK_FILE, [])
     for up in res["result"]:
         state["tg_offset"] = up["update_id"]
+        msg = up.get("message")
+        if msg:
+            chat, text = str(msg["chat"]["id"]), (msg.get("text") or "").strip()
+            who = next((p for p in PEOPLE if text.lower() == f"/start {p['id']}"), None)
+            if who and not who.get("telegram"):
+                subs[who["id"]] = chat
+                times = ", ".join(fmt_time(f"{h:02d}:{m:02d}") for h, m, _ in slots_for(who))
+                tg("sendMessage", {"chat_id": chat, "parse_mode": "HTML", "text":
+                    f"You're in, {html.escape(who['name'])} 👋\n\nYou'll get your route status on weekdays at {times}, "
+                    "and a message right away if your line goes down.\n\nSend /stop any time to stop."})
+                print(f"Signed up: {who['id']}")
+            elif text.lower() == "/stop":
+                gone = [pid for pid, c in subs.items() if c == chat]
+                for pid in gone:
+                    del subs[pid]
+                tg("sendMessage", {"chat_id": chat, "text": "Stopped. You won't get alerts any more." if gone
+                                   else "You weren't signed up."})
+            elif text.lower().startswith("/start"):
+                tg("sendMessage", {"chat_id": chat, "text": "Hi! Ask the person who runs TrenOk for your own sign-up link."})
+            continue
         cq = up.get("callback_query")
-        if not cq or str(cq.get("message", {}).get("chat", {}).get("id")) != chat:
-            continue  # only the owner's taps count
+        chat = str((cq or {}).get("message", {}).get("chat", {}).get("id"))
+        if not cq or chat not in known:
+            continue  # only taps from people we send to count
         parts = (cq.get("data") or "").split("|")
         if len(parts) != 3 or parts[0] != "fb":
             continue
         _, key, vote = parts
-        log = [f for f in log if f["alert"] != key] + [{  # last tap wins
-            "alert": key, "vote": vote, "tapped_at": now_myt().isoformat(), "snapshot": alerts.get(key)}]
+        pid = known[chat]
+        log = [f for f in log if not (f["alert"] == key and f.get("who", pid) == pid)] + [{  # last tap wins
+            "alert": key, "who": pid, "vote": vote, "tapped_at": now_myt().isoformat(),
+            "snapshot": state["alerts"].get(f"{pid} {key}") or state["alerts"].get(key)}]
         tg("answerCallbackQuery", {"callback_query_id": cq["id"], "text": "Logged, thanks"})
         kb = cq["message"].get("reply_markup", {}).get("inline_keyboard", [])
         if kb:
@@ -569,7 +643,7 @@ def process_feedback(state, alerts):
             tg("editMessageReplyMarkup", {"chat_id": cq["message"]["chat"]["id"],
                                           "message_id": cq["message"]["message_id"],
                                           "reply_markup": {"inline_keyboard": kb}})
-        print(f"Feedback logged: {key} {vote}")
+        print(f"Feedback logged: {pid} {key} {vote}")
     FEEDBACK_FILE.parent.mkdir(parents=True, exist_ok=True)
     FEEDBACK_FILE.write_text(json.dumps(log[-500:], ensure_ascii=False, indent=1))
 
@@ -589,7 +663,7 @@ def main():
     state = load_json(STATE_FILE, {"sent": {}})
     state.setdefault("alerts", {})
 
-    process_feedback(state, state["alerts"])
+    process_updates(state)
 
     used = sorted({leg[0] for p in PEOPLE for r in p["routes"] for leg in r["legs"]}, key=list(LINES).index)
     lines = {l: check_line(l, now) for l in used}
@@ -601,30 +675,42 @@ def main():
                        "holiday_today": now.strftime("%Y-%m-%d") in HOLIDAYS.get(p["holidays"], []),
                        "level": max(r["level"] for r in routes), "routes": routes})
 
-    sent_msg, slot = False, None
     owner = next((p for p in PEOPLE if p.get("telegram")), None)
-    if owner:
-        me = next(x for x in people if x["id"] == owner["id"])
-        slot = current_slot(now, state, test, owner)
-        urgent = (URGENT_ALERTS_BETWEEN_SLOTS and slot is None and me["level"] == 2
-                  and state.get("last_level", 0) < 2 and now.weekday() < 5 and 6 <= now.hour < 22)
-        if slot or urgent:
-            text, kb, key = build_message(now, slot or "urgent", owner, me["routes"], lines, dashboard_url)
-            print("\n----- message -----\n" + text + "\n-------------------")
-            res = tg("sendMessage", {"chat_id": os.environ.get("TELEGRAM_CHAT_ID", "").strip(), "text": text,
-                                     "parse_mode": "HTML", "disable_web_page_preview": True, "reply_markup": kb})
-            sent_msg = bool(res and res.get("ok"))
-            if not os.environ.get("TELEGRAM_BOT_TOKEN"):
-                print("!! TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing. Check your GitHub secrets.")
-            if sent_msg:
-                state["alerts"][key] = {"level": me["level"], "routes": {r["id"]: r["level"] for r in me["routes"]},
-                                        "lines": {l: v["level"] for l, v in lines.items()},
-                                        "top": [i["title"] for v in lines.values() for i in v["items"]][:3]}
-                if slot and slot != "test":
-                    state.setdefault("sent", {}).setdefault(now.strftime("%Y-%m-%d"), []).append(slot)
-        else:
-            print("Not an alert time. Updating the dashboard only.")
-        state["last_level"] = max(me["level"], 0)
+    sent_msg, slot, failed = False, None, False
+    last = state.setdefault("last", {})
+    for p in PEOPLE:
+        chat = chat_of(p, state)
+        if not chat:
+            continue
+        me = next(x for x in people if x["id"] == p["id"])
+        ps = current_slot(now, state, test, p)
+        lvl, was = max(me["level"], 0), last.get(p["id"], 0)
+        live = URGENT_ALERTS_BETWEEN_SLOTS and not ps and workday(now, p) and 6 <= now.hour < 22
+        kind = ps or ("urgent" if live and lvl == 2 and was < 2 else "clear" if live and was == 2 and lvl == 0 else None)
+        last[p["id"]] = lvl if lvl in (0, 2) else was  # Slow neither raises nor clears a Down alert
+        if not kind:
+            continue
+        text, kb, key = build_message(now, kind, p, me["routes"], lines, dashboard_url)
+        print(f"\n----- message to {p['id']} -----\n" + text + "\n-------------------")
+        res = tg("sendMessage", {"chat_id": chat, "text": text, "parse_mode": "HTML",
+                                 "disable_web_page_preview": True, "reply_markup": kb})
+        ok = bool(res and res.get("ok"))
+        if not os.environ.get("TELEGRAM_BOT_TOKEN"):
+            print("!! TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing. Check your GitHub secrets.")
+        if ok:
+            state["alerts"][key if p.get("telegram") else f"{p['id']} {key}"] = {
+                "level": me["level"], "routes": {r["id"]: r["level"] for r in me["routes"]},
+                "lines": {l: v["level"] for l, v in lines.items()},
+                "top": [i["title"] for v in lines.values() for i in v["items"]][:3]}
+            if ps and ps != "test":
+                state.setdefault("sent", {}).setdefault(now.strftime("%Y-%m-%d"), []).append(
+                    ps if p.get("telegram") else f"{p['id']} {ps}")
+        elif ps:
+            failed = True
+        if p is owner:
+            sent_msg, slot = ok, ps
+    if not sent_msg and not slot:
+        print("No alerts due. Updating the dashboard only.")
 
     cutoff = (now - timedelta(days=14)).strftime("%Y-%m-%d")
     state["sent"] = {d: v for d, v in state.get("sent", {}).items() if d >= cutoff}
@@ -632,18 +718,9 @@ def main():
 
     # ---- dashboard data
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    next_slot = None
-    for d in range(0, 10):
-        day = now + timedelta(days=d)
-        if day.weekday() >= 5 or (owner and day.strftime("%Y-%m-%d") in HOLIDAYS.get(owner["holidays"], [])):
-            continue
-        for h, m, _ in ALERT_SLOTS:
-            t = day.replace(hour=h, minute=m, second=0, microsecond=0)
-            if t > now:
-                next_slot = t.isoformat()
-                break
-        if next_slot:
-            break
+    next_slot = next_alert(now, owner) if owner else None
+    for x, p in zip(people, PEOPLE):
+        x["next_alert"] = next_alert(now, p) if chat_of(p, state) else None
 
     fb = load_json(FEEDBACK_FILE, [])
     week = (now - timedelta(days=7)).isoformat()
@@ -671,7 +748,7 @@ def main():
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     STATE_FILE.write_text(json.dumps(state, indent=1))
 
-    if owner and slot and not sent_msg:
+    if failed:
         sys.exit(1)  # makes the GitHub run show red so you notice
 
 

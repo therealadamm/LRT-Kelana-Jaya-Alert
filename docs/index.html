@@ -17,7 +17,7 @@
 <script>
   // Apply the saved theme before first paint so there's no flash
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-    document.documentElement.dataset.person = localStorage.getItem("person") || "adam"; } catch (e) {}
+    document.documentElement.dataset.person = new URLSearchParams(location.search).get("p") || localStorage.getItem("person") || "adam"; } catch (e) {}
 </script>
 <style>
   :root {
@@ -301,15 +301,15 @@
 
   <main id="app"><div class="err">Loading</div></main>
 
-  <footer>Checked every 30 minutes on weekdays from 6am to 10pm, and at each alert time. Sources: Rapid KL's status page, rider reports on LRTDown.my, and news. Rider reports are unofficial. A problem away from your stretch shows as yellow, not red.</footer>
+  <footer>Checked every 5 minutes in rush hour (6–9:30am, 4:30–8pm) and every 30 minutes otherwise, weekdays 6am–10pm. Down means Rapid KL confirms a stoppage or many riders report one; Slow means delays or long waits; a single rider report is shown as unconfirmed. A problem away from your stretch shows as Slow, not Down.</footer>
 </div>
 
 <script>
 const LEVEL = {
   "-1": { c: "--none", word: "No data", title: "Couldn't check", advice: "Sources didn't respond. Use the links below to check yourself" },
   "0":  { c: "--ok",   word: "Normal", title: "Running normally", advice: "No problems on your routes right now" },
-  "1":  { c: "--warn", word: "Delays", title: "Delays reported", advice: "Riders are reporting delays. Allow extra time" },
-  "2":  { c: "--bad",  word: "Disruption", title: "Disruption", advice: "Service is disrupted. Pick another route or leave earlier" },
+  "1":  { c: "--warn", word: "Slow", title: "Running slow", advice: "Delays or long waits reported. Allow extra time" },
+  "2":  { c: "--bad",  word: "Down", title: "Service down", advice: "Trains aren't running normally. Pick another route or leave earlier" },
 };
 const style = l => `--c:var(${LEVEL[l].c});--c-soft:var(${LEVEL[l].c}-soft)`;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -420,7 +420,7 @@ function weekGrid(history, slots, pid, first) {
     return `<div class="wk"><span class="d"${key === today ? ' style="color:var(--text);font-weight:500"' : ""}>${label}</span>${cells}</div>`;
   }).join("");
   return `<div class="week"><div class="wk head"><span></span>${slots.map(s => `<span>${slotLabel(s)}</span>`).join("")}</div>${rows}
-    <div class="legend"><span><i style="background:var(--ok-soft)"></i>Normal</span><span><i style="background:var(--warn)"></i>Delays</span><span><i style="background:var(--bad)"></i>Disruption</span><span><i style="background:var(--surface-2)"></i>No check</span></div></div>`;
+    <div class="legend"><span><i style="background:var(--ok-soft)"></i>Normal</span><span><i style="background:var(--warn)"></i>Slow</span><span><i style="background:var(--bad)"></i>Down</span><span><i style="background:var(--surface-2)"></i>No check</span></div></div>`;
 }
 
 const itemRow = (i, lines, info) => `
@@ -432,7 +432,9 @@ const itemRow = (i, lines, info) => `
   </a>`;
 
 /* ---------- page ---------- */
-let data = null, hist = [], pid = store.get("person");
+// ?p=imran (from the Telegram "Open dashboard" button) opens that person and remembers it
+let data = null, hist = [], pid = new URLSearchParams(location.search).get("p") || store.get("person");
+if (new URLSearchParams(location.search).get("p")) { store.set("person", pid); history.replaceState(null, "", location.pathname); }
 
 function render() {
   const st = data, people = st.people;
@@ -470,7 +472,7 @@ function render() {
       <p class="advice">${esc(advice)}</p>
       <div class="meta">
         <span class="${stale ? "stale" : ""}">Checked <b id="checked">${ago(st.checked_at)}</b>${stale ? " · may be out of date" : ""}</span>
-        ${p.holiday_today ? `<span>Public holiday in ${esc(p.holidays)}</span>` : (isFirst && st.next_alert ? `<span>Next alert <b>${clock(st.next_alert)}</b></span>` : "")}
+        ${p.holiday_today ? `<span>Public holiday in ${esc(p.holidays)}</span>` : ((p.next_alert ?? (isFirst && st.next_alert)) ? `<span>Next alert <b>${clock(p.next_alert ?? st.next_alert)}</b></span>` : "")}
       </div>
     </section>
 
