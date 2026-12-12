@@ -52,22 +52,25 @@
   /* Each person gets their company's colour. Huawei red; WEBQLO indigo on navy */
   :root, [data-person="adam"] { --acc: #cf0a2c; --acc-2: #8a061d; --acc-ink: #b00925; --tint: rgba(207, 10, 44, 0.16); }
   [data-person="firdaus"] { --acc: #574ce3; --acc-2: #262a5a; --acc-ink: #4a40d0; --tint: rgba(87, 76, 227, 0.16); }
+  [data-person="imran"] { --acc: #0a8f78; --acc-2: #064f44; --acc-ink: #087a66; --tint: rgba(10, 143, 120, 0.16); }
   :root { --glass: rgba(255, 255, 255, 0.72); --rim: rgba(255, 255, 255, 0.9); --lift: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.16); }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) { --glass: rgba(28, 28, 30, 0.62); --rim: rgba(255, 255, 255, 0.07); --lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -12px rgba(0, 0, 0, 0.7); }
     :root:not([data-theme="light"])[data-person="adam"] { --acc-ink: #ff5a6e; --tint: rgba(207, 10, 44, 0.32); }
     :root:not([data-theme="light"])[data-person="firdaus"] { --acc-ink: #90a5e8; --tint: rgba(87, 76, 227, 0.34); }
+    :root:not([data-theme="light"])[data-person="imran"] { --acc-ink: #4fd8b8; --tint: rgba(10, 143, 120, 0.32); }
   }
   :root[data-theme="dark"] { --glass: rgba(28, 28, 30, 0.62); --rim: rgba(255, 255, 255, 0.07); --lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -12px rgba(0, 0, 0, 0.7); }
   :root[data-theme="dark"][data-person="adam"] { --acc-ink: #ff5a6e; --tint: rgba(207, 10, 44, 0.32); }
   :root[data-theme="dark"][data-person="firdaus"] { --acc-ink: #90a5e8; --tint: rgba(87, 76, 227, 0.34); }
+  :root[data-theme="dark"][data-person="imran"] { --acc-ink: #4fd8b8; --tint: rgba(10, 143, 120, 0.32); }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; background: var(--bg); transition: background-color 200ms ease; }
   body { font: 100%/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
   a { color: inherit; text-decoration: none; }
   button, a { touch-action: manipulation; font: inherit; color: inherit; }
-  button, .row, .seg button, summary, .pill { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  button, .row, summary, .pill { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
   /* Tinted wash behind the glass; one layer per person so switching crossfades */
   .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg); }
@@ -75,7 +78,8 @@
     background: radial-gradient(140% 55% at 50% -8%, var(--t) 0%, transparent 70%), radial-gradient(90% 40% at 100% 30%, var(--t2) 0%, transparent 70%); }
   .backdrop .adam { --t: rgba(207, 10, 44, 0.22); --t2: rgba(207, 10, 44, 0.08); }
   .backdrop .firdaus { --t: rgba(87, 76, 227, 0.24); --t2: rgba(144, 165, 232, 0.12); }
-  [data-person="adam"] .backdrop .adam, [data-person="firdaus"] .backdrop .firdaus { opacity: 1; }
+  .backdrop .imran { --t: rgba(10, 143, 120, 0.22); --t2: rgba(79, 216, 184, 0.1); }
+  [data-person="adam"] .backdrop .adam, [data-person="firdaus"] .backdrop .firdaus, [data-person="imran"] .backdrop .imran { opacity: 1; }
   html { background: var(--bg); }
 
   .page { max-width: 560px; margin: 0 auto; padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 40px); }
@@ -114,10 +118,26 @@
   h1 .logo { height: 0.82em; width: auto; margin-right: 10px; vertical-align: -0.06em; }
   h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin-top: 6px; }
 
-  .seg { display: flex; padding: 2px; border-radius: 10px; background: var(--surface-2); margin-bottom: 16px; }
-  .seg button { flex: 1; border: 0; background: transparent; padding: 7px 8px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text-2); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
-  .seg { background: color-mix(in srgb, var(--surface-2) 80%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--acc-ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 1px var(--hairline); }
+  /* Title is the person switcher: tap it to open the "Who's riding?" sheet */
+  .who { display: inline-flex; align-items: center; border: 0; background: none; padding: 0; text-align: left; font: inherit; letter-spacing: inherit; cursor: pointer; transition: opacity 160ms ease; }
+  .who:active { opacity: 0.6; }
+  .who .down { width: 0.6em; height: 0.6em; margin-left: 8px; color: var(--text-3, var(--text-2)); flex: none; }
+  .sheet-wrap { position: fixed; inset: 0; z-index: 30; visibility: hidden; transition: visibility 0s 300ms; }
+  .sheet-wrap.open { visibility: visible; transition: none; }
+  .scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.36); opacity: 0; transition: opacity 300ms var(--ease-out); }
+  .sheet { position: absolute; left: 50%; bottom: 0; width: min(560px, 100%); transform: translate(-50%, 100%);
+    background: var(--bg); border-radius: 20px 20px 0 0; padding: 8px 16px calc(env(safe-area-inset-bottom, 0px) + 20px);
+    box-shadow: 0 -1px 0 var(--hairline), 0 -16px 40px -12px rgba(0, 0, 0, 0.3); transition: transform 300ms var(--ease-out); }
+  .sheet-wrap.open .scrim { opacity: 1; }
+  .sheet-wrap.open .sheet { transform: translate(-50%, 0); }
+  .grab { width: 36px; height: 5px; border-radius: 3px; background: var(--hairline); margin: 0 auto 12px; }
+  .sheet h4 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; padding: 0 4px 12px; }
+  .sheet .hint { font-size: 13px; color: var(--text-2); padding: 12px 4px 0; }
+  .pick { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+  .pick .dot { width: 32px; height: 32px; border-radius: 16px; background: var(--acc); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; flex: none; }
+  .pick .tick { width: 20px; height: 20px; color: var(--acc-ink); flex: none; opacity: 0; }
+  .pick[aria-checked="true"] .tick { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .sheet, .scrim { transition: opacity 200ms ease; } .sheet { transform: translate(-50%, 0); opacity: 0; } .sheet-wrap.open .sheet { opacity: 1; } }
 
   .card, .list, .week {
     background: var(--glass);
@@ -244,7 +264,7 @@
 </style>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"><i class="adam"></i><i class="firdaus"></i></div>
+<div class="backdrop" aria-hidden="true"><i class="adam"></i><i class="firdaus"></i><i class="imran"></i></div>
 <div class="page">
   <div class="bar" id="bar">
     <div class="bar-left">
@@ -266,9 +286,18 @@
     <h1 id="title">Routes</h1>
   </header>
 
-  <div class="seg" id="people" role="group" aria-label="Person"></div>
 
   <button class="here" id="here" aria-live="polite"><span class="pin"></span><span><b></b><small></small></span></button>
+
+  <div class="sheet-wrap" id="sheet">
+    <div class="scrim" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle">
+      <div class="grab"></div>
+      <h4 id="sheettitle">Who's riding?</h4>
+      <div class="list" id="people" role="radiogroup"></div>
+      <p class="hint">TrenOk opens on whoever you pick here.</p>
+    </div>
+  </div>
 
   <main id="app"><div class="err">Loading</div></main>
 
@@ -414,11 +443,15 @@ function render() {
 
   document.documentElement.dataset.person = p.id;
 
+  const logo = x => x.company ? `<img class="logo" src="logo-${esc(x.id)}.png" alt="${esc(x.company)}" onerror="this.remove()">` : "";
   document.getElementById("people").innerHTML = people.map(x =>
-    `<button aria-pressed="${x.id === pid}" data-id="${x.id}">${esc(x.name)}</button>`).join("");
+    `<button class="row pick" role="radio" aria-checked="${x.id === pid}" data-id="${x.id}" data-person="${x.id}">
+      <span class="dot">${esc(x.name[0])}</span>
+      <div class="body"><div class="t">${esc(x.name)}</div><div class="s">${[x.company, `${x.routes.length} route${x.routes.length > 1 ? "s" : ""}`].filter(Boolean).map(esc).join(" · ")}</div></div>
+      <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join("");
   const t = `${p.name}'s routes`;
-  // Company logo next to the name; hidden if the file is missing
-  document.getElementById("title").innerHTML = (p.company ? `<img class="logo" src="logo-${esc(p.id)}.png" alt="${esc(p.company)}" onerror="this.remove()">` : "") + esc(t);
+  // Company logo next to the name (hidden if the file is missing); tapping the title opens the switcher
+  document.getElementById("title").innerHTML = `<button class="who" id="who" aria-haspopup="dialog" aria-label="${esc(t)}, switch person">${logo(p)}${esc(t)}<svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>`;
   document.getElementById("bartitle").textContent = t;
 
   const lvl = String(p.level);
@@ -474,11 +507,17 @@ function render() {
   </div>`;
 }
 
-document.getElementById("people").addEventListener("click", e => {
+const sheet = document.getElementById("sheet");
+const openSheet = on => { sheet.classList.toggle("open", on); if (on) sheet.querySelector('[aria-checked="true"]')?.focus(); };
+document.getElementById("title").addEventListener("click", e => { if (e.target.closest("#who")) openSheet(true); });
+sheet.addEventListener("click", e => {
+  if (e.target.closest("[data-close]")) return openSheet(false);
   const b = e.target.closest("button[data-id]");
-  if (!b || b.dataset.id === pid) return;
-  pid = b.dataset.id; store.set("person", pid); render();
+  if (!b) return;
+  if (b.dataset.id !== pid) { pid = b.dataset.id; store.set("person", pid); render(); scrollTo({ top: 0 }); }
+  openSheet(false);
 });
+addEventListener("keydown", e => { if (e.key === "Escape") openSheet(false); });
 
 async function load() {
   const btn = document.getElementById("refresh");

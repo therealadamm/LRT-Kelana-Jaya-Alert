@@ -41,6 +41,8 @@ PEOPLE = [
     ]},
     {"id": "firdaus", "name": "Firdaus", "company": "WEBQLO", "holidays": "Selangor", "telegram": False, "routes": [
         {"id": "ara", "name": "Ara Damansara", "legs": [("kjl", "Alam Megah", "Ara Damansara")]},
+    ]},    {"id": "imran", "name": "Imran", "company": "", "holidays": "KL", "telegram": False, "routes": [
+        {"id": "semantan", "name": "Semantan", "legs": [("kjl", "Setiawangsa", "Pasar Seni"), ("sbk", "Pasar Seni", "Semantan")]},
     ]},
 ]
 
@@ -107,13 +109,27 @@ LINES = {
                      "Serdang Jaya", "UPM", "Taman Equine", "Putra Permai", "16 Sierra", "Cyberjaya Utara",
                      "Cyberjaya City Centre", "Putrajaya Sentral"],
     },
+    # key is LRTDown.my's id for this line (lrtdown.my/line/sbk)
+    "sbk": {
+        "name": "MRT Kajang Line", "short": "Kajang", "table": "Kajang Line", "color": "#047940",
+        "match": r"mrt kajang|kajang line|laluan kajang|\bsbk\b",
+        "news": ['"MRT Kajang"', '"Kajang line" MRT'],
+        "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
+        "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
+        "stations": ["Kwasa Damansara", "Kwasa Sentral", "Kota Damansara", "Surian", "Mutiara Damansara",
+                     "Bandar Utama", "TTDI", "Phileo Damansara", "Pusat Bandar Damansara", "Semantan",
+                     "Muzium Negara", "Pasar Seni", "Merdeka", "Bukit Bintang", "Tun Razak Exchange", "Cochrane",
+                     "Maluri", "Taman Pertama", "Taman Midah", "Taman Mutiara", "Taman Connaught", "Taman Suntex",
+                     "Sri Raya", "Bandar Tun Hussein Onn", "Batu 11 Cheras", "Bukit Dukung", "Sungai Jernih",
+                     "Stadium Kajang", "Kajang"],
+    },
 }
 for _k, _l in LINES.items():
     _l["id"] = _k
     _l["lrtdown"] = f"https://lrtdown.my/line/{_k}"
 
 # Station names that are also line or area names only count with "station"/"stesen" next to them
-AMBIGUOUS = {"Kelana Jaya", "Universiti", "Sri Petaling", "Putra Heights", "Sentul", "Cheras", "Ampang Park"}
+AMBIGUOUS = {"Kajang", "Kelana Jaya", "Universiti", "Sri Petaling", "Putra Heights", "Sentul", "Cheras", "Ampang Park"}
 
 MYT = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parent
