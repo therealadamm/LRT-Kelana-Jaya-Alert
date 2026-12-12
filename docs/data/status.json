@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-12T11:20:23.742488+08:00",
+ "checked_at": "2026-12-12T11:34:39.450387+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -376,7 +376,8 @@
      "note": "",
      "summary": "Alam Megah → Ampang Park"
     }
-   ]
+   ],
+   "next_alert": "2026-12-14T06:30:00+08:00"
   },
   {
    "id": "firdaus",
@@ -425,7 +426,8 @@
      "note": "",
      "summary": "Alam Megah → Ara Damansara"
     }
-   ]
+   ],
+   "next_alert": null
   },
   {
    "id": "imran",
@@ -489,7 +491,8 @@
      "note": "",
      "summary": "Setiawangsa → Semantan"
     }
-   ]
+   ],
+   "next_alert": null
   }
  ],
  "next_alert": "2026-12-14T06:30:00+08:00",
