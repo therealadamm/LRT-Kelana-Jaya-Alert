@@ -44,7 +44,8 @@
   ],
   "2026-12-14": [
    "06:30",
-   "06:45"
+   "06:45",
+   "07:00"
   ]
  },
  "last_level": 0,
@@ -150,6 +151,23 @@
     "sbk": 0
    },
    "top": []
+  },
+  "2026-12-14T07:22": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": [
+    "Rapid KL notice (7:00am, 22 min ago): Crowding notice"
+   ]
   }
  },
  "tg_offset": 195494890,
