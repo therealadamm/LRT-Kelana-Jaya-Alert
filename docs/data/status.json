@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T18:05:24.097320+08:00",
+ "checked_at": "2026-12-14T18:10:28.254383+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -35,7 +35,7 @@
      "title": "3 riders reported problems on LRTDown.my in the past hour",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-14T18:05:24.097320+08:00",
+     "time": "2026-12-14T18:10:28.254383+08:00",
      "level": 1,
      "stations": [],
      "line": "kjl"
@@ -66,7 +66,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
