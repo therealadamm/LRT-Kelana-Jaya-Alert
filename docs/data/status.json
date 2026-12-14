@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T21:58:02.011847+08:00",
+ "checked_at": "2026-12-14T23:34:57.175677+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -377,7 +377,13 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-15T06:30:00+08:00"
+   "next_alert": "2026-12-15T06:30:00+08:00",
+   "alert_slots": [
+    "06:30",
+    "06:45",
+    "07:00",
+    "17:45"
+   ]
   },
   {
    "id": "firdaus",
@@ -427,7 +433,13 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": null
+   "next_alert": "2026-12-15T07:15:00+08:00",
+   "alert_slots": [
+    "07:15",
+    "07:30",
+    "07:45",
+    "17:45"
+   ]
   },
   {
    "id": "imran",
@@ -492,7 +504,13 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": null
+   "next_alert": "2026-12-15T07:30:00+08:00",
+   "alert_slots": [
+    "07:30",
+    "07:45",
+    "08:00",
+    "17:45"
+   ]
   }
  ],
  "next_alert": "2026-12-15T06:30:00+08:00",
