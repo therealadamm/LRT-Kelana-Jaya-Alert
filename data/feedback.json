@@ -36,5 +36,84 @@
    },
    "top": []
   }
+ },
+ {
+  "alert": "2026-12-15T07:22",
+  "who": "adam",
+  "vote": "up",
+  "tapped_at": "2026-12-15T07:27:07.158962+08:00",
+  "snapshot": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": [
+    "Rapid KL notice (7:00am, 22 min ago): Crowding notice"
+   ]
+  }
+ },
+ {
+  "alert": "2026-12-15T07:01",
+  "who": "adam",
+  "vote": "up",
+  "tapped_at": "2026-12-15T07:27:08.064341+08:00",
+  "snapshot": null
+ },
+ {
+  "alert": "2026-12-15T06:55",
+  "who": "adam",
+  "vote": "up",
+  "tapped_at": "2026-12-15T07:27:08.982567+08:00",
+  "snapshot": null
+ },
+ {
+  "alert": "2026-12-15T06:45",
+  "who": "adam",
+  "vote": "up",
+  "tapped_at": "2026-12-15T07:27:09.900101+08:00",
+  "snapshot": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": []
+  }
+ },
+ {
+  "alert": "2026-12-15T06:30",
+  "who": "adam",
+  "vote": "up",
+  "tapped_at": "2026-12-15T07:27:10.842810+08:00",
+  "snapshot": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": []
+  }
  }
 ]

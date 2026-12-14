@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-15T07:22:08.077592+08:00",
+ "checked_at": "2026-12-15T07:27:06.819885+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 22 min ago (not counted: routine crowding)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 27 min ago (not counted: routine crowding)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:00am, 22 min ago): Crowding notice",
+     "title": "Rapid KL notice (7:00am, 27 min ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-60/",
      "source": "Rapid KL",
      "time": "2026-12-15T07:00:00+08:00",
@@ -534,9 +534,9 @@
  ],
  "myrapid_x": "https://x.com/MyRapidKL",
  "feedback": {
-  "up": 2,
+  "up": 7,
   "down": 0
  },
- "notified": true,
- "slot": "07:00"
+ "notified": false,
+ "slot": null
 }
