@@ -1,19 +1,19 @@
 {
- "checked_at": "2026-12-14T19:07:34.342331+08:00",
+ "checked_at": "2026-12-14T21:58:02.011847+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
    "name": "Kelana Jaya Line",
    "short": "Kelana Jaya",
    "color": "#D50032",
-   "level": 1,
+   "level": 0,
    "sources": [
     {
      "name": "LRTDown.my",
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
-     "level": 1,
-     "summary": "2 rider reports in the past hour"
+     "level": 0,
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -30,17 +30,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "2 riders reported problems on LRTDown.my in the past hour",
-     "url": "https://lrtdown.my/line/kjl",
-     "source": "LRTDown.my",
-     "time": "2026-12-14T19:07:34.342331+08:00",
-     "level": 1,
-     "stations": [],
-     "line": "kjl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -131,7 +121,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -148,17 +138,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
-     "url": "https://lrtdown.my/line/sbk",
-     "source": "LRTDown.my",
-     "time": "2026-12-14T19:07:34.342331+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "sbk"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
@@ -173,12 +153,12 @@
    "company": "Huawei",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 1,
+   "level": 0,
    "routes": [
     {
      "id": "klsentral",
      "name": "Menara Shell",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -239,7 +219,7 @@
     {
      "id": "intermark",
      "name": "Integra Tower",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -312,7 +292,7 @@
     {
      "id": "intermark-mrt",
      "name": "Integra Tower via MRT",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -405,12 +385,12 @@
    "company": "WEBQLO",
    "holidays": "Selangor",
    "holiday_today": false,
-   "level": 1,
+   "level": 0,
    "routes": [
     {
      "id": "ara",
      "name": "Ara Damansara",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -455,12 +435,12 @@
    "company": "MNRB",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 1,
+   "level": 0,
    "routes": [
     {
      "id": "semantan",
      "name": "Semantan",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
