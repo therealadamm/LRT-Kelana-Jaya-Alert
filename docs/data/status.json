@@ -1,26 +1,26 @@
 {
- "checked_at": "2026-12-14T07:46:41.957894+08:00",
+ "checked_at": "2026-12-14T17:45:29.756728+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
    "name": "Kelana Jaya Line",
    "short": "Kelana Jaya",
    "color": "#D50032",
-   "level": 0,
+   "level": 1,
    "sources": [
     {
      "name": "LRTDown.my",
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
-     "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 46 min ago (not counted: old)"
+     "level": 1,
+     "summary": "3 rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
     },
     {
      "name": "News (Google News)",
@@ -32,14 +32,12 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:00am, 46 min ago): Crowding notice",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-59/",
-     "source": "Rapid KL",
-     "time": "2026-12-14T07:00:00+08:00",
-     "level": 0,
-     "stations": [
-      "Pasar Seni"
-     ],
+     "title": "3 riders reported problems on LRTDown.my in the past hour",
+     "url": "https://lrtdown.my/line/kjl",
+     "source": "LRTDown.my",
+     "time": "2026-12-14T17:45:29.756728+08:00",
+     "level": 1,
+     "stations": [],
      "line": "kjl"
     }
    ],
@@ -66,9 +64,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -102,9 +100,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -138,9 +136,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -165,12 +163,12 @@
    "company": "Huawei",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 0,
+   "level": 1,
    "routes": [
     {
      "id": "klsentral",
      "name": "Menara Shell",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -231,7 +229,7 @@
     {
      "id": "intermark",
      "name": "Integra Tower",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -304,7 +302,7 @@
     {
      "id": "intermark-mrt",
      "name": "Integra Tower via MRT",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -389,7 +387,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-14T17:45:00+08:00"
+   "next_alert": "2026-12-15T06:30:00+08:00"
   },
   {
    "id": "firdaus",
@@ -397,12 +395,12 @@
    "company": "WEBQLO",
    "holidays": "Selangor",
    "holiday_today": false,
-   "level": 0,
+   "level": 1,
    "routes": [
     {
      "id": "ara",
      "name": "Ara Damansara",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -447,12 +445,12 @@
    "company": "MNRB",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 0,
+   "level": 1,
    "routes": [
     {
      "id": "semantan",
      "name": "Semantan",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -507,7 +505,7 @@
    "next_alert": null
   }
  ],
- "next_alert": "2026-12-14T17:45:00+08:00",
+ "next_alert": "2026-12-15T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -519,6 +517,6 @@
   "up": 2,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "17:45"
 }

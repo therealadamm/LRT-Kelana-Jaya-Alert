@@ -45,7 +45,8 @@
   "2026-12-14": [
    "06:30",
    "06:45",
-   "07:00"
+   "07:00",
+   "17:45"
   ]
  },
  "last_level": 0,
@@ -167,6 +168,23 @@
    },
    "top": [
     "Rapid KL notice (7:00am, 22 min ago): Crowding notice"
+   ]
+  },
+  "2026-12-14T17:45": {
+   "level": 1,
+   "routes": {
+    "klsentral": 1,
+    "intermark": 1,
+    "intermark-mrt": 1
+   },
+   "lines": {
+    "kjl": 1,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": [
+    "3 riders reported problems on LRTDown.my in the past hour"
    ]
   }
  },
