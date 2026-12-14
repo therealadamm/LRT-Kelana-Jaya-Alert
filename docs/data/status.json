@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T18:10:28.254383+08:00",
+ "checked_at": "2026-12-14T18:42:47.752150+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 1,
-     "summary": "3 rider reports in the past hour"
+     "summary": "2 rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,10 +32,10 @@
    ],
    "items": [
     {
-     "title": "3 riders reported problems on LRTDown.my in the past hour",
+     "title": "2 riders reported problems on LRTDown.my in the past hour",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-14T18:10:28.254383+08:00",
+     "time": "2026-12-14T18:42:47.752150+08:00",
      "level": 1,
      "stations": [],
      "line": "kjl"
@@ -131,7 +131,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "1 rider report in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -148,7 +148,17 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
+     "url": "https://lrtdown.my/line/sbk",
+     "source": "LRTDown.my",
+     "time": "2026-12-14T18:42:47.752150+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "sbk"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
