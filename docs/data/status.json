@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T23:34:57.175677+08:00",
+ "checked_at": "2026-12-15T06:30:42.669766+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -20,7 +20,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -377,7 +377,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-15T06:30:00+08:00",
+   "next_alert": "2026-12-15T06:45:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -513,7 +513,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-15T06:30:00+08:00",
+ "next_alert": "2026-12-15T06:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -525,6 +525,6 @@
   "up": 2,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "06:30"
 }

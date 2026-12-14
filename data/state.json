@@ -47,6 +47,9 @@
    "06:45",
    "07:00",
    "17:45"
+  ],
+  "2026-12-15": [
+   "06:30"
   ]
  },
  "last_level": 0,
@@ -186,6 +189,21 @@
    "top": [
     "3 riders reported problems on LRTDown.my in the past hour"
    ]
+  },
+  "2026-12-15T06:30": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": []
   }
  },
  "tg_offset": 195494890,
