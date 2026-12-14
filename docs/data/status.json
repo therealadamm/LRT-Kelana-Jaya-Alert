@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T18:57:40.421918+08:00",
+ "checked_at": "2026-12-14T19:02:37.520514+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -35,7 +35,7 @@
      "title": "2 riders reported problems on LRTDown.my in the past hour",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-14T18:57:40.421918+08:00",
+     "time": "2026-12-14T19:02:37.520514+08:00",
      "level": 1,
      "stations": [],
      "line": "kjl"
@@ -153,7 +153,7 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/sbk",
      "source": "LRTDown.my",
-     "time": "2026-12-14T18:57:40.421918+08:00",
+     "time": "2026-12-14T19:02:37.520514+08:00",
      "level": 0,
      "stations": [],
      "line": "sbk"
