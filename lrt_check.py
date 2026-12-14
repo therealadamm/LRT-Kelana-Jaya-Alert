@@ -44,10 +44,10 @@ PEOPLE = [
         ]},
     ]},
     {"id": "firdaus", "name": "Firdaus", "company": "WEBQLO", "holidays": "Selangor", "telegram": False,
-     "alerts": [(8, 0, 30), (18, 0, 45)], "routes": [
+     "alerts": [(7, 15, 15), (7, 30, 15), (7, 45, 15), (17, 45, 45)], "routes": [
         {"id": "ara", "name": "Ara Damansara", "legs": [("kjl", "Alam Megah", "Ara Damansara")]},
     ]},    {"id": "imran", "name": "Imran", "company": "MNRB", "holidays": "KL", "telegram": False,
-     "alerts": [(8, 0, 30), (18, 0, 45)], "routes": [
+     "alerts": [(7, 30, 15), (7, 45, 15), (8, 0, 30), (17, 45, 45)], "routes": [
         {"id": "semantan", "name": "Semantan", "legs": [("kjl", "Setiawangsa", "Pasar Seni"), ("sbk", "Pasar Seni", "Semantan")]},
     ]},
 ]
@@ -720,7 +720,8 @@ def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     next_slot = next_alert(now, owner) if owner else None
     for x, p in zip(people, PEOPLE):
-        x["next_alert"] = next_alert(now, p) if chat_of(p, state) else None
+        x["next_alert"] = next_alert(now, p)
+        x["alert_slots"] = [f"{h:02d}:{m:02d}" for h, m, _ in slots_for(p)]
 
     fb = load_json(FEEDBACK_FILE, [])
     week = (now - timedelta(days=7)).isoformat()
