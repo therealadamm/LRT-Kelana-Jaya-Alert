@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-16T06:55:27.295143+08:00",
+ "checked_at": "2026-12-16T07:22:16.436068+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "1 rider report in the past hour · Rapid KL: “Crowding notice” 22 min ago (not counted: routine crowding)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -30,7 +30,28 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
+     "url": "https://lrtdown.my/line/kjl",
+     "source": "LRTDown.my",
+     "time": "2026-12-16T07:22:16.436068+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "kjl"
+    },
+    {
+     "title": "Rapid KL notice (7:00am, 22 min ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-61/",
+     "source": "Rapid KL",
+     "time": "2026-12-16T07:00:00+08:00",
+     "level": 0,
+     "stations": [
+      "Pasar Seni"
+     ],
+     "line": "kjl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -54,9 +75,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -90,9 +111,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -126,9 +147,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -377,7 +398,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-16T07:00:00+08:00",
+   "next_alert": "2026-12-16T17:45:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -433,7 +454,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-16T07:15:00+08:00",
+   "next_alert": "2026-12-16T07:30:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -513,7 +534,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-16T07:00:00+08:00",
+ "next_alert": "2026-12-16T17:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -525,6 +546,6 @@
   "up": 7,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "07:00"
 }
