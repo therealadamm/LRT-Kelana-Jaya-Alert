@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-15T18:00:32.005684+08:00",
+ "checked_at": "2026-12-15T18:05:29.627736+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -20,7 +20,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
     },
     {
      "name": "News (Google News)",
@@ -71,7 +71,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -122,7 +122,7 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/pyl",
      "source": "LRTDown.my",
-     "time": "2026-12-15T18:00:32.005684+08:00",
+     "time": "2026-12-15T18:05:29.627736+08:00",
      "level": 0,
      "stations": [],
      "line": "pyl"
