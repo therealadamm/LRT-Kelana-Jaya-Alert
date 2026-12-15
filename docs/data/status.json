@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-16T07:37:10.952668+08:00",
+ "checked_at": "2026-12-16T07:42:08.526774+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour · Rapid KL: “Crowding notice” 37 min ago (not counted: old)"
+     "summary": "1 rider report in the past hour · Rapid KL: “Crowding notice” 42 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -35,13 +35,13 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-16T07:37:10.952668+08:00",
+     "time": "2026-12-16T07:42:08.526774+08:00",
      "level": 0,
      "stations": [],
      "line": "kjl"
     },
     {
-     "title": "Rapid KL notice (7:00am, 37 min ago): Crowding notice",
+     "title": "Rapid KL notice (7:00am, 42 min ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-61/",
      "source": "Rapid KL",
      "time": "2026-12-16T07:00:00+08:00",
