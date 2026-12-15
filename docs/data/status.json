@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-15T15:02:17.600207+08:00",
+ "checked_at": "2026-12-15T17:45:32.281316+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 5 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 45 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,12 +32,17 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (9:44am, 5 hr ago): Service restored",
-     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kelana-jaya-42/",
+     "title": "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-98/",
      "source": "Rapid KL",
-     "time": "2026-12-15T09:44:00+08:00",
+     "time": "2026-12-15T17:00:00+08:00",
      "level": 0,
-     "stations": [],
+     "stations": [
+      "KL Sentral",
+      "Bangsar",
+      "Abdullah Hukum",
+      "Kerinchi"
+     ],
      "line": "kjl"
     }
    ],
@@ -95,7 +100,7 @@
      "url": "https://lrtdown.my/line/pyl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "1 rider report in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -112,7 +117,17 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
+     "url": "https://lrtdown.my/line/pyl",
+     "source": "LRTDown.my",
+     "time": "2026-12-15T17:45:32.281316+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "pyl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20putrajaya%22%20OR%20%22putrajaya%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20putrajaya&serp_type=default&filter=recent",
@@ -387,7 +402,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-15T17:45:00+08:00",
+   "next_alert": "2026-12-16T06:30:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -443,7 +458,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-15T17:45:00+08:00",
+   "next_alert": "2026-12-16T07:15:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -514,7 +529,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-15T17:45:00+08:00",
+   "next_alert": "2026-12-16T07:30:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
@@ -523,7 +538,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-15T17:45:00+08:00",
+ "next_alert": "2026-12-16T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -535,6 +550,6 @@
   "up": 7,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "17:45"
 }
