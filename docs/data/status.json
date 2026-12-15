@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-15T07:47:03.773808+08:00",
+ "checked_at": "2026-12-15T15:02:17.600207+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour · Rapid KL: “Crowding notice” 47 min ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 5 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Sri Rampai, Wangsa Maju, Setiawangsa, Jelatek, Masjid Jamek dan Stesen Pasar Seni)”"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
     },
     {
      "name": "News (Google News)",
@@ -32,23 +32,12 @@
    ],
    "items": [
     {
-     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
-     "url": "https://lrtdown.my/line/kjl",
-     "source": "LRTDown.my",
-     "time": "2026-12-15T07:47:03.773808+08:00",
+     "title": "Rapid KL notice (9:44am, 5 hr ago): Service restored",
+     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kelana-jaya-42/",
+     "source": "Rapid KL",
+     "time": "2026-12-15T09:44:00+08:00",
      "level": 0,
      "stations": [],
-     "line": "kjl"
-    },
-    {
-     "title": "Rapid KL notice (7:00am, 47 min ago): Crowding notice",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-60/",
-     "source": "Rapid KL",
-     "time": "2026-12-15T07:00:00+08:00",
-     "level": 0,
-     "stations": [
-      "Pasar Seni"
-     ],
      "line": "kjl"
     }
    ],
@@ -77,7 +66,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -525,7 +514,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-15T08:00:00+08:00",
+   "next_alert": "2026-12-15T17:45:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
