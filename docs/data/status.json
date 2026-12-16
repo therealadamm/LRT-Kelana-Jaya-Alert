@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T07:42:20.635150+08:00",
+ "checked_at": "2026-12-17T07:47:17.651980+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -35,7 +35,7 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-17T07:42:20.635150+08:00",
+     "time": "2026-12-17T07:47:17.651980+08:00",
      "level": 0,
      "stations": [],
      "line": "kjl"
@@ -443,7 +443,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-17T07:45:00+08:00",
+   "next_alert": "2026-12-17T17:45:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -514,7 +514,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-17T07:45:00+08:00",
+   "next_alert": "2026-12-17T08:00:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
