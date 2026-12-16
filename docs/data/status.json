@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-16T07:47:06.606899+08:00",
+ "checked_at": "2026-12-16T12:31:42.731165+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,35 +13,26 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour · Rapid KL: “Crowding notice” 47 min ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 5 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22Kelana%20Jaya%22%20LRT",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
    "items": [
     {
-     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
-     "url": "https://lrtdown.my/line/kjl",
-     "source": "LRTDown.my",
-     "time": "2026-12-16T07:47:06.606899+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "kjl"
-    },
-    {
-     "title": "Rapid KL notice (7:00am, 47 min ago): Crowding notice",
+     "title": "Rapid KL notice (7:00am, 5 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-61/",
      "source": "Rapid KL",
      "time": "2026-12-16T07:00:00+08:00",
@@ -75,16 +66,16 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22LRT%20Sri%20Petaling%22",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
    "items": [],
@@ -111,16 +102,16 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Putrajaya%22",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
    "items": [],
@@ -147,16 +138,16 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Kajang%22",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
    "items": [],
@@ -525,7 +516,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-16T08:00:00+08:00",
+   "next_alert": "2026-12-16T17:45:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
