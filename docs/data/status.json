@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-16T18:10:14.856918+08:00",
+ "checked_at": "2026-12-16T19:43:15.554299+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 1 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 2 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
     },
     {
      "name": "News (Google News)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 1 hr ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 2 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-99/",
      "source": "Rapid KL",
      "time": "2026-12-16T17:00:00+08:00",
@@ -69,9 +69,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -105,9 +105,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -141,9 +141,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
