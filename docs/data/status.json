@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T03:38:50.817492+08:00",
+ "checked_at": "2026-12-17T05:00:19.635953+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 10 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -30,22 +30,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (5:00pm, 10 hr ago): Crowding notice",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-99/",
-     "source": "Rapid KL",
-     "time": "2026-12-16T17:00:00+08:00",
-     "level": 0,
-     "stations": [
-      "KL Sentral",
-      "Bangsar",
-      "Abdullah Hukum",
-      "Kerinchi"
-     ],
-     "line": "kjl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
