@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-16T12:31:42.731165+08:00",
+ "checked_at": "2026-12-16T17:45:35.966510+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 5 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 45 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -25,20 +25,23 @@
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22Kelana%20Jaya%22%20LRT",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:00am, 5 hr ago): Crowding notice",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-61/",
+     "title": "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-99/",
      "source": "Rapid KL",
-     "time": "2026-12-16T07:00:00+08:00",
+     "time": "2026-12-16T17:00:00+08:00",
      "level": 0,
      "stations": [
-      "Pasar Seni"
+      "KL Sentral",
+      "Bangsar",
+      "Abdullah Hukum",
+      "Kerinchi"
      ],
      "line": "kjl"
     }
@@ -73,9 +76,9 @@
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22LRT%20Sri%20Petaling%22",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
    "items": [],
@@ -109,9 +112,9 @@
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Putrajaya%22",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
    "items": [],
@@ -145,9 +148,9 @@
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Kajang%22",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
    "items": [],
@@ -389,7 +392,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-16T17:45:00+08:00",
+   "next_alert": "2026-12-17T06:30:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -445,7 +448,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-16T17:45:00+08:00",
+   "next_alert": "2026-12-17T07:15:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -516,7 +519,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-16T17:45:00+08:00",
+   "next_alert": "2026-12-17T07:30:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
@@ -525,7 +528,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-16T17:45:00+08:00",
+ "next_alert": "2026-12-17T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -537,6 +540,6 @@
   "up": 7,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "17:45"
 }
