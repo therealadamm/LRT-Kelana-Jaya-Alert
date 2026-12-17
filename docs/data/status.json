@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T00:02:13.668099+08:00",
+ "checked_at": "2026-12-18T02:24:36.721105+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 7 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 9 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 7 hr ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 9 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-100/",
      "source": "Rapid KL",
      "time": "2026-12-17T17:00:00+08:00",
@@ -100,7 +100,7 @@
      "url": "https://lrtdown.my/line/pyl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 11 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -117,17 +117,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (12:23pm, 11 hr ago): Service restored",
-     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-22/",
-     "source": "Rapid KL",
-     "time": "2026-12-17T12:23:00+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "pyl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20putrajaya%22%20OR%20%22putrajaya%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20putrajaya&serp_type=default&filter=recent",
