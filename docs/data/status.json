@@ -1,19 +1,19 @@
 {
- "checked_at": "2026-12-17T19:01:19.244911+08:00",
+ "checked_at": "2026-12-17T20:56:25.743532+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
    "name": "Kelana Jaya Line",
    "short": "Kelana Jaya",
    "color": "#D50032",
-   "level": 0,
+   "level": 1,
    "sources": [
     {
      "name": "LRTDown.my",
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
-     "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 2 hr ago (not counted: old)"
+     "level": 1,
+     "summary": "7 rider reports in the past hour · Rapid KL: “Crowding notice” 3 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,16 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 2 hr ago): Crowding notice",
+     "title": "7 riders reported problems on LRTDown.my in the past hour",
+     "url": "https://lrtdown.my/line/kjl",
+     "source": "LRTDown.my",
+     "time": "2026-12-17T20:56:25.743532+08:00",
+     "level": 1,
+     "stations": [],
+     "line": "kjl"
+    },
+    {
+     "title": "Rapid KL notice (5:00pm, 3 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-100/",
      "source": "Rapid KL",
      "time": "2026-12-17T17:00:00+08:00",
@@ -100,7 +109,7 @@
      "url": "https://lrtdown.my/line/pyl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 6 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 8 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -119,7 +128,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (12:23pm, 6 hr ago): Service restored",
+     "title": "Rapid KL notice (12:23pm, 8 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-22/",
      "source": "Rapid KL",
      "time": "2026-12-17T12:23:00+08:00",
@@ -139,14 +148,14 @@
    "name": "MRT Kajang Line",
    "short": "Kajang",
    "color": "#047940",
-   "level": 1,
+   "level": 0,
    "sources": [
     {
      "name": "LRTDown.my",
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
-     "level": 1,
-     "summary": "2 rider reports in the past hour"
+     "level": 0,
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -163,17 +172,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "2 riders reported problems on LRTDown.my in the past hour",
-     "url": "https://lrtdown.my/line/sbk",
-     "source": "LRTDown.my",
-     "time": "2026-12-17T19:01:19.244911+08:00",
-     "level": 1,
-     "stations": [],
-     "line": "sbk"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
@@ -188,12 +187,12 @@
    "company": "Huawei",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 0,
+   "level": 1,
    "routes": [
     {
      "id": "klsentral",
      "name": "Menara Shell",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -254,7 +253,7 @@
     {
      "id": "intermark",
      "name": "Integra Tower",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -327,7 +326,7 @@
     {
      "id": "intermark-mrt",
      "name": "Integra Tower via MRT",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -426,12 +425,12 @@
    "company": "WEBQLO",
    "holidays": "Selangor",
    "holiday_today": false,
-   "level": 0,
+   "level": 1,
    "routes": [
     {
      "id": "ara",
      "name": "Ara Damansara",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
