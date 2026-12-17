@@ -42,7 +42,7 @@ jobs:
           # In rush hour this run keeps checking every 5 min for ~45 min, overlapping the next run in case GitHub starts it late,
           # so a breakdown is caught within minutes even if GitHub starts the run late.
           for i in 1 2 3 4 5 6 7 8 9; do
-            python3 lrt_check.py || failed=1
+            timeout 150 python3 lrt_check.py || failed=1  # a hung source must never freeze the loop
             git add docs/data data
             if ! git diff --staged --quiet; then
               git commit -m "Update LRT status" -q
