@@ -25,7 +25,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
 
@@ -39,9 +39,9 @@ jobs:
           git config user.name "lrt-bot"
           git config user.email "lrt-bot@users.noreply.github.com"
           failed=0
-          # In rush hour this run keeps checking every 5 min for ~30 min (until the next run takes over),
+          # In rush hour this run keeps checking every 5 min for ~45 min, overlapping the next run in case GitHub starts it late,
           # so a breakdown is caught within minutes even if GitHub starts the run late.
-          for i in 1 2 3 4 5 6; do
+          for i in 1 2 3 4 5 6 7 8 9; do
             python3 lrt_check.py || failed=1
             git add docs/data data
             if ! git diff --staged --quiet; then
@@ -52,7 +52,7 @@ jobs:
             hm=$((10#$(TZ=Asia/Kuala_Lumpur date +%H%M))); dow=$(TZ=Asia/Kuala_Lumpur date +%u)
             rush=0
             if [ "$dow" -le 5 ] && { [ $hm -ge 555 ] && [ $hm -lt 930 ] || [ $hm -ge 1625 ] && [ $hm -lt 2000 ]; }; then rush=1; fi
-            [ $rush = 1 ] && [ $i -lt 6 ] || break
+            [ $rush = 1 ] && [ $i -lt 9 ] || break
             sleep 290
           done
           exit $failed
