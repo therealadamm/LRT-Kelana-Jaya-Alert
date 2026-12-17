@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T18:56:21.673010+08:00",
+ "checked_at": "2026-12-17T19:01:19.244911+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 1 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 2 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 1 hr ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 2 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-100/",
      "source": "Rapid KL",
      "time": "2026-12-17T17:00:00+08:00",
@@ -168,7 +168,7 @@
      "title": "2 riders reported problems on LRTDown.my in the past hour",
      "url": "https://lrtdown.my/line/sbk",
      "source": "LRTDown.my",
-     "time": "2026-12-17T18:56:21.673010+08:00",
+     "time": "2026-12-17T19:01:19.244911+08:00",
      "level": 1,
      "stations": [],
      "line": "sbk"
