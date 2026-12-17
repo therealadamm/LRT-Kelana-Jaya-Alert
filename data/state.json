@@ -444,11 +444,29 @@
     "sbk": 0
    },
    "top": []
+  },
+  "2026-12-18T07:52": {
+   "level": 2,
+   "routes": {
+    "klsentral": 2,
+    "intermark": 2,
+    "intermark-mrt": 2
+   },
+   "lines": {
+    "kjl": 2,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": [
+    "5 riders reported problems on LRTDown.my in the past hour",
+    "Rapid KL notice (7:39am, 13 min ago): Disruption"
+   ]
   }
  },
  "tg_offset": 195494904,
  "last": {
-  "adam": 0
+  "adam": 2
  },
  "subs": {}
 }
