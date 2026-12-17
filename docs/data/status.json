@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T07:47:17.651980+08:00",
+ "checked_at": "2026-12-17T10:21:29.033016+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -30,17 +30,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
-     "url": "https://lrtdown.my/line/kjl",
-     "source": "LRTDown.my",
-     "time": "2026-12-17T07:47:17.651980+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "kjl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -66,7 +56,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -514,7 +504,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-17T08:00:00+08:00",
+   "next_alert": "2026-12-17T17:45:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
