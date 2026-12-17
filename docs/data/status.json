@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T06:55:42.814689+08:00",
+ "checked_at": "2026-12-18T07:00:40.764333+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -377,7 +377,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-18T07:00:00+08:00",
+   "next_alert": "2026-12-18T17:45:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -513,7 +513,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-18T07:00:00+08:00",
+ "next_alert": "2026-12-18T17:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -525,6 +525,6 @@
   "up": 7,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "07:00"
 }
