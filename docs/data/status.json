@@ -1,26 +1,26 @@
 {
- "checked_at": "2026-12-17T13:46:33.459423+08:00",
+ "checked_at": "2026-12-17T17:45:32.505462+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
    "name": "Kelana Jaya Line",
    "short": "Kelana Jaya",
    "color": "#D50032",
-   "level": 0,
+   "level": 1,
    "sources": [
     {
      "name": "LRTDown.my",
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
-     "level": 0,
-     "summary": "No rider reports in the past hour"
+     "level": 1,
+     "summary": "4 rider reports in the past hour · Rapid KL: “Crowding notice” 45 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
     },
     {
      "name": "News (Google News)",
@@ -30,7 +30,31 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "4 riders reported problems on LRTDown.my in the past hour",
+     "url": "https://lrtdown.my/line/kjl",
+     "source": "LRTDown.my",
+     "time": "2026-12-17T17:45:32.505462+08:00",
+     "level": 1,
+     "stations": [],
+     "line": "kjl"
+    },
+    {
+     "title": "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-100/",
+     "source": "Rapid KL",
+     "time": "2026-12-17T17:00:00+08:00",
+     "level": 0,
+     "stations": [
+      "KL Sentral",
+      "Bangsar",
+      "Abdullah Hukum",
+      "Kerinchi"
+     ],
+     "line": "kjl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -56,7 +80,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -85,7 +109,7 @@
      "url": "https://lrtdown.my/line/pyl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 1 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 5 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -104,7 +128,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (12:23pm, 1 hr ago): Service restored",
+     "title": "Rapid KL notice (12:23pm, 5 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-22/",
      "source": "Rapid KL",
      "time": "2026-12-17T12:23:00+08:00",
@@ -163,12 +187,12 @@
    "company": "Huawei",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 0,
+   "level": 1,
    "routes": [
     {
      "id": "klsentral",
      "name": "Menara Shell",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -229,7 +253,7 @@
     {
      "id": "intermark",
      "name": "Integra Tower",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -302,7 +326,7 @@
     {
      "id": "intermark-mrt",
      "name": "Integra Tower via MRT",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -387,7 +411,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-17T17:45:00+08:00",
+   "next_alert": "2026-12-18T06:30:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -401,12 +425,12 @@
    "company": "WEBQLO",
    "holidays": "Selangor",
    "holiday_today": false,
-   "level": 0,
+   "level": 1,
    "routes": [
     {
      "id": "ara",
      "name": "Ara Damansara",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -443,7 +467,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-17T17:45:00+08:00",
+   "next_alert": "2026-12-18T07:15:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -457,12 +481,12 @@
    "company": "MNRB",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 0,
+   "level": 1,
    "routes": [
     {
      "id": "semantan",
      "name": "Semantan",
-     "level": 0,
+     "level": 1,
      "legs": [
       {
        "line": "kjl",
@@ -514,7 +538,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-17T17:45:00+08:00",
+   "next_alert": "2026-12-18T07:30:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
@@ -523,7 +547,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-17T17:45:00+08:00",
+ "next_alert": "2026-12-18T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -535,6 +559,6 @@
   "up": 7,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "17:45"
 }
