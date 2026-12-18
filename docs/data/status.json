@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T13:14:37.523504+08:00",
+ "checked_at": "2026-12-18T17:45:37.068519+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 5 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -30,17 +30,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (8:02am, 5 hr ago): Service restored",
-     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kelana-jaya-43/",
-     "source": "Rapid KL",
-     "time": "2026-12-18T08:02:00+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "kjl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -66,7 +56,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -387,7 +377,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-18T17:45:00+08:00",
+   "next_alert": "2026-12-21T06:30:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -443,7 +433,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-18T17:45:00+08:00",
+   "next_alert": "2026-12-21T07:15:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -514,7 +504,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-18T17:45:00+08:00",
+   "next_alert": "2026-12-21T07:30:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
@@ -523,7 +513,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-18T17:45:00+08:00",
+ "next_alert": "2026-12-21T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -535,6 +525,6 @@
   "up": 5,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "17:45"
 }
