@@ -103,12 +103,17 @@
   .bar.scrolled .brand { opacity: 0; }
   @media (prefers-reduced-transparency: reduce) { .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
+  /* All top-bar actions live in one capsule, like an iOS toolbar */
+  .tools { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 22px;
+    background: var(--surface); box-shadow: 0 0 0 1px var(--hairline); }
+  .tools .sep { width: 1px; height: 18px; background: var(--hairline); margin: 0 2px; }
   .icon-btn {
     width: 36px; height: 36px; border-radius: 18px; border: 0; display: grid; place-items: center;
-    background: var(--surface); color: var(--text-2); box-shadow: 0 0 0 1px var(--hairline);
-    transition: transform 160ms var(--ease-out), background-color 160ms ease; cursor: pointer;
+    background: transparent; color: var(--text-2);
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease; cursor: pointer;
   }
-  .icon-btn:active { transform: scale(0.94); }
+  .icon-btn:active { transform: scale(0.92); background: var(--surface-2); }
+  .icon-btn[aria-expanded="true"] { color: var(--acc-ink); background: var(--tint); }
   .icon-btn svg { width: 18px; height: 18px; }
   .icon-btn.loading svg { animation: spin 600ms linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -282,13 +287,19 @@
       <div class="brand" id="brand">Tren<span>Ok</span></div>
       <span class="bar-title" id="bartitle">Routes</span>
     </div>
-    <button class="icon-btn" id="where" aria-label="Where am I on the train">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8z"/></svg>
-    </button>
-    <button class="icon-btn" id="theme" aria-label="Theme"></button>
-    <button class="icon-btn" id="refresh" aria-label="Refresh">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
-    </button>
+    <div class="tools">
+      <button class="icon-btn" id="where" aria-label="Where am I" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      </button>
+      <button class="icon-btn" id="arrive" aria-label="Will I make it on time" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </button>
+      <span class="sep"></span>
+      <button class="icon-btn" id="theme" aria-label="Theme"></button>
+      <button class="icon-btn" id="refresh" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+      </button>
+    </div>
   </div>
 
   <header class="title">
@@ -626,9 +637,10 @@ function showHere(title, sub, off, color) {
   here.querySelector("small").textContent = sub;
   here.classList.toggle("off", !!off);
   here.classList.add("show");
-  clearTimeout(hereTimer); hereTimer = setTimeout(() => here.classList.remove("show"), 15000);
+  clearTimeout(hereTimer); hereTimer = setTimeout(closeHere, 15000);
 }
-document.getElementById("hereclose").addEventListener("click", () => here.classList.remove("show"));
+function closeHere() { here.classList.remove("show"); [whereBtn, arriveBtn].forEach(x => x.setAttribute("aria-expanded", "false")); }
+document.getElementById("hereclose").addEventListener("click", closeHere);
 
 /* ---------- will I make it: rough arrival range from stops left (no live train data exists) ---------- */
 // minutes per stop [best, worst] by line status; transfers add a wait for the next train
@@ -672,24 +684,36 @@ function renderEta() {
   clearTimeout(hereTimer); // keep the card open while there's an answer to read
 }
 document.getElementById("by").addEventListener("change", e => { store.set("by-" + pid, e.target.value); renderEta(); });
-whereBtn.addEventListener("click", () => {
+// Pin = where am I; clock = will I make it. Both use the same GPS fix, shown in the same card.
+const arriveBtn = document.getElementById("arrive");
+let mode = "where";
+function locate(m) {
+  mode = m;
+  const btn = m === "eta" ? arriveBtn : whereBtn;
+  [whereBtn, arriveBtn].forEach(x => x.setAttribute("aria-expanded", x === btn));
   if (!navigator.geolocation) return showHere("Location not available", "This browser can't read GPS", true);
-  whereBtn.classList.add("loading");
+  btn.classList.add("loading");
   navigator.geolocation.getCurrentPosition(p => {
-    whereBtn.classList.remove("loading");
+    btn.classList.remove("loading");
     const fix = snap(p.coords.latitude, p.coords.longitude), dir = direction(fix), r = describe(fix, dir);
-    etaFix = { fix, dir };
     if (fix.d <= 1500) store.set("here", JSON.stringify({ line: fix.line, pos: fix.pos, t: Date.now() }));
-    showHere(r.title, p.coords.accuracy > 500 ? `${r.sub} · weak GPS, rough guess` : r.sub, false, GEO[fix.line].color);
+    const weak = p.coords.accuracy > 500 ? " · weak GPS, rough guess" : "";
+    etaFix = m === "eta" ? { fix, dir } : null;
+    if (m === "eta") {
+      const has = eta(fix, dir).length;
+      showHere("Will I make it?", has ? r.title + weak : fix.d > 1500 ? r.title : "No saved route passes here", !has, GEO[fix.line].color);
+    } else showHere(r.title, r.sub + weak, false, GEO[fix.line].color);
     renderEta();
   }, err => {
-    whereBtn.classList.remove("loading");
+    btn.classList.remove("loading");
     etaFix = null; renderEta();
     if (err.code === 1) return showHere("Location is blocked", "Allow location for this page in your phone's settings", true);
     const last = JSON.parse(store.get("here") || "null"), mins = last && Math.round((Date.now() - last.t) / 60000);
     showHere("No GPS signal", last?.line && mins < 20 ? `Last seen near ${GEO[last.line]?.st[Math.round(last.pos)][0]}, ${mins} min ago` : "Underground from Ampang Park to Masjid Jamek, GPS can't reach", true);
   }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 10000 });
-});
+}
+whereBtn.addEventListener("click", () => here.classList.contains("show") && mode === "where" ? closeHere() : locate("where"));
+arriveBtn.addEventListener("click", () => here.classList.contains("show") && mode === "eta" ? closeHere() : locate("eta"));
 
 document.getElementById("refresh").addEventListener("click", load);
 const bar = document.getElementById("bar");
