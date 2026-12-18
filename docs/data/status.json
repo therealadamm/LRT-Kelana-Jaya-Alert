@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T07:57:17.718734+08:00",
+ "checked_at": "2026-12-18T08:02:15.764885+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 2,
-     "summary": "7 rider reports in the past hour · Rapid KL: “Disruption” 18 min ago"
+     "summary": "9 rider reports in the past hour · Rapid KL: “Disruption” 23 min ago"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,16 +32,16 @@
    ],
    "items": [
     {
-     "title": "7 riders reported problems on LRTDown.my in the past hour",
+     "title": "9 riders reported problems on LRTDown.my in the past hour",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-18T07:57:17.718734+08:00",
-     "level": 1,
+     "time": "2026-12-18T08:02:15.764885+08:00",
+     "level": 2,
      "stations": [],
      "line": "kjl"
     },
     {
-     "title": "Rapid KL notice (7:39am, 18 min ago): Disruption",
+     "title": "Rapid KL notice (7:39am, 23 min ago): Disruption",
      "url": "https://myrapid.com.my/kelewatan-tren-laluan-kelana-jaya-99/",
      "source": "Rapid KL",
      "time": "2026-12-18T07:39:00+08:00",
@@ -523,7 +523,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-18T08:00:00+08:00",
+   "next_alert": "2026-12-18T17:45:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
