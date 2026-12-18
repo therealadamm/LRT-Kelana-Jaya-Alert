@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T08:27:04.525291+08:00",
+ "checked_at": "2026-12-18T08:32:02.019355+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 2,
-     "summary": "10 rider reports in the past hour · Rapid KL: “Service restored” 25 min ago (not counted: restored)"
+     "summary": "10 rider reports in the past hour · Rapid KL: “Service restored” 30 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -35,13 +35,13 @@
      "title": "10 riders reported problems on LRTDown.my in the past hour",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-18T08:27:04.525291+08:00",
+     "time": "2026-12-18T08:32:02.019355+08:00",
      "level": 2,
      "stations": [],
      "line": "kjl"
     },
     {
-     "title": "Rapid KL notice (8:02am, 25 min ago): Service restored",
+     "title": "Rapid KL notice (8:02am, 30 min ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kelana-jaya-43/",
      "source": "Rapid KL",
      "time": "2026-12-18T08:02:00+08:00",
