@@ -462,11 +462,29 @@
     "5 riders reported problems on LRTDown.my in the past hour",
     "Rapid KL notice (7:39am, 13 min ago): Disruption"
    ]
+  },
+  "2026-12-18T09:29": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": [
+    "1 rider reported a problem on LRTDown.my (unconfirmed)",
+    "Rapid KL notice (8:02am, 1 hr ago): Service restored"
+   ]
   }
  },
  "tg_offset": 195494904,
  "last": {
-  "adam": 2
+  "adam": 0
  },
  "subs": {}
 }

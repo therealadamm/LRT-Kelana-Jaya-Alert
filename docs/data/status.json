@@ -1,26 +1,26 @@
 {
- "checked_at": "2026-12-18T08:32:02.019355+08:00",
+ "checked_at": "2026-12-18T09:29:17.460422+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
    "name": "Kelana Jaya Line",
    "short": "Kelana Jaya",
    "color": "#D50032",
-   "level": 2,
+   "level": 0,
    "sources": [
     {
      "name": "LRTDown.my",
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
-     "level": 2,
-     "summary": "10 rider reports in the past hour · Rapid KL: “Service restored” 30 min ago (not counted: old)"
+     "level": 0,
+     "summary": "1 rider report in the past hour · Rapid KL: “Service restored” 1 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -32,16 +32,16 @@
    ],
    "items": [
     {
-     "title": "10 riders reported problems on LRTDown.my in the past hour",
+     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-18T08:32:02.019355+08:00",
-     "level": 2,
+     "time": "2026-12-18T09:29:17.460422+08:00",
+     "level": 0,
      "stations": [],
      "line": "kjl"
     },
     {
-     "title": "Rapid KL notice (8:02am, 30 min ago): Service restored",
+     "title": "Rapid KL notice (8:02am, 1 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kelana-jaya-43/",
      "source": "Rapid KL",
      "time": "2026-12-18T08:02:00+08:00",
@@ -73,9 +73,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -109,9 +109,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -145,9 +145,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -172,12 +172,12 @@
    "company": "Huawei",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 2,
+   "level": 0,
    "routes": [
     {
      "id": "klsentral",
      "name": "Menara Shell",
-     "level": 2,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -238,7 +238,7 @@
     {
      "id": "intermark",
      "name": "Integra Tower",
-     "level": 2,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -311,7 +311,7 @@
     {
      "id": "intermark-mrt",
      "name": "Integra Tower via MRT",
-     "level": 2,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -410,12 +410,12 @@
    "company": "WEBQLO",
    "holidays": "Selangor",
    "holiday_today": false,
-   "level": 2,
+   "level": 0,
    "routes": [
     {
      "id": "ara",
      "name": "Ara Damansara",
-     "level": 2,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -466,12 +466,12 @@
    "company": "MNRB",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 2,
+   "level": 0,
    "routes": [
     {
      "id": "semantan",
      "name": "Semantan",
-     "level": 2,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -544,6 +544,6 @@
   "up": 5,
   "down": 0
  },
- "notified": false,
+ "notified": true,
  "slot": null
 }
