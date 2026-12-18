@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T09:34:14.589630+08:00",
+ "checked_at": "2026-12-18T09:37:53.807356+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -18,9 +18,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
     },
     {
      "name": "News (Google News)",
@@ -35,7 +35,7 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-18T09:34:14.589630+08:00",
+     "time": "2026-12-18T09:37:53.807356+08:00",
      "level": 0,
      "stations": [],
      "line": "kjl"
@@ -73,9 +73,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -109,9 +109,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -145,9 +145,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
