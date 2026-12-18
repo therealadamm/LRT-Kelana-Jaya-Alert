@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T08:02:15.764885+08:00",
+ "checked_at": "2026-12-18T08:07:13.975596+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 2,
-     "summary": "9 rider reports in the past hour · Rapid KL: “Disruption” 23 min ago"
+     "summary": "9 rider reports in the past hour · Rapid KL: “Service restored” 5 min ago (not counted: restored)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kelewatan Tren: Laluan Kelana Jaya”"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
     },
     {
      "name": "News (Google News)",
@@ -35,17 +35,17 @@
      "title": "9 riders reported problems on LRTDown.my in the past hour",
      "url": "https://lrtdown.my/line/kjl",
      "source": "LRTDown.my",
-     "time": "2026-12-18T08:02:15.764885+08:00",
+     "time": "2026-12-18T08:07:13.975596+08:00",
      "level": 2,
      "stations": [],
      "line": "kjl"
     },
     {
-     "title": "Rapid KL notice (7:39am, 23 min ago): Disruption",
-     "url": "https://myrapid.com.my/kelewatan-tren-laluan-kelana-jaya-99/",
+     "title": "Rapid KL notice (8:02am, 5 min ago): Service restored",
+     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kelana-jaya-43/",
      "source": "Rapid KL",
-     "time": "2026-12-18T07:39:00+08:00",
-     "level": 2,
+     "time": "2026-12-18T08:02:00+08:00",
+     "level": 0,
      "stations": [],
      "line": "kjl"
     }
