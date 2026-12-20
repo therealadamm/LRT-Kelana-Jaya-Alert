@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T00:56:09.408243+08:00",
+ "checked_at": "2026-12-21T06:30:50.993928+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -18,9 +18,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kelana Jaya”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -49,14 +49,14 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 8 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -66,17 +66,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (4:45pm, 8 hr ago): Temporary mode",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1446/",
-     "source": "Rapid KL",
-     "time": "2026-12-18T16:45:00+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "spl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
@@ -100,16 +90,16 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Putrajaya%22",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
    "items": [],
@@ -131,14 +121,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 3 min ago (not counted: restored)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -148,7 +138,17 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (6:27am, 3 min ago): Service restored",
+     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kajang-26/",
+     "source": "Rapid KL",
+     "time": "2026-12-21T06:27:00+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "sbk"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
@@ -387,7 +387,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-21T06:30:00+08:00",
+   "next_alert": "2026-12-21T06:45:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -523,7 +523,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-21T06:30:00+08:00",
+ "next_alert": "2026-12-21T06:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -535,6 +535,6 @@
   "up": 5,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "06:30"
 }
