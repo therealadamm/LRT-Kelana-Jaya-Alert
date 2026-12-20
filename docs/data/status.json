@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T06:45:39.969380+08:00",
+ "checked_at": "2026-12-21T06:50:36.182395+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -121,7 +121,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 7 min ago (not counted: info)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 12 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
@@ -140,7 +140,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:38am, 7 min ago): Update",
+     "title": "Rapid KL notice (6:38am, 12 min ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-muzium-negara-6/",
      "source": "Rapid KL",
      "time": "2026-12-21T06:38:00+08:00",
@@ -537,6 +537,6 @@
   "up": 5,
   "down": 0
  },
- "notified": true,
- "slot": "06:45"
+ "notified": false,
+ "slot": null
 }
