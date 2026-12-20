@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T06:30:50.993928+08:00",
+ "checked_at": "2026-12-21T06:35:48.482677+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -97,9 +97,9 @@
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Putrajaya%22",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
    "items": [],
@@ -121,7 +121,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 3 min ago (not counted: restored)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 8 min ago (not counted: restored)"
     },
     {
      "name": "Rapid KL (official)",
@@ -140,7 +140,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:27am, 3 min ago): Service restored",
+     "title": "Rapid KL notice (6:27am, 8 min ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kajang-26/",
      "source": "Rapid KL",
      "time": "2026-12-21T06:27:00+08:00",
@@ -535,6 +535,6 @@
   "up": 5,
   "down": 0
  },
- "notified": true,
- "slot": "06:30"
+ "notified": false,
+ "slot": null
 }
