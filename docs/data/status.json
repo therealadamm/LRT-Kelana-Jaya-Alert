@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T06:55:31.600415+08:00",
+ "checked_at": "2026-12-21T07:00:26.838603+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -49,7 +49,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 15 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
@@ -66,7 +66,17 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (6:45am, 15 min ago): Temporary mode",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1448/",
+     "source": "Rapid KL",
+     "time": "2026-12-21T06:45:00+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "spl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
@@ -121,7 +131,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 17 min ago (not counted: info)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 22 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
@@ -140,7 +150,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:38am, 17 min ago): Update",
+     "title": "Rapid KL notice (6:38am, 22 min ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-muzium-negara-6/",
      "source": "Rapid KL",
      "time": "2026-12-21T06:38:00+08:00",
@@ -389,7 +399,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-21T07:00:00+08:00",
+   "next_alert": "2026-12-21T17:45:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -525,7 +535,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-21T07:00:00+08:00",
+ "next_alert": "2026-12-21T17:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -537,6 +547,6 @@
   "up": 5,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "07:00"
 }
