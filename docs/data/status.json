@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T06:40:43.978469+08:00",
+ "checked_at": "2026-12-21T06:45:39.969380+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -121,7 +121,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 13 min ago (not counted: restored)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 7 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
@@ -140,12 +140,14 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:27am, 13 min ago): Service restored",
-     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kajang-26/",
+     "title": "Rapid KL notice (6:38am, 7 min ago): Update",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-muzium-negara-6/",
      "source": "Rapid KL",
-     "time": "2026-12-21T06:27:00+08:00",
+     "time": "2026-12-21T06:38:00+08:00",
      "level": 0,
-     "stations": [],
+     "stations": [
+      "Muzium Negara"
+     ],
      "line": "sbk"
     }
    ],
@@ -387,7 +389,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-21T06:45:00+08:00",
+   "next_alert": "2026-12-21T07:00:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -523,7 +525,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-21T06:45:00+08:00",
+ "next_alert": "2026-12-21T07:00:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -535,6 +537,6 @@
   "up": 5,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "06:45"
 }
