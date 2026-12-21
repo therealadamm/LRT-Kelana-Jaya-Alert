@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T07:00:27.249217+08:00",
+ "checked_at": "2026-12-22T07:05:24.473028+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -20,7 +20,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Sri Rampai, Wangsa Maju, Setiawangsa, Jelatek, Masjid Jamek dan Stesen Pasar Seni)”"
     },
     {
      "name": "News (Google News)",
@@ -49,14 +49,14 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 20 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -66,7 +66,17 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (6:45am, 20 min ago): Temporary mode",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1450/",
+     "source": "Rapid KL",
+     "time": "2026-12-22T06:45:00+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "spl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
@@ -525,6 +535,6 @@
   "up": 5,
   "down": 0
  },
- "notified": true,
- "slot": "07:00"
+ "notified": false,
+ "slot": null
 }
