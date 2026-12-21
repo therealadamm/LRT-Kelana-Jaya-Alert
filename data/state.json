@@ -59,6 +59,9 @@
    "06:45",
    "07:00",
    "17:45"
+  ],
+  "2026-12-22": [
+   "06:30"
   ]
  },
  "last_level": 0,
@@ -561,6 +564,21 @@
     "Rapid KL notice (4:45pm, 1 hr ago): Temporary mode",
     "Rapid KL notice (9:38am, 8 hr ago): Update"
    ]
+  },
+  "2026-12-22T06:30": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": []
   }
  },
  "tg_offset": 195494904,
