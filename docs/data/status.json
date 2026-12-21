@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T03:25:13.811845+08:00",
+ "checked_at": "2026-12-22T05:51:00.384519+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,39 +13,24 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 10 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22Kelana%20Jaya%22%20LRT",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (5:00pm, 10 hr ago): Crowding notice",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-103/",
-     "source": "Rapid KL",
-     "time": "2026-12-21T17:00:00+08:00",
-     "level": 0,
-     "stations": [
-      "KL Sentral",
-      "Bangsar",
-      "Abdullah Hukum",
-      "Kerinchi"
-     ],
-     "line": "kjl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -64,34 +49,24 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 10 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22LRT%20Sri%20Petaling%22",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (4:45pm, 10 hr ago): Temporary mode",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1449/",
-     "source": "Rapid KL",
-     "time": "2026-12-21T16:45:00+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "spl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
@@ -115,16 +90,16 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Putrajaya%22",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
    "items": [],
@@ -151,16 +126,16 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Kajang%22",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Nothing in the past 60 min"
+     "summary": "Couldn't reach"
     }
    ],
    "items": [],
