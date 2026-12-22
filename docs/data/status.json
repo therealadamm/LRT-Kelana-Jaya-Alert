@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T07:00:28.212996+08:00",
+ "checked_at": "2026-12-23T07:05:25.808699+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 5 min ago (not counted: routine crowding)"
     },
     {
      "name": "Rapid KL (official)",
@@ -30,7 +30,19 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (7:00am, 5 min ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-65/",
+     "source": "Rapid KL",
+     "time": "2026-12-23T07:00:00+08:00",
+     "level": 0,
+     "stations": [
+      "Pasar Seni"
+     ],
+     "line": "kjl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -49,7 +61,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 15 min ago (not counted: info)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 20 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
@@ -68,7 +80,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 15 min ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 20 min ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1452/",
      "source": "Rapid KL",
      "time": "2026-12-23T06:45:00+08:00",
@@ -547,6 +559,6 @@
   "up": 0,
   "down": 0
  },
- "notified": true,
- "slot": "07:00"
+ "notified": false,
+ "slot": null
 }
