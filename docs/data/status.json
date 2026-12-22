@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T11:39:48.947868+08:00",
+ "checked_at": "2026-12-22T14:40:14.250124+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 4 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 7 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:06am, 4 hr ago): Crowding notice",
+     "title": "Rapid KL notice (7:06am, 7 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-64/",
      "source": "Rapid KL",
      "time": "2026-12-22T07:06:00+08:00",
@@ -61,7 +61,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 4 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 7 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -80,7 +80,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 4 hr ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 7 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1450/",
      "source": "Rapid KL",
      "time": "2026-12-22T06:45:00+08:00",
@@ -107,7 +107,7 @@
      "url": "https://lrtdown.my/line/pyl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 1 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 4 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -126,18 +126,7 @@
    ],
    "items": [
     {
-     "title": "MRT Putrajaya Line back to normal – Serdang Jaya train brake problem resolved; no more turn back, shuttle - Paul Tan's Automotive News",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOaUgxN1p6TjZaWVlPV2FCOG85VHhRdC1wTnY5RGx1N2hOUHNNSmdZQlc2Q2NudHZxQnppc0NIUDg4LS1sM2N2eW5sU3NqS3Zkc3puckFwNVdCd0ItaDJvNTAyV1FEM2YxZnU2SzFYTTFOUFJNMmZ5amRiemdhZ2oyOFU4ZU01RHNLRDQxNE1sQ2dnMGM3NElkVHg4WXlJUWZaMXNVSmdCR0YyZ2xBdjZSVkplaE1aSzZBYXF3VFRLS1lqNG5mYVRBa3FxdmNqQQ?oc=5",
-     "source": "Paul Tan's Automotive News",
-     "time": "2026-12-22T11:35:06+08:00",
-     "level": 0,
-     "stations": [
-      "Serdang Jaya"
-     ],
-     "line": "pyl"
-    },
-    {
-     "title": "Rapid KL notice (10:11am, 1 hr ago): Service restored",
+     "title": "Rapid KL notice (10:11am, 4 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-23/",
      "source": "Rapid KL",
      "time": "2026-12-22T10:11:00+08:00",
@@ -164,7 +153,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 3 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 6 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -183,7 +172,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (8:15am, 3 hr ago): Update",
+     "title": "Rapid KL notice (8:15am, 6 hr ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-tun-razak-exchange-7/",
      "source": "Rapid KL",
      "time": "2026-12-22T08:15:00+08:00",
