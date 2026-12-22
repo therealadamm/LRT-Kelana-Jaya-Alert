@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T18:11:43.431596+08:00",
+ "checked_at": "2026-12-22T18:16:41.167369+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -156,7 +156,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour · Rapid KL: “Update” 9 hr ago (not counted: old)"
+     "summary": "1 rider report in the past hour · Rapid KL: “Update” 10 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -178,13 +178,13 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/sbk",
      "source": "LRTDown.my",
-     "time": "2026-12-22T18:11:43.431596+08:00",
+     "time": "2026-12-22T18:16:41.167369+08:00",
      "level": 0,
      "stations": [],
      "line": "sbk"
     },
     {
-     "title": "Rapid KL notice (8:15am, 9 hr ago): Update",
+     "title": "Rapid KL notice (8:15am, 10 hr ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-tun-razak-exchange-7/",
      "source": "Rapid KL",
      "time": "2026-12-22T08:15:00+08:00",
