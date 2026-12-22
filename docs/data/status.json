@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T11:26:20.649500+08:00",
+ "checked_at": "2026-12-22T11:39:48.947868+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -18,9 +18,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Sri Rampai, Wangsa Maju, Setiawangsa, Jelatek, Masjid Jamek dan Stesen Pasar Seni)”"
     },
     {
      "name": "News (Google News)",
@@ -66,9 +66,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -112,9 +112,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Putrajaya”"
     },
     {
      "name": "News (Google News)",
@@ -125,6 +125,17 @@
     }
    ],
    "items": [
+    {
+     "title": "MRT Putrajaya Line back to normal – Serdang Jaya train brake problem resolved; no more turn back, shuttle - Paul Tan's Automotive News",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOaUgxN1p6TjZaWVlPV2FCOG85VHhRdC1wTnY5RGx1N2hOUHNNSmdZQlc2Q2NudHZxQnppc0NIUDg4LS1sM2N2eW5sU3NqS3Zkc3puckFwNVdCd0ItaDJvNTAyV1FEM2YxZnU2SzFYTTFOUFJNMmZ5amRiemdhZ2oyOFU4ZU01RHNLRDQxNE1sQ2dnMGM3NElkVHg4WXlJUWZaMXNVSmdCR0YyZ2xBdjZSVkplaE1aSzZBYXF3VFRLS1lqNG5mYVRBa3FxdmNqQQ?oc=5",
+     "source": "Paul Tan's Automotive News",
+     "time": "2026-12-22T11:35:06+08:00",
+     "level": 0,
+     "stations": [
+      "Serdang Jaya"
+     ],
+     "line": "pyl"
+    },
     {
      "title": "Rapid KL notice (10:11am, 1 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-23/",
@@ -158,9 +169,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Tun Razak Exchange)”"
     },
     {
      "name": "News (Google News)",
