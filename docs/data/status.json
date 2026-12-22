@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T22:57:47.576734+08:00",
+ "checked_at": "2026-12-23T01:13:36.753138+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 5 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 8 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 5 hr ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 8 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-104/",
      "source": "Rapid KL",
      "time": "2026-12-22T17:00:00+08:00",
@@ -64,7 +64,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 6 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 8 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -83,7 +83,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (4:45pm, 6 hr ago): Temporary mode",
+     "title": "Rapid KL notice (4:45pm, 8 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1451/",
      "source": "Rapid KL",
      "time": "2026-12-22T16:45:00+08:00",
@@ -146,7 +146,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 2 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 4 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -165,7 +165,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (8:54pm, 2 hr ago): Update",
+     "title": "Rapid KL notice (8:54pm, 4 hr ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-muzium-negara-8/",
      "source": "Rapid KL",
      "time": "2026-12-22T20:54:00+08:00",
