@@ -59,6 +59,9 @@
    "06:45",
    "07:00",
    "17:45"
+  ],
+  "2026-12-23": [
+   "06:30"
   ]
  },
  "last_level": 0,
@@ -624,6 +627,23 @@
     "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
     "Rapid KL notice (4:45pm, 1 hr ago): Temporary mode",
     "Rapid KL notice (10:11am, 7 hr ago): Service restored"
+   ]
+  },
+  "2026-12-23T06:30": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": [
+    "Rapid KL notice (8:54pm, 9 hr ago): Update"
    ]
   }
  },
