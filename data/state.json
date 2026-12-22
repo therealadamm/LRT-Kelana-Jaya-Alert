@@ -61,7 +61,8 @@
    "17:45"
   ],
   "2026-12-23": [
-   "06:30"
+   "06:30",
+   "06:45"
   ]
  },
  "last_level": 0,
@@ -630,6 +631,23 @@
    ]
   },
   "2026-12-23T06:30": {
+   "level": 0,
+   "routes": {
+    "klsentral": 0,
+    "intermark": 0,
+    "intermark-mrt": 0
+   },
+   "lines": {
+    "kjl": 0,
+    "spl": 0,
+    "pyl": 0,
+    "sbk": 0
+   },
+   "top": [
+    "Rapid KL notice (8:54pm, 9 hr ago): Update"
+   ]
+  },
+  "2026-12-23T06:45": {
    "level": 0,
    "routes": {
     "klsentral": 0,
