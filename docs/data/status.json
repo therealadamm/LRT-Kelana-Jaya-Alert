@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T18:06:45.888971+08:00",
+ "checked_at": "2026-12-22T18:11:43.431596+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -110,7 +110,7 @@
      "url": "https://lrtdown.my/line/pyl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 7 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 8 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -129,7 +129,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (10:11am, 7 hr ago): Service restored",
+     "title": "Rapid KL notice (10:11am, 8 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-23/",
      "source": "Rapid KL",
      "time": "2026-12-22T10:11:00+08:00",
@@ -178,7 +178,7 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/sbk",
      "source": "LRTDown.my",
-     "time": "2026-12-22T18:06:45.888971+08:00",
+     "time": "2026-12-22T18:11:43.431596+08:00",
      "level": 0,
      "stations": [],
      "line": "sbk"
