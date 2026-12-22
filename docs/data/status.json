@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T17:45:31.469204+08:00",
+ "checked_at": "2026-12-22T17:50:33.528634+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 45 min ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 50 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+     "summary": "Couldn't reach (TimeoutError)"
     },
     {
      "name": "News (Google News)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 50 min ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-104/",
      "source": "Rapid KL",
      "time": "2026-12-22T17:00:00+08:00",
@@ -69,9 +69,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Couldn't reach (TimeoutError)"
     },
     {
      "name": "News (Google News)",
@@ -115,9 +115,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Couldn't reach (TimeoutError)"
     },
     {
      "name": "News (Google News)",
@@ -161,9 +161,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Couldn't reach (TimeoutError)"
     },
     {
      "name": "News (Google News)",
@@ -572,6 +572,6 @@
   "up": 0,
   "down": 0
  },
- "notified": true,
- "slot": "17:45"
+ "notified": false,
+ "slot": null
 }
