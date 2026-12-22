@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T11:19:14.696369+08:00",
+ "checked_at": "2026-12-22T11:26:20.649500+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -18,9 +18,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Sri Rampai, Wangsa Maju, Setiawangsa, Jelatek, Masjid Jamek dan Stesen Pasar Seni)”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -66,9 +66,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -112,9 +112,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Putrajaya”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -158,9 +158,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Tun Razak Exchange)”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
