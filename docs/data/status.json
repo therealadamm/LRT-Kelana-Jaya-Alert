@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T17:50:32.236860+08:00",
+ "checked_at": "2026-12-23T17:55:29.176280+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 50 min ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 55 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 50 min ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 55 min ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-105/",
      "source": "Rapid KL",
      "time": "2026-12-23T17:00:00+08:00",
@@ -146,14 +146,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 1 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 2 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Merdeka)”"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang”"
     },
     {
      "name": "News (Google News)",
@@ -165,14 +165,12 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (4:42pm, 1 hr ago): Update",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-merdeka-3/",
+     "title": "Rapid KL notice (5:53pm, 2 min ago): Update",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-77/",
      "source": "Rapid KL",
-     "time": "2026-12-23T16:42:00+08:00",
+     "time": "2026-12-23T17:53:00+08:00",
      "level": 0,
-     "stations": [
-      "Merdeka"
-     ],
+     "stations": [],
      "line": "sbk"
     }
    ],
