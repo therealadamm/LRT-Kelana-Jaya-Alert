@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T21:41:14.735645+08:00",
+ "checked_at": "2026-12-24T00:51:40.141329+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 4 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 7 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 4 hr ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 7 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-105/",
      "source": "Rapid KL",
      "time": "2026-12-23T17:00:00+08:00",
@@ -64,7 +64,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 4 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 8 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -83,7 +83,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (4:45pm, 4 hr ago): Temporary mode",
+     "title": "Rapid KL notice (4:45pm, 8 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1453/",
      "source": "Rapid KL",
      "time": "2026-12-23T16:45:00+08:00",
@@ -146,14 +146,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 3 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 2 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang”"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Merdeka)”"
     },
     {
      "name": "News (Google News)",
@@ -165,12 +165,14 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:53pm, 3 hr ago): Update",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-77/",
+     "title": "Rapid KL notice (10:23pm, 2 hr ago): Update",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-merdeka-4/",
      "source": "Rapid KL",
-     "time": "2026-12-23T17:53:00+08:00",
+     "time": "2026-12-23T22:23:00+08:00",
      "level": 0,
-     "stations": [],
+     "stations": [
+      "Merdeka"
+     ],
      "line": "sbk"
     }
    ],
