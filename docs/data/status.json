@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T13:55:19.483168+08:00",
+ "checked_at": "2026-12-23T17:45:33.900014+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 6 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 45 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Sri Rampai, Wangsa Maju, Setiawangsa, Jelatek, Masjid Jamek dan Stesen Pasar Seni)”"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
     },
     {
      "name": "News (Google News)",
@@ -32,13 +32,16 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:00am, 6 hr ago): Crowding notice",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-65/",
+     "title": "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-105/",
      "source": "Rapid KL",
-     "time": "2026-12-23T07:00:00+08:00",
+     "time": "2026-12-23T17:00:00+08:00",
      "level": 0,
      "stations": [
-      "Pasar Seni"
+      "KL Sentral",
+      "Bangsar",
+      "Abdullah Hukum",
+      "Kerinchi"
      ],
      "line": "kjl"
     }
@@ -61,7 +64,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 7 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 1 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -80,10 +83,10 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 7 hr ago): Temporary mode",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1452/",
+     "title": "Rapid KL notice (4:45pm, 1 hr ago): Temporary mode",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1453/",
      "source": "Rapid KL",
-     "time": "2026-12-23T06:45:00+08:00",
+     "time": "2026-12-23T16:45:00+08:00",
      "level": 0,
      "stations": [],
      "line": "spl"
@@ -143,14 +146,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 5 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 1 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kajang”"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Merdeka)”"
     },
     {
      "name": "News (Google News)",
@@ -162,12 +165,14 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (8:43am, 5 hr ago): Service restored",
-     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kajang-27/",
+     "title": "Rapid KL notice (4:42pm, 1 hr ago): Update",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-merdeka-3/",
      "source": "Rapid KL",
-     "time": "2026-12-23T08:43:00+08:00",
+     "time": "2026-12-23T16:42:00+08:00",
      "level": 0,
-     "stations": [],
+     "stations": [
+      "Merdeka"
+     ],
      "line": "sbk"
     }
    ],
@@ -409,7 +414,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-23T17:45:00+08:00",
+   "next_alert": "2026-12-24T06:30:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -465,7 +470,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-23T17:45:00+08:00",
+   "next_alert": "2026-12-24T07:15:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -536,7 +541,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-23T17:45:00+08:00",
+   "next_alert": "2026-12-24T07:30:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
@@ -545,7 +550,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-23T17:45:00+08:00",
+ "next_alert": "2026-12-24T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -557,6 +562,6 @@
   "up": 0,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "17:45"
 }
