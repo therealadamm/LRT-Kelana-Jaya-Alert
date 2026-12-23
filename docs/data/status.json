@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T07:10:22.276768+08:00",
+ "checked_at": "2026-12-23T10:16:03.631966+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 10 min ago (not counted: routine crowding)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 3 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:00am, 10 min ago): Crowding notice",
+     "title": "Rapid KL notice (7:00am, 3 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-65/",
      "source": "Rapid KL",
      "time": "2026-12-23T07:00:00+08:00",
@@ -61,7 +61,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 25 min ago (not counted: info)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 3 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -80,7 +80,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 25 min ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 3 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1452/",
      "source": "Rapid KL",
      "time": "2026-12-23T06:45:00+08:00",
@@ -143,14 +143,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 10 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 1 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Muzium Negara)”"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kajang”"
     },
     {
      "name": "News (Google News)",
@@ -162,14 +162,12 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (8:54pm, 10 hr ago): Update",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-muzium-negara-8/",
+     "title": "Rapid KL notice (8:43am, 1 hr ago): Service restored",
+     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kajang-27/",
      "source": "Rapid KL",
-     "time": "2026-12-22T20:54:00+08:00",
+     "time": "2026-12-23T08:43:00+08:00",
      "level": 0,
-     "stations": [
-      "Muzium Negara"
-     ],
+     "stations": [],
      "line": "sbk"
     }
    ],
@@ -467,7 +465,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-23T07:15:00+08:00",
+   "next_alert": "2026-12-23T17:45:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -538,7 +536,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-23T07:30:00+08:00",
+   "next_alert": "2026-12-23T17:45:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
