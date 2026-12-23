@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T11:03:04.842322+08:00",
+ "checked_at": "2026-12-23T13:55:19.483168+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 4 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 6 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:00am, 4 hr ago): Crowding notice",
+     "title": "Rapid KL notice (7:00am, 6 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-65/",
      "source": "Rapid KL",
      "time": "2026-12-23T07:00:00+08:00",
@@ -61,7 +61,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 4 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 7 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -80,7 +80,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 4 hr ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 7 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1452/",
      "source": "Rapid KL",
      "time": "2026-12-23T06:45:00+08:00",
@@ -143,7 +143,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 2 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 5 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -162,7 +162,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (8:43am, 2 hr ago): Service restored",
+     "title": "Rapid KL notice (8:43am, 5 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kajang-27/",
      "source": "Rapid KL",
      "time": "2026-12-23T08:43:00+08:00",
