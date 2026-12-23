@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T18:00:25.772620+08:00",
+ "checked_at": "2026-12-23T18:05:22.730489+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -146,7 +146,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 7 min ago (not counted: info)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 12 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
@@ -165,7 +165,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:53pm, 7 min ago): Update",
+     "title": "Rapid KL notice (5:53pm, 12 min ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-77/",
      "source": "Rapid KL",
      "time": "2026-12-23T17:53:00+08:00",
