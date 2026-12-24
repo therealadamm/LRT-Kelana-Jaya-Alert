@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T06:55:25.973730+08:00",
+ "checked_at": "2026-12-25T07:00:23.206255+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -121,7 +121,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 11 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -138,17 +138,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (6:59pm, 11 hr ago): Service restored",
-     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kajang-28/",
-     "source": "Rapid KL",
-     "time": "2026-12-24T18:59:00+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "sbk"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
