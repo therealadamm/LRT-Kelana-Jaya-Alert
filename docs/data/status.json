@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-24T13:58:24.738204+08:00",
+ "checked_at": "2026-12-24T17:45:50.229628+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 45 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -30,7 +30,22 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-106/",
+     "source": "Rapid KL",
+     "time": "2026-12-24T17:00:00+08:00",
+     "level": 0,
+     "stations": [
+      "KL Sentral",
+      "Bangsar",
+      "Abdullah Hukum",
+      "Kerinchi"
+     ],
+     "line": "kjl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -49,14 +64,14 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 1 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -66,7 +81,17 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (4:45pm, 1 hr ago): Temporary mode",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1455/",
+     "source": "Rapid KL",
+     "time": "2026-12-24T16:45:00+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "spl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
@@ -90,9 +115,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -121,14 +146,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Disruption” 58 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -140,10 +165,10 @@
    ],
    "items": [
     {
-     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
-     "url": "https://lrtdown.my/line/sbk",
-     "source": "LRTDown.my",
-     "time": "2026-12-24T13:58:24.738204+08:00",
+     "title": "Rapid KL notice (4:47pm, 58 min ago): Disruption",
+     "url": "https://myrapid.com.my/kelewatan-tren-laluan-kajang-61/",
+     "source": "Rapid KL",
+     "time": "2026-12-24T16:47:00+08:00",
      "level": 0,
      "stations": [],
      "line": "sbk"
@@ -387,7 +412,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-24T17:45:00+08:00",
+   "next_alert": "2026-12-28T06:30:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -443,7 +468,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-24T17:45:00+08:00",
+   "next_alert": "2026-12-28T07:15:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -514,7 +539,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-24T17:45:00+08:00",
+   "next_alert": "2026-12-28T07:30:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
@@ -523,7 +548,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-24T17:45:00+08:00",
+ "next_alert": "2026-12-28T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -536,5 +561,5 @@
   "down": 0
  },
  "notified": false,
- "slot": null
+ "slot": "17:45"
 }
