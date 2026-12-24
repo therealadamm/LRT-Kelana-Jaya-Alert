@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-24T07:10:22.692549+08:00",
+ "checked_at": "2026-12-24T10:35:14.683120+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -121,14 +121,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 8 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Merdeka)”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -138,19 +138,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (10:23pm, 8 hr ago): Update",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-merdeka-4/",
-     "source": "Rapid KL",
-     "time": "2026-12-23T22:23:00+08:00",
-     "level": 0,
-     "stations": [
-      "Merdeka"
-     ],
-     "line": "sbk"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
@@ -445,7 +433,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-24T07:15:00+08:00",
+   "next_alert": "2026-12-24T17:45:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -516,7 +504,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-24T07:30:00+08:00",
+   "next_alert": "2026-12-24T17:45:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
