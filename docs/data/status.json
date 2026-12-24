@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-24T10:59:32.819309+08:00",
+ "checked_at": "2026-12-24T13:58:24.738204+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -143,7 +143,7 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/sbk",
      "source": "LRTDown.my",
-     "time": "2026-12-24T10:59:32.819309+08:00",
+     "time": "2026-12-24T13:58:24.738204+08:00",
      "level": 0,
      "stations": [],
      "line": "sbk"
