@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T00:50:09.911017+08:00",
+ "checked_at": "2026-12-25T06:30:39.504482+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 7 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -30,22 +30,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (5:00pm, 7 hr ago): Crowding notice",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-106/",
-     "source": "Rapid KL",
-     "time": "2026-12-24T17:00:00+08:00",
-     "level": 0,
-     "stations": [
-      "KL Sentral",
-      "Bangsar",
-      "Abdullah Hukum",
-      "Kerinchi"
-     ],
-     "line": "kjl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -64,7 +49,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 8 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -81,17 +66,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (4:45pm, 8 hr ago): Temporary mode",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1455/",
-     "source": "Rapid KL",
-     "time": "2026-12-24T16:45:00+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "spl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
@@ -146,7 +121,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 5 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 11 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -165,7 +140,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:59pm, 5 hr ago): Service restored",
+     "title": "Rapid KL notice (6:59pm, 11 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kajang-28/",
      "source": "Rapid KL",
      "time": "2026-12-24T18:59:00+08:00",
