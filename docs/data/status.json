@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-24T17:45:50.229628+08:00",
+ "checked_at": "2026-12-24T17:50:46.675078+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 45 min ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 50 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 50 min ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-106/",
      "source": "Rapid KL",
      "time": "2026-12-24T17:00:00+08:00",
@@ -146,7 +146,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Disruption” 58 min ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Disruption” 1 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -165,7 +165,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (4:47pm, 58 min ago): Disruption",
+     "title": "Rapid KL notice (4:47pm, 1 hr ago): Disruption",
      "url": "https://myrapid.com.my/kelewatan-tren-laluan-kajang-61/",
      "source": "Rapid KL",
      "time": "2026-12-24T16:47:00+08:00",
@@ -560,6 +560,6 @@
   "up": 0,
   "down": 0
  },
- "notified": false,
+ "notified": true,
  "slot": "17:45"
 }
