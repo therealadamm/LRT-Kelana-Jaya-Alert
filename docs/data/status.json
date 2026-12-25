@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T10:41:50.550516+08:00",
+ "checked_at": "2026-12-25T10:52:40.886612+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -18,9 +18,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
     },
     {
      "name": "News (Google News)",
@@ -54,9 +54,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -90,9 +90,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -126,9 +126,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Kajang”"
     },
     {
      "name": "News (Google News)",
