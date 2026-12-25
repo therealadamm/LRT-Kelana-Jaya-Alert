@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T21:39:33.284629+08:00",
+ "checked_at": "2026-12-26T00:50:24.371639+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -152,7 +152,7 @@
    "name": "Adam",
    "company": "Huawei",
    "holidays": "KL",
-   "holiday_today": true,
+   "holiday_today": false,
    "level": 0,
    "routes": [
     {
@@ -390,7 +390,7 @@
    "name": "Firdaus",
    "company": "WEBQLO",
    "holidays": "Selangor",
-   "holiday_today": true,
+   "holiday_today": false,
    "level": 0,
    "routes": [
     {
@@ -446,7 +446,7 @@
    "name": "Imran",
    "company": "MNRB",
    "holidays": "KL",
-   "holiday_today": true,
+   "holiday_today": false,
    "level": 0,
    "routes": [
     {
