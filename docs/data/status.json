@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-28T10:06:53.131812+08:00",
+ "checked_at": "2026-12-28T10:16:22.430645+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -20,7 +20,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Sri Rampai, Wangsa Maju, Setiawangsa, Jelatek, Masjid Jamek dan Stesen Pasar Seni)”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -68,7 +68,7 @@
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
