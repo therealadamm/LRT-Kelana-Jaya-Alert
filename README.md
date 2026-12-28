@@ -5,10 +5,11 @@
 <p align="center">Tells you if your LRT or MRT is down before you leave the house. Free, and runs entirely on GitHub.</p>
 
 <p align="center">
-  <img src="screenshots/dashboard.png" width="170" alt="Dashboard showing one slow route and one normal route">
-  <img src="screenshots/where.png" width="170" alt="Where am I, between two stations">
-  <img src="screenshots/people.png" width="170" alt="Choosing who is riding">
-  <img src="screenshots/week.png" width="170" alt="This week at alert times">
+  <img src="screenshots/dashboard.png" width="150" alt="Dashboard showing one slow route and one normal route">
+  <img src="screenshots/arrive.png" width="150" alt="When will I arrive, with the expected time and a train on the line">
+  <img src="screenshots/where.png" width="150" alt="Where am I, with the next stops and their times">
+  <img src="screenshots/people.png" width="150" alt="Choosing who is riding">
+  <img src="screenshots/week.png" width="150" alt="This week at alert times">
 </p>
 
 <p align="center"><sub>The people, routes and train problems in these screenshots are made up.</sub></p>
@@ -17,8 +18,10 @@
 
 - Sends a Telegram message at your own weekday times saying whether your routes are Normal, Slow or Down. You also get one the moment a route goes Down, and another when it clears.
 - Shows a phone dashboard with everyone's routes, the latest reports and how the week went. Tap the name at the top to pick who's riding, and it opens on that person from then on.
-- The pin button uses your GPS to say which station you're at and what's next, for when you wake up on a packed train. It works on the Kelana Jaya and Sri Petaling lines, but there's no GPS underground.
-- The clock button gives a rough arrival time, so you know if you'll make it.
+- **When will I arrive?** checks your location once and gives the expected arrival time for where you're heading, with a likely range. It assumes work before 2pm and home after, and you can switch with a tap.
+- **Where am I?** says which station you're at or between, and when you'll reach the next ones. It's for when you wake up on a packed train.
+- The little train keeps moving after that one check, so you can turn location off, go underground or close the page. Tap "Check my location again" to correct it.
+- When the line is Down ahead of you, it says trains are stopped and suggests another of your routes, instead of guessing a time.
 - Stays quiet on public holidays in KL and Selangor.
 
 It covers LRT Kelana Jaya, LRT Sri Petaling, MRT Putrajaya and MRT Kajang.
@@ -115,7 +118,10 @@ GitHub's timer can be 5 to 15 minutes late. For on-time alerts, make free jobs o
 | How strict "Down" is | `LRTDOWN_DOWN` and `DOWN_WORDS` in `lrt_check.py` |
 | Next year's holidays | `HOLIDAYS` in `lrt_check.py` |
 | The app name | `id="brand"` and `<title>` in `docs/index.html`, plus `docs/manifest.webmanifest` |
+| Minutes between stations | `MINUTES` in `docs/trip.js`. Stations missing from the list are filled in by distance |
 | A person's colour | The `[data-person="..."]` lines near the top of `docs/index.html`. A new id is red until you add a line for it |
+
+The design from before arrival times is kept on the `design-before-arrival-time` branch.
 
 If something breaks after an edit, open the file on GitHub, tap **History**, and go back to the last working version.
 
@@ -125,11 +131,14 @@ If something breaks after an edit, open the file on GitHub, tap **History**, and
 |---|---|
 | `lrt_check.py` | The checker. Its settings block at the top is the part to edit |
 | `docs/index.html` | The dashboard |
+| `docs/trip.js` | Station locations, minutes between stations, and the arrival time sums |
 | `docs/data/`, `data/` | Written by the checker on every run, so don't edit them |
 | `.github/workflows/lrt.yml` | The timer |
 
 ## Limits
 
 - It only knows what riders, the news and Rapid KL post publicly. A quiet problem nobody reports won't show up.
-- The pin button only works with the page open, and not on the MRT lines.
-- The Sri Petaling and Ampang lines share track from Sentul Timur to Chan Sow Lin, so the pin button calls that stretch the Sri Petaling line.
+- Arrival times are estimates. They use Rapid KL's last-train timetable (on [myrapid.com.my](https://myrapid.com.my/bus-train/rapid-kl/lrt/)) plus an average wait when you're boarding or changing trains. Live LRT and MRT positions aren't published, so the moving train isn't tracking a real one.
+- GPS can't reach the underground stretch from Ampang Park to Masjid Jamek, so check your location before you go under.
+- On the MRT lines it only knows Pasar Seni to Semantan and Sungai Besi to Ampang Park. To add more, put the stations in `GEO` and `MINUTES` in `docs/trip.js`.
+- The Sri Petaling and Ampang lines share track from Sentul Timur to Chan Sow Lin, so "Where am I?" may call that stretch the Sri Petaling line.
