@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-28T18:25:14.988022+08:00",
+ "checked_at": "2026-12-29T01:15:32.069614+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 1 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 8 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 1 hr ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 8 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-107/",
      "source": "Rapid KL",
      "time": "2026-12-28T17:00:00+08:00",
@@ -64,14 +64,14 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 1 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 8 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -83,7 +83,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (4:45pm, 1 hr ago): Temporary mode",
+     "title": "Rapid KL notice (4:45pm, 8 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1458/",
      "source": "Rapid KL",
      "time": "2026-12-28T16:45:00+08:00",
@@ -115,9 +115,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -151,9 +151,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",

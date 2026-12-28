@@ -1,11 +1,5 @@
 {
  "sent": {
-  "2026-12-14": [
-   "06:30",
-   "06:45",
-   "07:00",
-   "17:45"
-  ],
   "2026-12-15": [
    "06:30",
    "06:45",
@@ -63,70 +57,6 @@
  },
  "last_level": 0,
  "alerts": {
-  "2026-12-14T06:30": {
-   "level": 0,
-   "routes": {
-    "klsentral": 0,
-    "intermark": 0,
-    "intermark-mrt": 0
-   },
-   "lines": {
-    "kjl": 0,
-    "spl": 0,
-    "pyl": 0,
-    "sbk": 0
-   },
-   "top": []
-  },
-  "2026-12-14T06:45": {
-   "level": 0,
-   "routes": {
-    "klsentral": 0,
-    "intermark": 0,
-    "intermark-mrt": 0
-   },
-   "lines": {
-    "kjl": 0,
-    "spl": 0,
-    "pyl": 0,
-    "sbk": 0
-   },
-   "top": []
-  },
-  "2026-12-14T07:22": {
-   "level": 0,
-   "routes": {
-    "klsentral": 0,
-    "intermark": 0,
-    "intermark-mrt": 0
-   },
-   "lines": {
-    "kjl": 0,
-    "spl": 0,
-    "pyl": 0,
-    "sbk": 0
-   },
-   "top": [
-    "Rapid KL notice (7:00am, 22 min ago): Crowding notice"
-   ]
-  },
-  "2026-12-14T17:45": {
-   "level": 1,
-   "routes": {
-    "klsentral": 1,
-    "intermark": 1,
-    "intermark-mrt": 1
-   },
-   "lines": {
-    "kjl": 1,
-    "spl": 0,
-    "pyl": 0,
-    "sbk": 0
-   },
-   "top": [
-    "3 riders reported problems on LRTDown.my in the past hour"
-   ]
-  },
   "2026-12-15T06:30": {
    "level": 0,
    "routes": {
