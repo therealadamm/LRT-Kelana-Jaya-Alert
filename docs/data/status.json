@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T17:50:33.840635+08:00",
+ "checked_at": "2026-12-29T17:55:34.014421+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,7 +13,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 50 min ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 55 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 50 min ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 55 min ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-108/",
      "source": "Rapid KL",
      "time": "2026-12-29T17:00:00+08:00",
@@ -64,7 +64,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour · Rapid KL: “Temporary mode” 11 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 11 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -82,15 +82,6 @@
     }
    ],
    "items": [
-    {
-     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
-     "url": "https://lrtdown.my/line/spl",
-     "source": "LRTDown.my",
-     "time": "2026-12-29T17:50:33.840635+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "spl"
-    },
     {
      "title": "Rapid KL notice (6:45am, 11 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1459/",
