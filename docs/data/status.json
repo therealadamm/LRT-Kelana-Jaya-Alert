@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T07:10:23.448947+08:00",
+ "checked_at": "2026-12-29T12:13:08.983519+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -49,14 +49,14 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 25 min ago (not counted: info)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 5 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -68,7 +68,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 25 min ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 5 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1459/",
      "source": "Rapid KL",
      "time": "2026-12-29T06:45:00+08:00",
@@ -131,14 +131,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 4 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Maluri)”"
     },
     {
      "name": "News (Google News)",
@@ -148,7 +148,19 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (7:34am, 4 hr ago): Update",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-maluri-5/",
+     "source": "Rapid KL",
+     "time": "2026-12-29T07:34:00+08:00",
+     "level": 0,
+     "stations": [
+      "Maluri"
+     ],
+     "line": "sbk"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
@@ -443,7 +455,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-29T07:15:00+08:00",
+   "next_alert": "2026-12-29T17:45:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -514,7 +526,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-29T07:30:00+08:00",
+   "next_alert": "2026-12-29T17:45:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
