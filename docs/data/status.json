@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T14:59:34.714226+08:00",
+ "checked_at": "2026-12-29T17:45:35.042851+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 45 min ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
     },
     {
      "name": "News (Google News)",
@@ -30,7 +30,22 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (5:00pm, 45 min ago): Crowding notice",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-108/",
+     "source": "Rapid KL",
+     "time": "2026-12-29T17:00:00+08:00",
+     "level": 0,
+     "stations": [
+      "KL Sentral",
+      "Bangsar",
+      "Abdullah Hukum",
+      "Kerinchi"
+     ],
+     "line": "kjl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -49,14 +64,14 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 8 hr ago (not counted: old)"
+     "summary": "1 rider report in the past hour · Rapid KL: “Temporary mode” 11 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -68,7 +83,16 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 8 hr ago): Temporary mode",
+     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
+     "url": "https://lrtdown.my/line/spl",
+     "source": "LRTDown.my",
+     "time": "2026-12-29T17:45:35.042851+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "spl"
+    },
+    {
+     "title": "Rapid KL notice (6:45am, 11 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1459/",
      "source": "Rapid KL",
      "time": "2026-12-29T06:45:00+08:00",
@@ -131,14 +155,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 7 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 10 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Maluri)”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -150,7 +174,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:34am, 7 hr ago): Update",
+     "title": "Rapid KL notice (7:34am, 10 hr ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-maluri-5/",
      "source": "Rapid KL",
      "time": "2026-12-29T07:34:00+08:00",
@@ -399,7 +423,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-29T17:45:00+08:00",
+   "next_alert": "2026-12-30T06:30:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -455,7 +479,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-29T17:45:00+08:00",
+   "next_alert": "2026-12-30T07:15:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -526,7 +550,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-29T17:45:00+08:00",
+   "next_alert": "2026-12-30T07:30:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
@@ -535,7 +559,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-29T17:45:00+08:00",
+ "next_alert": "2026-12-30T06:30:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -547,6 +571,6 @@
   "up": 0,
   "down": 0
  },
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "17:45"
 }
