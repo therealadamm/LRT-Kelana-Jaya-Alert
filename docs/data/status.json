@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T06:30:41.749052+08:00",
+ "checked_at": "2026-12-30T06:35:40.177888+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -525,6 +525,6 @@
   "up": 0,
   "down": 0
  },
- "notified": true,
- "slot": "06:30"
+ "notified": false,
+ "slot": null
 }
