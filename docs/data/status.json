@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T12:32:32.869844+08:00",
+ "checked_at": "2026-12-29T14:59:34.714226+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -49,7 +49,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 5 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 8 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -68,7 +68,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 5 hr ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 8 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1459/",
      "source": "Rapid KL",
      "time": "2026-12-29T06:45:00+08:00",
@@ -131,7 +131,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 4 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 7 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -150,7 +150,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:34am, 4 hr ago): Update",
+     "title": "Rapid KL notice (7:34am, 7 hr ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-maluri-5/",
      "source": "Rapid KL",
      "time": "2026-12-29T07:34:00+08:00",
