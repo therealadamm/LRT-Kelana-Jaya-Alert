@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T10:40:31.221439+08:00",
+ "checked_at": "2026-12-30T10:52:58.259935+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -61,7 +61,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 3 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 4 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -80,7 +80,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 3 hr ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 4 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1461/",
      "source": "Rapid KL",
      "time": "2026-12-30T06:45:00+08:00",
