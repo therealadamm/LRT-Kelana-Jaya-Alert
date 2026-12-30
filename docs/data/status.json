@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T06:30:39.755597+08:00",
+ "checked_at": "2026-12-31T06:35:37.817808+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -664,6 +664,6 @@
   "17:45"
  ],
  "myrapid_x": "https://x.com/MyRapidKL",
- "notified": true,
- "slot": "06:30"
+ "notified": false,
+ "slot": null
 }
