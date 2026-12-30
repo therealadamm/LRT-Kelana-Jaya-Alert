@@ -2,7 +2,7 @@
 Klang Valley rail alert
 -----------------------
 Checks free public sources for problems on the lines your family uses, sends
-Telegram alerts at set times, logs 👍/👎 feedback, and updates the dashboard.
+Telegram alerts at set times, and updates the dashboard.
 
 Everything you might want to change is in the SETTINGS block below.
 """
@@ -143,7 +143,6 @@ MYT = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "docs" / "data"
 STATE_FILE = ROOT / "data" / "state.json"
-FEEDBACK_FILE = ROOT / "data" / "feedback.json"
 UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36")
 MYRAPID = "https://myrapid.com.my/"
@@ -427,7 +426,8 @@ def check_line(line, now):
     items = sorted((i for s in sources for i in s["items"]), key=lambda i: i["time"], reverse=True)
     for s in sources:
         print(f"[{line}] [{s['name']}] ok={s['ok']} level={s['level']} :: {s['summary']}")
-    return {"id": line, "name": LINES[line]["name"], "short": LINES[line]["short"], "color": LINES[line]["color"],
+    return {"id": line, "stations": LINES[line]["stations"], "code": LINES[line].get("code", ""),
+            "name": LINES[line]["name"], "short": LINES[line]["short"], "color": LINES[line]["color"],
             "level": max((s["level"] for s in ok), default=-1),
             "sources": [{k: s[k] for k in ("name", "url", "ok", "level", "summary")} for s in sources],
             "items": items, "links": {"x": LINES[line]["x"], "threads": LINES[line]["threads"],
@@ -575,15 +575,11 @@ def build_message(now, slot, person, routes, lines, dashboard_url):
         for i in problems:
             lines_txt.append(f"• <a href=\"{e(i['url'])}\">{e(i['title'][:110])}</a> "
                              f"<i>({e(i['source'])}, {ago(datetime.fromisoformat(i['time']), now)})</i>")
-    lines_txt += ["", "Was this right? Tap below. It's logged at the next check."]
-    key = now.strftime("%Y-%m-%dT%H:%M")
-    kb = [[{"text": "👍 Right", "callback_data": f"fb|{key}|up"},
-           {"text": "👎 Wrong", "callback_data": f"fb|{key}|down"}],
-          [{"text": "X live posts", "url": LINES[mine[0]["id"]]["x"]}, {"text": "Threads", "url": LINES[mine[0]["id"]]["threads"]}],
+    kb = [[{"text": "X live posts", "url": LINES[mine[0]["id"]]["x"]}, {"text": "Threads", "url": LINES[mine[0]["id"]]["threads"]}],
           [{"text": "LRTDown.my", "url": LINES[mine[0]["id"]]["lrtdown"]}, {"text": "Rapid KL on X", "url": MYRAPID_X}]]
     if dashboard_url:
-        kb.insert(1, [{"text": "Open dashboard", "url": f"{dashboard_url}?p={person['id']}"}])
-    return "\n".join(lines_txt), {"inline_keyboard": kb}, key
+        kb.insert(0, [{"text": "Open dashboard", "url": f"{dashboard_url}?p={person['id']}"}])
+    return "\n".join(lines_txt), {"inline_keyboard": kb}
 
 
 def chat_of(person, state):
@@ -593,14 +589,12 @@ def chat_of(person, state):
 
 
 def process_updates(state):
-    """Since the last run: log 👍/👎 taps, and sign people up when they tap their /start link."""
-    res = tg("getUpdates", {"offset": state.get("tg_offset", 0) + 1, "allowed_updates": ["callback_query", "message"],
+    """Since the last run: sign people up when they tap their /start link."""
+    res = tg("getUpdates", {"offset": state.get("tg_offset", 0) + 1, "allowed_updates": ["message"],
                             "timeout": 0})
     if not res or not res.get("ok"):
         return
     subs = state.setdefault("subs", {})
-    known = {chat_of(p, state): p["id"] for p in PEOPLE if chat_of(p, state)}
-    log = load_json(FEEDBACK_FILE, [])
     for up in res["result"]:
         state["tg_offset"] = up["update_id"]
         msg = up.get("message")
@@ -623,29 +617,6 @@ def process_updates(state):
             elif text.lower().startswith("/start"):
                 tg("sendMessage", {"chat_id": chat, "text": "Hi! Ask the person who runs TrenOk for your own sign-up link."})
             continue
-        cq = up.get("callback_query")
-        chat = str((cq or {}).get("message", {}).get("chat", {}).get("id"))
-        if not cq or chat not in known:
-            continue  # only taps from people we send to count
-        parts = (cq.get("data") or "").split("|")
-        if len(parts) != 3 or parts[0] != "fb":
-            continue
-        _, key, vote = parts
-        pid = known[chat]
-        log = [f for f in log if not (f["alert"] == key and f.get("who", pid) == pid)] + [{  # last tap wins
-            "alert": key, "who": pid, "vote": vote, "tapped_at": now_myt().isoformat(),
-            "snapshot": state["alerts"].get(f"{pid} {key}") or state["alerts"].get(key)}]
-        tg("answerCallbackQuery", {"callback_query_id": cq["id"], "text": "Logged, thanks"})
-        kb = cq["message"].get("reply_markup", {}).get("inline_keyboard", [])
-        if kb:
-            kb[0] = [{"text": "✓ Marked right" if vote == "up" else "✓ Marked wrong, thanks",
-                      "callback_data": f"fb|{key}|{vote}"}]
-            tg("editMessageReplyMarkup", {"chat_id": cq["message"]["chat"]["id"],
-                                          "message_id": cq["message"]["message_id"],
-                                          "reply_markup": {"inline_keyboard": kb}})
-        print(f"Feedback logged: {pid} {key} {vote}")
-    FEEDBACK_FILE.parent.mkdir(parents=True, exist_ok=True)
-    FEEDBACK_FILE.write_text(json.dumps(log[-500:], ensure_ascii=False, indent=1))
 
 
 def load_json(path, default):
@@ -661,7 +632,7 @@ def main():
     test = os.environ.get("TEST_MODE", "").lower() == "true"
     dashboard_url = os.environ.get("DASHBOARD_URL", "").strip()
     state = load_json(STATE_FILE, {"sent": {}})
-    state.setdefault("alerts", {})
+    state.pop("alerts", None)  # left over from the removed feedback buttons
 
     process_updates(state)
 
@@ -690,7 +661,7 @@ def main():
         last[p["id"]] = lvl if lvl in (0, 2) else was  # Slow neither raises nor clears a Down alert
         if not kind:
             continue
-        text, kb, key = build_message(now, kind, p, me["routes"], lines, dashboard_url)
+        text, kb = build_message(now, kind, p, me["routes"], lines, dashboard_url)
         print(f"\n----- message to {p['id']} -----\n" + text + "\n-------------------")
         res = tg("sendMessage", {"chat_id": chat, "text": text, "parse_mode": "HTML",
                                  "disable_web_page_preview": True, "reply_markup": kb})
@@ -698,10 +669,6 @@ def main():
         if not os.environ.get("TELEGRAM_BOT_TOKEN"):
             print("!! TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing. Check your GitHub secrets.")
         if ok:
-            state["alerts"][key if p.get("telegram") else f"{p['id']} {key}"] = {
-                "level": me["level"], "routes": {r["id"]: r["level"] for r in me["routes"]},
-                "lines": {l: v["level"] for l, v in lines.items()},
-                "top": [i["title"] for v in lines.values() for i in v["items"]][:3]}
             if ps and ps != "test":
                 state.setdefault("sent", {}).setdefault(now.strftime("%Y-%m-%d"), []).append(
                     ps if p.get("telegram") else f"{p['id']} {ps}")
@@ -714,7 +681,6 @@ def main():
 
     cutoff = (now - timedelta(days=14)).strftime("%Y-%m-%d")
     state["sent"] = {d: v for d, v in state.get("sent", {}).items() if d >= cutoff}
-    state["alerts"] = {k: v for k, v in state["alerts"].items() if k >= cutoff}
 
     # ---- dashboard data
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -723,8 +689,6 @@ def main():
         x["next_alert"] = next_alert(now, p)
         x["alert_slots"] = [f"{h:02d}:{m:02d}" for h, m, _ in slots_for(p)]
 
-    fb = load_json(FEEDBACK_FILE, [])
-    week = (now - timedelta(days=7)).isoformat()
     status = {
         "checked_at": now.isoformat(),
         "lines": lines,
@@ -732,8 +696,6 @@ def main():
         "next_alert": next_slot,
         "alert_slots": [f"{h:02d}:{m:02d}" for h, m, _ in ALERT_SLOTS],
         "myrapid_x": MYRAPID_X,
-        "feedback": {"up": sum(f["vote"] == "up" for f in fb if f["tapped_at"] >= week),
-                     "down": sum(f["vote"] == "down" for f in fb if f["tapped_at"] >= week)},
         "notified": sent_msg, "slot": slot,
     }
     (DATA_DIR / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
