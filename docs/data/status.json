@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T10:52:58.259935+08:00",
+ "checked_at": "2026-12-30T11:13:48.596973+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -13,14 +13,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 3 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 4 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Sri Rampai, Wangsa Maju, Setiawangsa, Jelatek, Masjid Jamek dan Stesen Pasar Seni)”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -32,7 +32,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:00am, 3 hr ago): Crowding notice",
+     "title": "Rapid KL notice (7:00am, 4 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-69/",
      "source": "Rapid KL",
      "time": "2026-12-30T07:00:00+08:00",
@@ -66,9 +66,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -112,9 +112,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
@@ -148,9 +148,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": true,
+     "ok": false,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Page loaded but couldn't read it"
     },
     {
      "name": "News (Google News)",
