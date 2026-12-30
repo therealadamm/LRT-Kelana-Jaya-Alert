@@ -22,7 +22,7 @@
 - **Where am I?** says which station you're at or between, and when you'll reach the next ones. It's for when you wake up on a packed train.
 - The little train keeps moving after that one check, so you can turn location off, go underground or close the page. Tap "Check my location again" to correct it.
 - When the line is Down ahead of you, it says trains are stopped and suggests another of your routes, instead of guessing a time.
-- **Add a route** saves your own trip on your phone: pick two stations and it works out the changes. Tap **Remove route** to take it off again.
+- **Add route**, just above your route cards, saves your own trip on your phone: pick two stations and it works out the changes. Tap **Remove route** to take it off again.
 - The scene behind the train follows Malaysian time (sunrise, day, sunset, night) and the weather where you're heading (cloudy, drizzle, rain, storm).
 - Tap **Remove** next to someone in the "Who's riding?" list to hide them on your phone only. You can bring them back from the same list.
 - Stays quiet on public holidays in KL and Selangor.

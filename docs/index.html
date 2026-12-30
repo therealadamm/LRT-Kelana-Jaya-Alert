@@ -278,7 +278,11 @@
 
   /* ---- your own routes, and people on this phone ---- */
   .quiet-btn { min-height: 44px; border: 0; background: none; cursor: pointer; font-size: 15px; font-weight: 500; color: var(--acc-ink); padding: 0 4px; }
-  .add { width: 100%; margin-top: 8px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--hairline); min-height: 48px; }
+  .routes-head { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 12px; }
+  .routes-head h3 { margin: 0 4px; }
+  .add { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 22px; background: var(--acc); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 120ms var(--ease-out); }
+  .add:active { transform: scale(0.97); }
+  .add svg { width: 18px; height: 18px; }
   .person { display: flex; align-items: center; }
   .person + .person { border-top: 1px solid var(--hairline); }
   .person .pick { flex: 1; min-width: 0; }
@@ -648,8 +652,8 @@ function render() {
       ${RIDE}
     </section>
 
+    <div class="routes-head"><h3>Routes</h3>${canAdd() ? '<button class="add" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add route</button>' : ""}</div>
     <div class="routes">${p.routes.map(r => routeCard(r, lines)).join("")}</div>
-    ${canAdd() ? '<button class="quiet-btn add" data-add>Add a route</button>' : ""}
 
     <div>
       <h3>Lines</h3>
