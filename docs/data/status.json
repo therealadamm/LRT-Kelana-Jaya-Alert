@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T20:06:50.481297+08:00",
+ "checked_at": "2026-12-30T22:43:06.021989+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -53,14 +53,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 3 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 5 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)”"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -72,7 +72,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (5:00pm, 3 hr ago): Crowding notice",
+     "title": "Rapid KL notice (5:00pm, 5 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-109/",
      "source": "Rapid KL",
      "time": "2026-12-30T17:00:00+08:00",
