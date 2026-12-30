@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T06:55:28.594145+08:00",
+ "checked_at": "2026-12-31T07:00:25.623974+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -121,7 +121,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 10 min ago (not counted: info)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 15 min ago (not counted: info)"
     },
     {
      "name": "Rapid KL (official)",
@@ -140,7 +140,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 10 min ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 15 min ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1463/",
      "source": "Rapid KL",
      "time": "2026-12-31T06:45:00+08:00",
@@ -530,7 +530,7 @@
      "summary": "Alam Megah → Ampang Park"
     }
    ],
-   "next_alert": "2026-12-31T07:00:00+08:00",
+   "next_alert": "2026-12-31T17:45:00+08:00",
    "alert_slots": [
     "06:30",
     "06:45",
@@ -666,7 +666,7 @@
    ]
   }
  ],
- "next_alert": "2026-12-31T07:00:00+08:00",
+ "next_alert": "2026-12-31T17:45:00+08:00",
  "alert_slots": [
   "06:30",
   "06:45",
@@ -674,6 +674,6 @@
   "17:45"
  ],
  "myrapid_x": "https://x.com/MyRapidKL",
- "notified": false,
- "slot": null
+ "notified": true,
+ "slot": "07:00"
 }
