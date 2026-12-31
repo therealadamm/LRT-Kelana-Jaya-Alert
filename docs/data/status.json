@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T18:15:15.821780+08:00",
+ "checked_at": "2026-12-31T18:20:13.289629+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -46,14 +46,14 @@
    "name": "Kelana Jaya Line",
    "short": "Kelana Jaya",
    "color": "#D50032",
-   "level": 1,
+   "level": 0,
    "sources": [
     {
      "name": "LRTDown.my",
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
-     "level": 1,
-     "summary": "2 rider reports in the past hour · Rapid KL: “Crowding notice” 11 hr ago (not counted: old)"
+     "level": 0,
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 11 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -71,15 +71,6 @@
     }
    ],
    "items": [
-    {
-     "title": "2 riders reported problems on LRTDown.my in the past hour",
-     "url": "https://lrtdown.my/line/kjl",
-     "source": "LRTDown.my",
-     "time": "2026-12-31T18:15:15.821780+08:00",
-     "level": 1,
-     "stations": [],
-     "line": "kjl"
-    },
     {
      "title": "Rapid KL notice (7:00am, 11 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-70/",
@@ -317,7 +308,7 @@
      "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
      "url": "https://lrtdown.my/line/sbk",
      "source": "LRTDown.my",
-     "time": "2026-12-31T18:15:15.821780+08:00",
+     "time": "2026-12-31T18:20:13.289629+08:00",
      "level": 0,
      "stations": [],
      "line": "sbk"
@@ -348,12 +339,12 @@
    "company": "Huawei",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 1,
+   "level": 0,
    "routes": [
     {
      "id": "klsentral",
      "name": "Menara Shell",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -414,7 +405,7 @@
     {
      "id": "intermark",
      "name": "Integra Tower",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -487,7 +478,7 @@
     {
      "id": "intermark-mrt",
      "name": "Integra Tower via MRT",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -586,12 +577,12 @@
    "company": "WEBQLO",
    "holidays": "Selangor",
    "holiday_today": false,
-   "level": 1,
+   "level": 0,
    "routes": [
     {
      "id": "ara",
      "name": "Ara Damansara",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
@@ -642,12 +633,12 @@
    "company": "MNRB",
    "holidays": "KL",
    "holiday_today": false,
-   "level": 1,
+   "level": 0,
    "routes": [
     {
      "id": "semantan",
      "name": "Semantan",
-     "level": 1,
+     "level": 0,
      "legs": [
       {
        "line": "kjl",
