@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T07:10:23.350208+08:00",
+ "checked_at": "2026-12-31T10:37:39.148659+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -53,14 +53,14 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 10 min ago (not counted: routine crowding)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 3 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kelana Jaya (Sri Rampai, Wangsa Maju, Setiawangsa, Jelatek, Masjid Jamek dan Stesen Pasar Seni)”"
     },
     {
      "name": "News (Google News)",
@@ -72,7 +72,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:00am, 10 min ago): Crowding notice",
+     "title": "Rapid KL notice (7:00am, 3 hr ago): Crowding notice",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-70/",
      "source": "Rapid KL",
      "time": "2026-12-31T07:00:00+08:00",
@@ -133,14 +133,14 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 25 min ago (not counted: info)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 3 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini Laluan Ampang/Sri Petaling”"
     },
     {
      "name": "News (Google News)",
@@ -152,7 +152,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (6:45am, 25 min ago): Temporary mode",
+     "title": "Rapid KL notice (6:45am, 3 hr ago): Temporary mode",
      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1463/",
      "source": "Rapid KL",
      "time": "2026-12-31T06:45:00+08:00",
@@ -286,14 +286,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 2 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Cochrane)”"
     },
     {
      "name": "News (Google News)",
@@ -303,7 +303,19 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (7:47am, 2 hr ago): Update",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-cochrane/",
+     "source": "Rapid KL",
+     "time": "2026-12-31T07:47:00+08:00",
+     "level": 0,
+     "stations": [
+      "Cochrane"
+     ],
+     "line": "sbk"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
@@ -598,7 +610,7 @@
      "summary": "Alam Megah → Ara Damansara"
     }
    ],
-   "next_alert": "2026-12-31T07:15:00+08:00",
+   "next_alert": "2026-12-31T17:45:00+08:00",
    "alert_slots": [
     "07:15",
     "07:30",
@@ -669,7 +681,7 @@
      "summary": "Setiawangsa → Semantan"
     }
    ],
-   "next_alert": "2026-12-31T07:30:00+08:00",
+   "next_alert": "2026-12-31T17:45:00+08:00",
    "alert_slots": [
     "07:30",
     "07:45",
