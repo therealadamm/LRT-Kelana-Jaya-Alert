@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T22:54:01.604799+08:00",
+ "checked_at": "2027-01-01T01:29:37.687975+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -196,14 +196,14 @@
      "url": "https://lrtdown.my/line/pyl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 1 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Putrajaya”"
     },
     {
      "name": "News (Google News)",
@@ -213,7 +213,17 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "title": "Rapid KL notice (11:38pm, 1 hr ago): Service restored",
+     "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-24/",
+     "source": "Rapid KL",
+     "time": "2026-12-31T23:38:00+08:00",
+     "level": 0,
+     "stations": [],
+     "line": "pyl"
+    }
+   ],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20putrajaya%22%20OR%20%22putrajaya%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20putrajaya&serp_type=default&filter=recent",
@@ -264,7 +274,7 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 3 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 5 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
@@ -283,7 +293,7 @@
    ],
    "items": [
     {
-     "title": "Rapid KL notice (7:39pm, 3 hr ago): Update",
+     "title": "Rapid KL notice (7:39pm, 5 hr ago): Update",
      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-cochrane-2/",
      "source": "Rapid KL",
      "time": "2026-12-31T19:39:00+08:00",
@@ -307,7 +317,7 @@
    "name": "Adam",
    "company": "Huawei",
    "holidays": "KL",
-   "holiday_today": false,
+   "holiday_today": true,
    "level": 0,
    "routes": [
     {
@@ -545,7 +555,7 @@
    "name": "Firdaus",
    "company": "WEBQLO",
    "holidays": "Selangor",
-   "holiday_today": false,
+   "holiday_today": true,
    "level": 0,
    "routes": [
     {
@@ -601,7 +611,7 @@
    "name": "Imran",
    "company": "MNRB",
    "holidays": "KL",
-   "holiday_today": false,
+   "holiday_today": true,
    "level": 0,
    "routes": [
     {
