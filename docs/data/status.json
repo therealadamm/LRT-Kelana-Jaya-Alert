@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T18:25:12.405045+08:00",
+ "checked_at": "2026-12-31T22:54:01.604799+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -53,7 +53,7 @@
      "url": "https://lrtdown.my/line/kjl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Crowding notice” 11 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -70,19 +70,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (7:00am, 11 hr ago): Crowding notice",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-sri-rampai-wangsa-maju-setiawangsa-jelatek-masjid-jamek-dan-stesen-pasar-seni-70/",
-     "source": "Rapid KL",
-     "time": "2026-12-31T07:00:00+08:00",
-     "level": 0,
-     "stations": [
-      "Pasar Seni"
-     ],
-     "line": "kjl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22kelana%20jaya%22%20OR%20%22lrt%20kj%22%20OR%20%23LRTKelanaJaya&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20kelana%20jaya&serp_type=default&filter=recent",
@@ -133,7 +121,7 @@
      "url": "https://lrtdown.my/line/spl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Temporary mode” 11 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
@@ -150,17 +138,7 @@
      "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (6:45am, 11 hr ago): Temporary mode",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1463/",
-     "source": "Rapid KL",
-     "time": "2026-12-31T06:45:00+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "spl"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22lrt%20sri%20petaling%22%20OR%20%22sri%20petaling%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=lrt%20sri%20petaling&serp_type=default&filter=recent",
@@ -286,14 +264,14 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "1 rider report in the past hour · Rapid KL: “Update” 10 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Update” 3 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
      "ok": true,
      "level": 0,
-     "summary": "Line status: Normal Service"
+     "summary": "Line status: Normal Service · latest alert: “Kemas Kini: Laluan Kajang (Stesen Cochrane)”"
     },
     {
      "name": "News (Google News)",
@@ -305,19 +283,10 @@
    ],
    "items": [
     {
-     "title": "1 rider reported a problem on LRTDown.my (unconfirmed)",
-     "url": "https://lrtdown.my/line/sbk",
-     "source": "LRTDown.my",
-     "time": "2026-12-31T18:25:12.405045+08:00",
-     "level": 0,
-     "stations": [],
-     "line": "sbk"
-    },
-    {
-     "title": "Rapid KL notice (7:47am, 10 hr ago): Update",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-cochrane/",
+     "title": "Rapid KL notice (7:39pm, 3 hr ago): Update",
+     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-cochrane-2/",
      "source": "Rapid KL",
-     "time": "2026-12-31T07:47:00+08:00",
+     "time": "2026-12-31T19:39:00+08:00",
      "level": 0,
      "stations": [
       "Cochrane"
