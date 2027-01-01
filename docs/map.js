@@ -88,8 +88,8 @@ const StationMap = (() => {
     function show(names) {   // bring these stations into view
       const p = names.map(n => L.at[n]).filter(Boolean); if (!p.length) return;
       const xs = p.map(s => s.x + LEFT), ys = p.map(s => s.y + TOP), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-      zoom(p.length < 2 ? 1 : Math.min(1, box.clientWidth / (x1 - x0 + 200), box.clientHeight / (y1 - y0 + 340)));
-      box.scrollLeft = (x0 + x1) / 2 * z - box.clientWidth / 2; box.scrollTop = (y0 + y1) / 2 * z - box.clientHeight / 2;
+      zoom(p.length < 2 ? 1 : Math.min(1, box.clientWidth / (x1 - x0 + 200), box.clientHeight / (y1 - y0 + 360)));
+      box.scrollLeft = (x0 + x1) / 2 * z - box.clientWidth / 2; box.scrollTop = ((y0 + y1) / 2 + (z < 0.6 ? 70 : 0)) * z - box.clientHeight / 2; // leave room for names under the lowest station
     }
     function mark(from, to, legs) {
       svg.classList.toggle("routed", !!legs);
