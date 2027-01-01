@@ -2,7 +2,7 @@
 // A line is a path through corner points, and stations between two named points are spaced out evenly.
 // 1 unit = 1 pixel at normal zoom. A point is [x, y, label side for the stations after it, station name if one sits here]
 const StationMap = (() => {
-  const W = 1450, H = 1980, TOP = 70, LEFT = 45; // room around the edge for names
+  const W = 1450, H = 2090, TOP = 70, LEFT = 45; // room around the edge for names
   const PATHS = {
     kjl: [[860, 0, "r", "Gombak"], [860, 400, "r", "Ampang Park"], [860, 595, "r", "Dang Wangi"], [860, 700, "b"], [620, 700, "b", "Masjid Jamek"], [560, 760, "r"], [560, 880, "r", "Pasar Seni"],
       [560, 1090, "r", "Abdullah Hukum"], [560, 1140, "r"], [480, 1140, "l"], [480, 1070, "l", "Kerinchi"], [480, 1000, "t"], [415, 1000, "t", "Universiti"], [55, 1000, "t", "Kelana Jaya"], [0, 1000, "r"],
