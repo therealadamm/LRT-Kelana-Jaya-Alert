@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T14:46:20.206531+08:00",
+ "checked_at": "2027-01-01T17:45:26.483591+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -58,9 +58,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -126,9 +126,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
@@ -201,9 +201,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Putrajaya”"
     },
     {
      "name": "News (Google News)",
@@ -269,9 +269,9 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
