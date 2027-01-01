@@ -315,7 +315,12 @@
   .map .end circle { fill: var(--acc); stroke: var(--surface); r: 13px; stroke-width: 4; }
   .map .end text { font-weight: 700; font-size: 16px; }
   .map .far .st:not(.major):not(.end) text { display: none; }
-  .map .far .major text, .map .far .end text { font-size: 34px; stroke-width: 9px; }
+  .map .far .major text { font-size: 42px; stroke-width: 10px; }
+  .map .far .end text { font-size: 54px; stroke-width: 14px; }
+  .map .far .end circle { r: 22px; }
+  .map .far .end.b text { transform: translateY(36px); } .map .far .end.t text { transform: translateY(-18px); } .map .far .end.r text { transform: translate(18px, 12px); }
+  @media (max-height: 780px) { #sum:not([hidden]):has(+ .ways:not([hidden])) { display: none; } }
+  .map .far .tag { display: none; }
   .map .far.routed .major:not(.end) text { display: none; }
   .zoom { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 6px; }
   .zoom button { width: 44px; height: 44px; border: 0; border-radius: 22px; display: grid; place-items: center; cursor: pointer; color: var(--text); background: var(--surface-2); box-shadow: 0 0 0 1px var(--hairline), 0 4px 12px -4px rgba(0, 0, 0, 0.3); }
@@ -327,6 +332,17 @@
   #found i { width: 12px; height: 12px; border-radius: 6px; background: var(--lc); flex: none; }
   #found .s { margin-top: 0; }
   .form .sum { font-size: 15px; min-height: 22px; padding: 0 4px; }
+  .ways { display: flex; gap: 8px; overflow-x: auto; flex: none; margin: 0 -16px; padding: 2px 16px; scroll-padding: 16px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .ways::-webkit-scrollbar { display: none; }
+  .ways button { flex: 1 0 min(200px, 58%); max-width: 100%; scroll-snap-align: start; padding: 12px 14px; border: 0; border-radius: 16px; text-align: left; cursor: pointer; background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); transition: box-shadow 160ms ease, background-color 160ms ease; }
+  .ways button[aria-checked="true"] { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--acc-ink); }
+  .ways b { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 17px; font-weight: 600; }
+  .ways em { font-style: normal; font-size: 13px; color: var(--c); }
+  .ways span { display: block; font-size: 14px; line-height: 1.3; margin-top: 2px; }
+  .ways small { display: block; font-size: 13px; color: var(--text-2); margin-top: 2px; }
+  .map .tag rect { fill: var(--lc); } .map .tag text { fill: #fff; stroke: none; font-weight: 600; font-size: 15px; }
+  .map .tag[style*="FFCD00"] text { fill: #1d1d1f; }
+  .map .walk { stroke: var(--text-2); stroke-width: 4; stroke-dasharray: 2 7; stroke-linecap: round; fill: none; }
   .form .save { width: 100%; height: 52px; flex: none; border: 0; border-radius: 16px; background: var(--acc); color: #fff; font-weight: 600; font-size: 16px; cursor: pointer; }
   .form .save:disabled { background: var(--surface-2); color: var(--text-2); cursor: default; }
   .form .fine { margin: 0 4px; }
@@ -457,9 +473,10 @@
           <div class="list" id="found" hidden></div>
         </div>
         <p class="sum" id="sum" aria-live="polite"></p>
+        <div class="ways" id="ways" role="radiogroup" aria-label="Ways to go" hidden></div>
         <input id="rname" maxlength="30" placeholder="Name it, like Gym (optional)" aria-label="Route name, optional" hidden>
         <button class="save" disabled>Save route</button>
-        <p class="fine">Saved on this phone only. No Telegram alerts for it.</p>
+        <p class="fine" id="onlyhere">Saved on this phone only. No Telegram alerts for it.</p>
       </form>
     </div>
   </div>
@@ -761,15 +778,24 @@ sheet.addEventListener("click", e => {
 });
 const adder = document.getElementById("adder"), form = document.getElementById("form");
 const openAdder = on => adder.classList.toggle("open", on);
-let ends = {}, end = "to", map = null;
+let ends = {}, end = "to", map = null, ways = [], way = 0;
+// Best first: the least trouble on the line right now, then the fastest
+function findWays() {
+  ways = ends.from && ends.to ? Routes.options(raw.lines, ends.from, ends.to).map(o => ({ ...o, level: Routes.assess(raw.lines, { ...ends, path: o.path }).level })).sort((a, b) => Math.max(0, a.level) - Math.max(0, b.level) || a.mins - b.mins) : [];
+  way = 0;
+}
+const changes = legs => legs.length < 2 ? "No changes" : "Change at " + legs.slice(1).map((l, i) => legs[i].to === l.from ? l.from : `${legs[i].to} (walk to ${l.from})`).join(", then ");
 function drawEnds() {
   form.querySelectorAll("[data-end]").forEach(b => {
     b.setAttribute("aria-checked", b.dataset.end === end);
     const t = b.querySelector("b"), v = ends[b.dataset.end]; t.textContent = v || "Choose station"; t.className = v ? "" : "none";
   });
-  const legs = ends.from && ends.to ? Routes.legs(raw.lines, ends.from, ends.to) : null, stops = legs ? legs.reduce((n, l) => n + l.stations.length - 1, 0) : 0;
+  const legs = ways[way]?.legs || null, fastest = Math.min(...ways.map(w => w.mins)), box = document.getElementById("ways");
   map.mark(ends.from, ends.to, legs);
-  document.getElementById("sum").textContent = legs ? `${stops} stop${stops > 1 ? "s" : ""}, ${legs.length > 1 ? "change at " + legs.slice(1).map(l => l.from).join(" and ") : "no changes"}` : `Where are you ${end === "from" ? "starting" : "going"}?`;
+  document.getElementById("sum").textContent = !legs ? `Where are you ${end === "from" ? "starting" : "going"}?` : ways.length > 1 ? `${ways.length} ways to go, rough times. Which one do you take?` : "";
+  document.getElementById("sum").hidden = ways.length === 1;
+  box.hidden = !legs; document.getElementById("onlyhere").hidden = !!legs;
+  box.innerHTML = ways.map((w, i) => `<button type="button" role="radio" aria-checked="${i === way}" data-way="${i}" style="${style(Math.max(0, w.level))}"><b>${w.mins} min<em>${w.level > 0 ? LEVEL[w.level].word : ways.length > 1 && w.mins === fastest ? "Fastest" : ""}</em></b><span>${esc(changes(w.legs))}</span><small>${w.stops} stop${w.stops > 1 ? "s" : ""}</small></button>`).join("");
   document.getElementById("rname").hidden = !legs; form.querySelector(".save").disabled = !legs;
   return legs;
 }
@@ -778,12 +804,13 @@ function pickStation(name) {
   ends[end] = name; if (ends[other] === name) ends[other] = "";
   if (!ends[other]) end = other;
   document.getElementById("find").value = ""; document.getElementById("found").hidden = true;
-  const legs = drawEnds(); map.show(legs ? legs.flatMap(l => l.stations) : [name]);
+  findWays(); const legs = drawEnds(); map.show(legs ? legs.flatMap(l => l.stations) : [name]);
 }
 form.addEventListener("click", e => {
-  const b = e.target.closest("[data-end]"), z = e.target.closest("[data-z]"), s = e.target.closest("[data-pick]");
+  const b = e.target.closest("[data-end]"), z = e.target.closest("[data-z]"), w = e.target.closest("[data-way]"), s = e.target.closest("[data-pick]");
   if (b) { end = b.dataset.end; drawEnds(); if (ends[end]) map.show([ends[end]]); }
   if (z) map.zoom(+z.dataset.z);
+  if (w) { way = +w.dataset.way; const box = document.getElementById("ways"), x = box.scrollLeft; map.show(drawEnds().flatMap(l => l.stations)); box.scrollLeft = x; box.children[way].focus({ preventScroll: true }); box.children[way].scrollIntoView({ block: "nearest", inline: "nearest" }); }
   if (s) { document.activeElement.blur(); pickStation(s.dataset.pick); }
 });
 document.getElementById("find").addEventListener("input", e => {
@@ -798,7 +825,7 @@ document.getElementById("find").addEventListener("keydown", e => { if (e.key ===
 document.addEventListener("click", e => {
   if (e.target.closest("[data-add]")) {
     form.reset(); document.getElementById("found").hidden = true;
-    ends = { from: person().routes[0].legs[0].from, to: "" }; end = "to"; // most trips start at home
+    ends = { from: person().routes[0].legs[0].from, to: "" }; end = "to"; ways = []; // most trips start at home
     openAdder(true); map = StationMap.mount(document.getElementById("map"), raw.lines, pickStation);
     drawEnds(); return map.show([ends.from]);
   }
@@ -811,7 +838,7 @@ adder.addEventListener("click", e => { if (e.target.closest("[data-close]")) ope
 form.addEventListener("submit", e => {
   e.preventDefault();
   const { from, to } = ends, id = "my-" + Date.now();
-  const route = { id, from, to, name: form.rname.value.trim() || to };
+  const route = { id, from, to, path: ways[way]?.path, name: form.rname.value.trim() || to };
   if (!from || !to || !Routes.assess(raw.lines, route)) return;
   store.set("routes-" + pid, JSON.stringify([...myRoutes(pid), route]));
   shape(); if (trip) opts = Trip.options(person(), fix.lat, fix.lon); render(); openAdder(false);
