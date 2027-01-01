@@ -1,35 +1,57 @@
 // Routes people add on their own phone. They never leave the phone, so the checker doesn't know them
 // (no Telegram for these); their status is worked out here the same way lrt_check.py does it.
 const Routes = (() => {
-  // Fewest stops, with a change of line counted as 5 stops. Stations with the same name are interchanges
-  function legs(lines, from, to) {
-    const todo = Object.keys(lines).filter(l => lines[l].stations.includes(from)).map(l => ({ cost: 0, at: [l, from], path: [[l, from]] }));
-    const done = new Set();
-    while (todo.length) {
-      todo.sort((a, b) => a.cost - b.cost);
-      const { cost, at: [line, name], path } = todo.shift(), key = line + "|" + name;
-      if (name === to) return toLegs(lines, path);
-      if (done.has(key)) continue;
-      done.add(key);
-      const st = lines[line].stations, i = st.indexOf(name);
-      for (const n of [st[i - 1], st[i + 1]]) if (n) todo.push({ cost: cost + 1, at: [line, n], path: [...path, [line, n]] });
-      for (const l in lines) if (l !== line && lines[l].stations.includes(name)) todo.push({ cost: cost + 5, at: [l, name], path: [...path, [l, name]] });
-    }
-    return null;
+  // Different stations joined by a walkway
+  // Two stations that share one name. People choose between them by these names; the checker only knows the shared one
+  const SPLIT = { "Ampang Park": { kjl: "Ampang Park LRT", pyl: "Ampang Park MRT" } };
+  const named = (line, s) => SPLIT[s]?.[line] || s;
+  const real = s => Object.keys(SPLIT).find(k => Object.values(SPLIT[k]).includes(s)) || s;
+  const split = lines => Object.fromEntries(Object.entries(lines).map(([k, l]) => [k, { ...l, stations: l.stations.map(s => named(k, s)) }]));
+  const WALK = [["Ampang Park LRT", "Ampang Park MRT"], ["Plaza Rakyat", "Merdeka"], ["KL Sentral", "Muzium Negara"]];
+  const CHANGE = 7; // minutes to change trains, waiting included. A walkway adds 3 more
+
+  // [[line, from, to], ...] with the stations filled in, or null if a station no longer exists
+  function legs(lines, path) {
+    const out = path.map(([line, from, to]) => {
+      const st = lines[line]?.stations || [], i = st.indexOf(from), j = st.indexOf(to);
+      if (i < 0 || j < 0) return null;
+      const stations = i <= j ? st.slice(i, j + 1) : st.slice(j, i + 1).reverse();
+      return { line, from, to, stations, codes: stations.map(s => lines[line].code ? lines[line].code + (st.indexOf(s) + 1) : "") };
+    });
+    return out.includes(null) ? null : out;
   }
-  function toLegs(lines, path) {
-    const out = [];
-    for (const [line, name] of path) {
-      if (out.at(-1)?.line === line) out.at(-1).stations.push(name);
-      else out.push({ line, stations: [name] });
+  // Takes lines from split(). Every sensible way from one station to another, fastest first. Up to 2 changes, never the same station twice
+  function options(lines, from, to) {
+    const found = [];
+    const go = (line, at, path, walks) => {
+      const st = lines[line].stations;
+      if (st.includes(to)) found.push({ path: [...path, [line, at, to]], walks });
+      if (path.length === 2) return;
+      for (const next of Object.keys(lines)) {
+        if (next === line || path.some(p => p[0] === next)) continue;
+        const on = lines[next].stations, joins = [...st.filter(s => on.includes(s)).map(s => [s, s, 0]),
+          ...WALK.flatMap(([a, b]) => [[a, b, 1], [b, a, 1]]).filter(([a, b]) => st.includes(a) && on.includes(b))];
+        for (const [off, board, walk] of joins) if (off !== at && off !== to && board !== to && board !== from) go(next, board, [...path, [line, at, off]], walks + walk);
+      }
+    };
+    if (from !== to) for (const l of Object.keys(lines)) if (lines[l].stations.includes(from)) go(l, from, [], 0);
+    const all = found.map(({ path, walks }) => {
+      const ls = legs(lines, path), names = ls.flatMap((l, i) => i && real(l.from) === real(ls[i - 1].to) ? l.stations.slice(1) : l.stations).map(real);
+      return { path, legs: ls, loops: new Set(names).size < names.length, stops: ls.reduce((n, l) => n + l.stations.length - 1, 0),
+        mins: Math.round(ls.reduce((n, l) => n + Trip.ride(l.line, l.stations.map(real)), 0) + (ls.length - 1) * CHANGE + walks * 3) };
+    }).filter(o => !o.loops).sort((a, b) => a.mins - b.mins);
+    // No train goes there without doubling back: use the other station of the same name and walk across
+    if (!all.length && real(from) !== real(to)) {
+      const twin = s => Object.values(SPLIT[real(s)] || {}).find(x => x !== s);
+      return (twin(to) ? options(lines, from, twin(to)) : twin(from) ? options(lines, twin(from), to) : []).map(o => ({ ...o, mins: o.mins + 3 }));
     }
-    return out.filter(l => l.stations.length > 1).map(l => ({ ...l, from: l.stations[0], to: l.stations.at(-1),
-      codes: l.stations.map(s => lines[l.line].code ? lines[l.line].code + (lines[l.line].stations.indexOf(s) + 1) : "") }));
+    const near = all.filter(o => o.mins <= all[0].mins * 1.3 + 8), easy = near.filter(o => o.legs.length < 3);
+    return (easy.length > 1 ? easy : near).slice(0, 4); // two changes only matter when there's little choice without them
   }
 
   // Same rules as assess_route in lrt_check.py
   function assess(lines, mine) {
-    const path = legs(lines, mine.from, mine.to);
+    const way = mine.path || options(lines, mine.from, mine.to)[0]?.path, path = way && legs(lines, way.map(([l, a, b]) => [l, real(a), real(b)])); // routes saved before you could choose the way have no path
     if (!path?.length) return null;
     let level = 0, unknown = false, general = false;
     const hits = [], elsewhere = [];
@@ -52,6 +74,6 @@ const Routes = (() => {
       : elsewhere.length && !general ? `Problem elsewhere on the line (${elsewhere.slice(0, 3).join(", ")}), not on your stretch` : "";
     return { id: mine.id, name: mine.name, mine: true, level, legs: path, hits, note, summary: `${mine.from} → ${mine.to}` };
   }
-  return { legs, assess };
+  return { WALK, named, real, split, options, assess };
 })();
 if (typeof module !== "undefined") module.exports = Routes;

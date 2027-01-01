@@ -66,6 +66,8 @@ const Trip = (() => {
     return pts;
   }
   const segMin = (pts, i) => { const m = mins[pts[i + 1].line] || {}, a = m[pts[i].name], b = m[pts[i + 1].name]; return a === undefined || b === undefined ? 2.5 : Math.abs(a - b); };
+  // Minutes on the train along these stations
+  const ride = (line, st) => st.slice(1).reduce((n, _, i) => n + segMin(st.map(name => ({ name, line })), i), 0);
   const hour = ms => { const d = new Date(ms + 8 * 3600e3); return d.getUTCHours() + d.getUTCMinutes() / 60; };
   const peak = ms => { const h = hour(ms); return (h >= 7 && h < 9.5) || (h >= 17 && h < 19.5); };
 
@@ -139,5 +141,5 @@ const Trip = (() => {
     return { at: false, title: dir > 0 ? `between ${pts[a].name} and ${pts[a + 1].name}` : `between ${pts[a + 1].name} and ${pts[a].name}` };
   }
   const time = ms => new Date(ms).toLocaleTimeString("en-MY", { timeZone: "Asia/Kuala_Lumpur", hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase().replace(/\u202f/g, " ");
-  return { NEAR, points, plan, posAt, place, options, anyLine, time, hour };
+  return { NEAR, ride, points, plan, posAt, place, options, anyLine, time, hour };
 })();
