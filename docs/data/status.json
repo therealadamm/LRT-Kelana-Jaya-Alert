@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T07:17:55.650840+08:00",
+ "checked_at": "2027-01-01T10:42:35.449286+08:00",
  "lines": {
   "kjl": {
    "id": "kjl",
@@ -58,16 +58,16 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22Kelana%20Jaya%22%20LRT",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
    "items": [],
@@ -126,16 +126,16 @@
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22LRT%20Sri%20Petaling%22",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
    "items": [],
@@ -196,26 +196,26 @@
      "url": "https://lrtdown.my/line/pyl",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 7 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour · Rapid KL: “Service restored” 11 hr ago (not counted: old)"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service · latest alert: “Perkhidmatan Pulih: Laluan Putrajaya”"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Putrajaya%22",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
    "items": [
     {
-     "title": "Rapid KL notice (11:38pm, 7 hr ago): Service restored",
+     "title": "Rapid KL notice (11:38pm, 11 hr ago): Service restored",
      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-24/",
      "source": "Rapid KL",
      "time": "2026-12-31T23:38:00+08:00",
@@ -274,36 +274,24 @@
      "url": "https://lrtdown.my/line/sbk",
      "ok": true,
      "level": 0,
-     "summary": "No rider reports in the past hour · Rapid KL: “Update” 11 hr ago (not counted: old)"
+     "summary": "No rider reports in the past hour"
     },
     {
      "name": "Rapid KL (official)",
      "url": "https://myrapid.com.my/",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Page loaded but couldn't read it"
+     "summary": "Line status: Normal Service"
     },
     {
      "name": "News (Google News)",
      "url": "https://news.google.com/search?q=%22MRT%20Kajang%22",
-     "ok": false,
+     "ok": true,
      "level": 0,
-     "summary": "Couldn't reach"
+     "summary": "Nothing in the past 60 min"
     }
    ],
-   "items": [
-    {
-     "title": "Rapid KL notice (7:39pm, 11 hr ago): Update",
-     "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-cochrane-2/",
-     "source": "Rapid KL",
-     "time": "2026-12-31T19:39:00+08:00",
-     "level": 0,
-     "stations": [
-      "Cochrane"
-     ],
-     "line": "sbk"
-    }
-   ],
+   "items": [],
    "links": {
     "x": "https://x.com/search?q=%22mrt%20kajang%22%20OR%20%22kajang%20line%22&f=live",
     "threads": "https://www.threads.com/search?q=mrt%20kajang&serp_type=default&filter=recent",
