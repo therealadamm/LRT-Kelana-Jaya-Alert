@@ -778,13 +778,13 @@ sheet.addEventListener("click", e => {
 });
 const adder = document.getElementById("adder"), form = document.getElementById("form");
 const openAdder = on => adder.classList.toggle("open", on);
-let ends = {}, end = "to", map = null, ways = [], way = 0;
+let ends = {}, end = "to", map = null, ways = [], way = 0, lines = {};
 // Best first: the least trouble on the line right now, then the fastest
 function findWays() {
-  ways = ends.from && ends.to ? Routes.options(raw.lines, ends.from, ends.to).map(o => ({ ...o, level: Routes.assess(raw.lines, { ...ends, path: o.path }).level })).sort((a, b) => Math.max(0, a.level) - Math.max(0, b.level) || a.mins - b.mins) : [];
+  ways = ends.from && ends.to ? Routes.options(lines, ends.from, ends.to).map(o => ({ ...o, level: Routes.assess(raw.lines, { ...ends, path: o.path }).level })).sort((a, b) => Math.max(0, a.level) - Math.max(0, b.level) || a.mins - b.mins) : [];
   way = 0;
 }
-const changes = legs => legs.length < 2 ? "No changes" : "Change at " + legs.slice(1).map((l, i) => legs[i].to === l.from ? l.from : `${legs[i].to} (walk to ${l.from})`).join(", then ");
+const changes = legs => legs[0].from !== ends.from ? `Walk to ${legs[0].from} first` : legs.at(-1).to !== ends.to ? `Get off at ${legs.at(-1).to}, then walk` : legs.length < 2 ? "No changes" : "Change at " + legs.slice(1).map((l, i) => legs[i].to === l.from ? l.from : `${legs[i].to} (walk to ${l.from})`).join(", then ");
 function drawEnds() {
   form.querySelectorAll("[data-end]").forEach(b => {
     b.setAttribute("aria-checked", b.dataset.end === end);
@@ -792,7 +792,7 @@ function drawEnds() {
   });
   const legs = ways[way]?.legs || null, fastest = Math.min(...ways.map(w => w.mins)), box = document.getElementById("ways");
   map.mark(ends.from, ends.to, legs);
-  document.getElementById("sum").textContent = !legs ? `Where are you ${end === "from" ? "starting" : "going"}?` : ways.length > 1 ? `${ways.length} ways to go, rough times. Which one do you take?` : "";
+  document.getElementById("sum").textContent = ends.from && ends.to && !legs ? "These two are joined by a walkway, no train needed" : !legs ? `Where are you ${end === "from" ? "starting" : "going"}?` : ways.length > 1 ? `${ways.length} ways to go, rough times. Which one do you take?` : "";
   document.getElementById("sum").hidden = ways.length === 1;
   box.hidden = !legs; document.getElementById("onlyhere").hidden = !!legs;
   box.innerHTML = ways.map((w, i) => `<button type="button" role="radio" aria-checked="${i === way}" data-way="${i}" style="${style(Math.max(0, w.level))}"><b>${w.mins} min<em>${w.level > 0 ? LEVEL[w.level].word : ways.length > 1 && w.mins === fastest ? "Fastest" : ""}</em></b><span>${esc(changes(w.legs))}</span><small>${w.stops} stop${w.stops > 1 ? "s" : ""}</small></button>`).join("");
@@ -816,7 +816,7 @@ form.addEventListener("click", e => {
 document.getElementById("find").addEventListener("input", e => {
   const plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, ""), q = plain(e.target.value), box = document.getElementById("found"), on = {};
   box.hidden = !q; if (!q) return;
-  for (const l of Object.values(raw.lines)) for (const s of l.stations) if (plain(s).includes(q)) (on[s] ||= []).push(l);
+  for (const l of Object.values(lines)) for (const s of l.stations) if (plain(s).includes(q)) (on[s] ||= []).push(l);
   const hits = Object.keys(on).sort((a, b) => plain(b).startsWith(q) - plain(a).startsWith(q) || a.localeCompare(b));
   box.innerHTML = hits.map(s => `<button type="button" class="row" data-pick="${esc(s)}"><i style="--lc:${on[s][0].color}"></i><div class="body"><div class="t">${esc(s)}</div><div class="s">${esc(on[s].map(l => l.short).join(", "))}</div></div></button>`).join("") || '<div class="empty">No station with that name</div>';
 });
@@ -825,8 +825,9 @@ document.getElementById("find").addEventListener("keydown", e => { if (e.key ===
 document.addEventListener("click", e => {
   if (e.target.closest("[data-add]")) {
     form.reset(); document.getElementById("found").hidden = true;
-    ends = { from: person().routes[0].legs[0].from, to: "" }; end = "to"; ways = []; // most trips start at home
-    openAdder(true); map = StationMap.mount(document.getElementById("map"), raw.lines, pickStation);
+    lines = Routes.split(raw.lines); const home = person().routes[0].legs[0];
+    ends = { from: Routes.named(home.line, home.from), to: "" }; end = "to"; ways = []; // most trips start at home
+    openAdder(true); map = StationMap.mount(document.getElementById("map"), lines, pickStation);
     drawEnds(); return map.show([ends.from]);
   }
   const d = e.target.closest("[data-drop]");

@@ -146,6 +146,7 @@ If something breaks after an edit, open the file on GitHub, tap **History**, and
 
 - The minutes shown when choosing a way allow 7 minutes for each change of train. They don't include waiting for the first train.
 - Routes people add live in that phone's browser. Clearing its data removes them, and Telegram alerts don't cover them.
+- Ampang Park's LRT and MRT stations are listed separately. Reports only say "Ampang Park", so they count for both.
 - On MRT stretches without timings, added routes assume 2.5 minutes a stop and "Where am I?" can't find you. The weather shown there is for Kuala Lumpur.
 - It only knows what riders, the news and Rapid KL post publicly. A quiet problem nobody reports won't show up.
 - Arrival times are estimates. They use Rapid KL's last-train timetable (on [myrapid.com.my](https://myrapid.com.my/bus-train/rapid-kl/lrt/)) plus an average wait when you're boarding or changing trains. Live LRT and MRT positions aren't published, so the moving train isn't tracking a real one.

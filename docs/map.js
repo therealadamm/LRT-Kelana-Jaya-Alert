@@ -4,19 +4,19 @@
 const StationMap = (() => {
   const W = 1450, H = 2090, TOP = 70, LEFT = 45; // room around the edge for names
   const PATHS = {
-    kjl: [[860, 0, "r", "Gombak"], [860, 400, "r", "Ampang Park"], [860, 595, "r", "Dang Wangi"], [860, 700, "b"], [620, 700, "b", "Masjid Jamek"], [560, 760, "r"], [560, 880, "r", "Pasar Seni"],
+    kjl: [[860, 0, "r", "Gombak"], [860, 343, "r", "Damai"], [860, 455, "r", "Ampang Park LRT"], [860, 620, "r", "Dang Wangi"], [860, 700, "b"], [620, 700, "b", "Masjid Jamek"], [560, 760, "r"], [560, 880, "r", "Pasar Seni"],
       [560, 1090, "r", "Abdullah Hukum"], [560, 1140, "r"], [480, 1140, "l"], [480, 1070, "l", "Kerinchi"], [480, 1000, "t"], [415, 1000, "t", "Universiti"], [55, 1000, "t", "Kelana Jaya"], [0, 1000, "r"],
       [0, 1060, "r", "Lembah Subang"], [0, 1690, "r", "USJ 21"], [0, 1800, "b"], [80, 1800, "b", "Alam Megah"], [250, 1800, "b", "Putra Heights"]],
     spl: [[620, 250, "r", "Sentul Timur"], [620, 400, "r", "Titiwangsa"], [620, 700, "r", "Masjid Jamek"], [620, 840, "b"], [740, 840, "t", "Plaza Rakyat"], [840, 840, "b", "Hang Tuah"], [1010, 840, "b", "Chan Sow Lin"], [1090, 840, "l"],
       [1090, 920, "l", "Cheras"], [1090, 1100, "l", "Bandar Tasik Selatan"], [1090, 1165, "l"], [930, 1165, "l"], [930, 1270, "r", "Sungai Besi"], [860, 1340, "b"], [770, 1340, "b", "Bukit Jalil"], [590, 1340, "b", "Awan Besar"], [520, 1340, "r"],
       [520, 1400, "r", "Muhibbah"], [520, 1736, "r", "Bandar Puteri"], [520, 1800, "b"], [440, 1800, "b", "Puchong Perdana"], [250, 1800, "b", "Putra Heights"]],
     pyl: [[120, 400, "r", "Kwasa Damansara"], [120, 176, "r", "Sri Damansara Barat"], [120, 110, "t"], [190, 110, "t", "Sri Damansara Sentral"], [285, 110, "t", "Sri Damansara Timur"], [485, 110, "t", "Jinjang"], [540, 110, "l"], [540, 170, "l", "Sri Delima"],
-      [540, 350, "l", "Sentul Barat"], [540, 400, "b"], [620, 400, "t", "Titiwangsa"], [860, 400, "r", "Ampang Park"], [1010, 400, "r"], [1010, 520, "r", "Persiaran KLCC"], [1010, 760, "r", "Tun Razak Exchange"],
+      [540, 350, "l", "Sentul Barat"], [540, 400, "b"], [620, 400, "t", "Titiwangsa"], [957, 400, "r", "Ampang Park MRT"], [1010, 400, "r"], [1010, 520, "r", "Persiaran KLCC"], [1010, 760, "r", "Tun Razak Exchange"],
       [1010, 840, "r", "Chan Sow Lin"], [1010, 900, "l"], [850, 1060, "l"], [850, 1090, "l", "Kuchai"], [850, 1150, "l", "Taman Naga Emas"], [850, 1190, "l"], [930, 1270, "r", "Sungai Besi"], [930, 1850, "r", "Putrajaya Sentral"]],
     sbk: [[120, 400, "r", "Kwasa Damansara"], [120, 792, "r", "Phileo Damansara"], [120, 880, "t"], [230, 880, "t", "Pusat Bandar Damansara"], [450, 880, "t", "Muzium Negara"], [560, 880, "b", "Pasar Seni"], [740, 880, "b", "Merdeka"],
       [790, 880, "t"], [790, 760, "t"], [880, 760, "t", "Bukit Bintang"], [1010, 760, "b", "Tun Razak Exchange"], [1150, 760, "b", "Maluri"], [1210, 760, "r"], [1210, 830, "r", "Taman Pertama"], [1210, 1512, "r", "Kajang"]],
   };
-  const SIDE = { "Titiwangsa": "br", "Ampang Park": "tr", "Masjid Jamek": "br", "Pasar Seni": "br", "Tun Razak Exchange": "tr", "Chan Sow Lin": "tr", "Sungai Besi": "r", "Kwasa Damansara": "r", "Putra Heights": "b" };
+  const SIDE = { "Titiwangsa": "br", "Ampang Park LRT": "l", "Ampang Park MRT": "t", "Masjid Jamek": "br", "Pasar Seni": "br", "Tun Razak Exchange": "tr", "Chan Sow Lin": "tr", "Sungai Besi": "r", "Kwasa Damansara": "r", "Putra Heights": "b" };
   const TAGS = { kjl: [860, -46], spl: [620, 204], pyl: [930, 1888], sbk: [1210, 1552] }; // line names at the end of each line
 
   // Where every station sits: { name: { x, y, side, lines } }, and how far along its line it is
@@ -73,8 +73,8 @@ const StationMap = (() => {
       <g class="base">${Object.keys(L.paths).map(l => `<path class="ln" ${col(l)} d="${curve(L.paths[l].pts)}"/>`).join("")}
         ${Object.keys(TAGS).filter(l => L.paths[l]).map(l => { const w = lines[l].short.length * 9.5 + 28; return `<g class="tag" ${col(l)}><rect x="${TAGS[l][0] - w / 2}" y="${TAGS[l][1] - 15}" width="${w}" height="30" rx="15"/><text x="${TAGS[l][0]}" y="${TAGS[l][1] + 5.5}" text-anchor="middle">${esc(lines[l].short)}</text></g>`; }).join("")}
         ${Routes.WALK.map(([a, b]) => [L.at[a], L.at[b]]).filter(([a, b]) => a && b).map(([a, b]) => `<path class="walk" d="M${a.x} ${a.y}L${b.x} ${b.y}"/>`).join("")}</g><g class="on"></g>
-      ${Object.entries(L.at).map(([name, s]) => { const big = s.lines.length > 1;
-        return `<g class="st${big ? " x" : ""}${big || ends.has(name) ? " major" : ""} ${s.side}" data-s="${esc(name)}" ${col(s.lines[0])}><circle cx="${s.x}" cy="${s.y}" r="${big ? 10 : 6}"/>${label(name, s, big)}</g>`; }).join("")}</svg>`;
+      ${Object.entries(L.at).map(([name, s]) => { const pair = Routes.real(name) !== name, big = s.lines.length > 1 || pair;
+        return `<g class="st${big ? " x" : ""}${(big && !pair) || ends.has(name) ? " major" : ""} ${s.side}" data-s="${esc(name)}" ${col(s.lines[0])}><circle cx="${s.x}" cy="${s.y}" r="${big ? 10 : 6}"/>${label(name, s, big)}</g>`; }).join("")}</svg>`;
     const svg = box.firstChild, groups = [...svg.querySelectorAll(".st")];
     let z = 1;
     const fit = () => Math.max(0.16, Math.min(box.clientWidth / W, box.clientHeight / H));
@@ -88,8 +88,8 @@ const StationMap = (() => {
     function show(names) {   // bring these stations into view
       const p = names.map(n => L.at[n]).filter(Boolean); if (!p.length) return;
       const xs = p.map(s => s.x + LEFT), ys = p.map(s => s.y + TOP), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-      zoom(p.length < 2 ? 1 : Math.min(1, box.clientWidth / (x1 - x0 + 200), box.clientHeight / (y1 - y0 + 360)));
-      box.scrollLeft = (x0 + x1) / 2 * z - box.clientWidth / 2; box.scrollTop = ((y0 + y1) / 2 + (z < 0.6 ? 70 : 0)) * z - box.clientHeight / 2; // leave room for names under the lowest station
+      zoom(p.length < 2 ? 1 : Math.min(1, box.clientWidth / (x1 - x0 + 200), box.clientHeight / (y1 - y0 + 470)));
+      box.scrollLeft = (x0 + x1) / 2 * z - box.clientWidth / 2; box.scrollTop = ((y0 + y1) / 2 + (z < 0.6 ? 10 : 0)) * z - box.clientHeight / 2; // leave room for names under the lowest station
     }
     function mark(from, to, legs) {
       svg.classList.toggle("routed", !!legs);

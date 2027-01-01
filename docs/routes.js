@@ -2,7 +2,12 @@
 // (no Telegram for these); their status is worked out here the same way lrt_check.py does it.
 const Routes = (() => {
   // Different stations joined by a walkway
-  const WALK = [["Plaza Rakyat", "Merdeka"], ["KL Sentral", "Muzium Negara"]];
+  // Two stations that share one name. People choose between them by these names; the checker only knows the shared one
+  const SPLIT = { "Ampang Park": { kjl: "Ampang Park LRT", pyl: "Ampang Park MRT" } };
+  const named = (line, s) => SPLIT[s]?.[line] || s;
+  const real = s => Object.keys(SPLIT).find(k => Object.values(SPLIT[k]).includes(s)) || s;
+  const split = lines => Object.fromEntries(Object.entries(lines).map(([k, l]) => [k, { ...l, stations: l.stations.map(s => named(k, s)) }]));
+  const WALK = [["Ampang Park LRT", "Ampang Park MRT"], ["Plaza Rakyat", "Merdeka"], ["KL Sentral", "Muzium Negara"]];
   const CHANGE = 7; // minutes to change trains, waiting included. A walkway adds 3 more
 
   // [[line, from, to], ...] with the stations filled in, or null if a station no longer exists
@@ -15,7 +20,7 @@ const Routes = (() => {
     });
     return out.includes(null) ? null : out;
   }
-  // Every sensible way from one station to another, fastest first. Up to 2 changes, never the same station twice
+  // Takes lines from split(). Every sensible way from one station to another, fastest first. Up to 2 changes, never the same station twice
   function options(lines, from, to) {
     const found = [];
     const go = (line, at, path, walks) => {
@@ -31,17 +36,22 @@ const Routes = (() => {
     };
     if (from !== to) for (const l of Object.keys(lines)) if (lines[l].stations.includes(from)) go(l, from, [], 0);
     const all = found.map(({ path, walks }) => {
-      const ls = legs(lines, path), names = ls.flatMap((l, i) => i && l.from === ls[i - 1].to ? l.stations.slice(1) : l.stations);
+      const ls = legs(lines, path), names = ls.flatMap((l, i) => i && real(l.from) === real(ls[i - 1].to) ? l.stations.slice(1) : l.stations).map(real);
       return { path, legs: ls, loops: new Set(names).size < names.length, stops: ls.reduce((n, l) => n + l.stations.length - 1, 0),
-        mins: Math.round(ls.reduce((n, l) => n + Trip.ride(l.line, l.stations), 0) + (ls.length - 1) * CHANGE + walks * 3) };
+        mins: Math.round(ls.reduce((n, l) => n + Trip.ride(l.line, l.stations.map(real)), 0) + (ls.length - 1) * CHANGE + walks * 3) };
     }).filter(o => !o.loops).sort((a, b) => a.mins - b.mins);
+    // No train goes there without doubling back: use the other station of the same name and walk across
+    if (!all.length && real(from) !== real(to)) {
+      const twin = s => Object.values(SPLIT[real(s)] || {}).find(x => x !== s);
+      return (twin(to) ? options(lines, from, twin(to)) : twin(from) ? options(lines, twin(from), to) : []).map(o => ({ ...o, mins: o.mins + 3 }));
+    }
     const near = all.filter(o => o.mins <= all[0].mins * 1.3 + 8), easy = near.filter(o => o.legs.length < 3);
     return (easy.length > 1 ? easy : near).slice(0, 4); // two changes only matter when there's little choice without them
   }
 
   // Same rules as assess_route in lrt_check.py
   function assess(lines, mine) {
-    const path = mine.path ? legs(lines, mine.path) : options(lines, mine.from, mine.to)[0]?.legs; // routes saved before you could choose the way have no path
+    const way = mine.path || options(lines, mine.from, mine.to)[0]?.path, path = way && legs(lines, way.map(([l, a, b]) => [l, real(a), real(b)])); // routes saved before you could choose the way have no path
     if (!path?.length) return null;
     let level = 0, unknown = false, general = false;
     const hits = [], elsewhere = [];
@@ -64,6 +74,6 @@ const Routes = (() => {
       : elsewhere.length && !general ? `Problem elsewhere on the line (${elsewhere.slice(0, 3).join(", ")}), not on your stretch` : "";
     return { id: mine.id, name: mine.name, mine: true, level, legs: path, hits, note, summary: `${mine.from} → ${mine.to}` };
   }
-  return { WALK, options, assess };
+  return { WALK, named, real, split, options, assess };
 })();
 if (typeof module !== "undefined") module.exports = Routes;
