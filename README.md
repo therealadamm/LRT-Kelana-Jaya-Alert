@@ -22,7 +22,7 @@
 - **Where am I?** says which station you're at or between, and when you'll reach the next ones. It's for when you wake up on a packed train.
 - The little train keeps moving after that one check, so you can turn location off, go underground or close the page. Tap "Check my location again" to correct it.
 - When the line is Down ahead of you, it says trains are stopped and suggests another of your routes, instead of guessing a time.
-- **Add route**, just above your route cards, saves your own trip on your phone: pick two stations and it works out the changes. Tap **Remove route** to take it off again.
+- **Add route**, just above your route cards, saves your own trip on your phone: tap two stations on the map, or search for them, and it works out the changes. Tap **Remove route** to take it off again.
 - The scene behind the train follows Malaysian time (sunrise, day, sunset, night) and the weather where you're heading (cloudy, drizzle, rain, storm).
 - Tap **Remove** next to someone in the "Who's riding?" list to hide them on your phone only. You can bring them back from the same list.
 - Stays quiet on public holidays in KL and Selangor.
@@ -125,7 +125,7 @@ GitHub's timer can be 5 to 15 minutes late. For on-time alerts, make free jobs o
 | A person's colour | The `[data-person="..."]` lines near the top of `docs/index.html`. A new id is red until you add a line for it |
 | When the sky changes | `time` in `docs/sky.js`. Add `?sky=night,rain` to the dashboard link to preview a look |
 
-Older designs are kept on the `design-before-scenery` and `design-before-arrival-time` branches.
+Older designs are kept on the `design-before-station-map`, `design-before-scenery` and `design-before-arrival-time` branches.
 
 If something breaks after an edit, open the file on GitHub, tap **History**, and go back to the last working version.
 
@@ -137,6 +137,7 @@ If something breaks after an edit, open the file on GitHub, tap **History**, and
 | `docs/index.html` | The dashboard |
 | `docs/trip.js` | Station locations, minutes between stations, and the arrival time sums |
 | `docs/routes.js` | Works out the lines and status for routes people add themselves |
+| `docs/map.js` | The station map, drawn for this app. `PATHS` holds the corners of each line |
 | `docs/sky.js` | Time of day and weather, from [Open-Meteo](https://open-meteo.com) (free, no key) |
 | `docs/data/`, `data/` | Written by the checker on every run, so don't edit them |
 | `.github/workflows/lrt.yml` | The timer |
