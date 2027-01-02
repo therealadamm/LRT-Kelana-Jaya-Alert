@@ -7,10 +7,12 @@ Telegram alerts at set times, and updates the dashboard.
 Everything you might want to change is in the SETTINGS block below.
 """
 
+import base64
 import html
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -29,12 +31,14 @@ ALERT_SLOTS = [(6, 30, 15), (6, 45, 15), (7, 0, 30), (17, 45, 45)]
 
 # Who travels where. "telegram": True is the owner, who gets alerts on the
 # TELEGRAM_CHAT_ID secret. Anyone else gets alerts by tapping their own link,
-# t.me/<your bot>?start=<id> (e.g. ?start=imran), then Start. No setup on their side.
+# t.me/<your bot>?start=<their "join" code>, then Start. No setup on their side. No code, no sign-up.
 # "alerts" = their own alert times (leave out to use ALERT_SLOTS).
 # "holidays" is where they work: "KL" or "Selangor".
 # Each leg is (line, from station, to station), spelled as in LINES below.
+# "key" stands in for the person in the public data files. "color" is red, indigo or teal; "logo" is docs/logo-<logo>.png.
+# This file is public. To keep names and routes private, put the list in the FAMILY secret instead (see README).
 PEOPLE = [
-    {"id": "adam", "name": "Adam", "company": "Huawei", "holidays": "KL", "telegram": True, "routes": [
+    {"id": "adam", "name": "Adam", "key": "a1", "color": "red", "logo": "huawei", "company": "Huawei", "holidays": "KL", "telegram": True, "routes": [
         {"id": "klsentral", "name": "Menara Shell", "legs": [("kjl", "Alam Megah", "KL Sentral")]},
         {"id": "intermark", "name": "Integra Tower", "legs": [("kjl", "Alam Megah", "Ampang Park")]},
         {"id": "intermark-mrt", "name": "Integra Tower via MRT", "legs": [
@@ -43,14 +47,20 @@ PEOPLE = [
             ("pyl", "Sungai Besi", "Ampang Park"),
         ]},
     ]},
-    {"id": "firdaus", "name": "Firdaus", "company": "WEBQLO", "holidays": "Selangor", "telegram": False,
+    {"id": "firdaus", "name": "Firdaus", "key": "b2", "color": "indigo", "logo": "webqlo", "company": "WEBQLO", "holidays": "Selangor", "telegram": False,
      "alerts": [(7, 15, 15), (7, 30, 15), (7, 45, 15), (17, 45, 45)], "routes": [
         {"id": "ara", "name": "Ara Damansara", "legs": [("kjl", "Alam Megah", "Ara Damansara")]},
-    ]},    {"id": "imran", "name": "Imran", "company": "MNRB", "holidays": "KL", "telegram": False,
+    ]},
+    {"id": "imran", "name": "Imran", "key": "c3", "color": "teal", "logo": "mnrb", "company": "MNRB", "holidays": "KL", "telegram": False,
      "alerts": [(7, 30, 15), (7, 45, 15), (8, 0, 30), (17, 45, 45)], "routes": [
         {"id": "semantan", "name": "Semantan", "legs": [("kjl", "Setiawangsa", "Pasar Seni"), ("sbk", "Pasar Seni", "Semantan")]},
     ]},
 ]
+
+# The FAMILY secret wins over the list above, and then nothing about people is published
+FAMILY = os.environ.get("FAMILY", "").strip()
+if FAMILY:
+    PEOPLE = json.loads(FAMILY if FAMILY.startswith("[") else base64.b64decode(FAMILY))
 
 # Public holidays on weekdays (no Telegram alerts these days). Update once a
 # year. Islamic dates can still move by a day after moon sighting.
@@ -248,6 +258,7 @@ def mentions(text, line):
 
 
 def item(title, url, source, time, level, stations, line):
+    url = url if re.match(r"https?://", url) else ""  # a source could send any kind of link
     return {"title": title, "url": url, "source": source, "time": time.isoformat(),
             "level": level, "stations": stations, "line": line}
 
@@ -495,7 +506,7 @@ def current_slot(now, state, test, person):
     for h, m, window in slots_for(person):
         start = now.replace(hour=h, minute=m, second=0, microsecond=0)
         label = f"{h:02d}:{m:02d}"
-        tag = label if person.get("telegram") else f"{person['id']} {label}"  # owner keeps plain labels
+        tag = label if person.get("telegram") else f"{person['key']} {label}"  # owner keeps plain labels
         if start - timedelta(minutes=3) <= now < start + timedelta(minutes=window) and tag not in sent:
             return label
     return None
@@ -582,10 +593,18 @@ def build_message(now, slot, person, routes, lines, dashboard_url):
     return "\n".join(lines_txt), {"inline_keyboard": kb}
 
 
+def seal(text, undo=False):
+    """data/state.json is public, so chat IDs are saved locked with the bot token."""
+    r = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-a", "-A", *(["-d"] if undo else []),
+                        "-pass", "env:TELEGRAM_BOT_TOKEN"], input=text, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
+
+
 def chat_of(person, state):
     if person.get("telegram"):
         return os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    return state.get("subs", {}).get(person["id"], "")
+    locked = state.get("subs", {}).get(person["key"])
+    return seal(locked, undo=True) if locked else ""
 
 
 def process_updates(state):
@@ -600,16 +619,16 @@ def process_updates(state):
         msg = up.get("message")
         if msg:
             chat, text = str(msg["chat"]["id"]), (msg.get("text") or "").strip()
-            who = next((p for p in PEOPLE if text.lower() == f"/start {p['id']}"), None)
+            who = next((p for p in PEOPLE if p.get("join") and text == f"/start {p['join']}"), None)
             if who and not who.get("telegram"):
-                subs[who["id"]] = chat
+                subs[who["key"]] = seal(chat)
                 times = ", ".join(fmt_time(f"{h:02d}:{m:02d}") for h, m, _ in slots_for(who))
                 tg("sendMessage", {"chat_id": chat, "parse_mode": "HTML", "text":
                     f"You're in, {html.escape(who['name'])} 👋\n\nYou'll get your route status on weekdays at {times}, "
                     "and a message right away if your line goes down.\n\nSend /stop any time to stop."})
-                print(f"Signed up: {who['id']}")
+                print("Someone signed up")
             elif text.lower() == "/stop":
-                gone = [pid for pid, c in subs.items() if c == chat]
+                gone = [k for k, c in subs.items() if seal(c, undo=True) == chat]
                 for pid in gone:
                     del subs[pid]
                 tg("sendMessage", {"chat_id": chat, "text": "Stopped. You won't get alerts any more." if gone
@@ -642,27 +661,31 @@ def main():
     people = []
     for p in PEOPLE:
         routes = [assess_route(r, lines) for r in p["routes"]]
-        people.append({"id": p["id"], "name": p["name"], "company": p.get("company", ""), "holidays": p["holidays"],
+        people.append({"id": p["id"], "key": p["key"], "name": p["name"], "company": p.get("company", ""),
+                       "color": p.get("color", "red"), "logo": p.get("logo", ""), "holidays": p["holidays"],
                        "holiday_today": now.strftime("%Y-%m-%d") in HOLIDAYS.get(p["holidays"], []),
                        "level": max(r["level"] for r in routes), "routes": routes})
 
     owner = next((p for p in PEOPLE if p.get("telegram")), None)
     sent_msg, slot, failed = False, None, False
-    last = state.setdefault("last", {})
+    last = state["last"] = {p["key"]: v for p in PEOPLE for v in [state.get("last", {}).get(p["key"], state.get("last", {}).get(p["id"]))] if v is not None}
     for p in PEOPLE:
         chat = chat_of(p, state)
         if not chat:
             continue
         me = next(x for x in people if x["id"] == p["id"])
         ps = current_slot(now, state, test, p)
-        lvl, was = max(me["level"], 0), last.get(p["id"], 0)
+        lvl, was = max(me["level"], 0), last.get(p["key"], 0)
         live = URGENT_ALERTS_BETWEEN_SLOTS and not ps and workday(now, p) and 6 <= now.hour < 22
         kind = ps or ("urgent" if live and lvl == 2 and was < 2 else "clear" if live and was == 2 and lvl == 0 else None)
-        last[p["id"]] = lvl if lvl in (0, 2) else was  # Slow neither raises nor clears a Down alert
+        last[p["key"]] = lvl if lvl in (0, 2) else was  # Slow neither raises nor clears a Down alert
         if not kind:
             continue
         text, kb = build_message(now, kind, p, me["routes"], lines, dashboard_url)
-        print(f"\n----- message to {p['id']} -----\n" + text + "\n-------------------")
+        if os.environ.get("TELEGRAM_BOT_TOKEN"):
+            print(f"Sending a message ({kind})")  # these logs are public, so not what it says
+        else:
+            print(f"\n----- message to {p['id']} -----\n" + text + "\n-------------------")
         res = tg("sendMessage", {"chat_id": chat, "text": text, "parse_mode": "HTML",
                                  "disable_web_page_preview": True, "reply_markup": kb})
         ok = bool(res and res.get("ok"))
@@ -671,7 +694,7 @@ def main():
         if ok:
             if ps and ps != "test":
                 state.setdefault("sent", {}).setdefault(now.strftime("%Y-%m-%d"), []).append(
-                    ps if p.get("telegram") else f"{p['id']} {ps}")
+                    ps if p.get("telegram") else f"{p['key']} {ps}")
         elif ps:
             failed = True
         if p is owner:
@@ -692,20 +715,25 @@ def main():
     status = {
         "checked_at": now.isoformat(),
         "lines": lines,
-        "people": people,
+        "holidays": HOLIDAYS,
         "next_alert": next_slot,
         "alert_slots": [f"{h:02d}:{m:02d}" for h, m, _ in ALERT_SLOTS],
         "myrapid_x": MYRAPID_X,
         "notified": sent_msg, "slot": slot,
     }
+    if not FAMILY:
+        status["people"] = people
     (DATA_DIR / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
 
     all_items = sorted((i for v in lines.values() for i in v["items"]), key=lambda i: i["time"], reverse=True)
     top = next((i["title"][:120] for i in all_items if i["level"] >= 1), "")
     history = load_json(DATA_DIR / "history.json", [])
+    keys = {p["id"]: p["key"] for p in PEOPLE}
+    for h in history:  # older entries used names
+        h["people"] = {keys.get(k, k): v if k not in keys else {"all": max(v.values(), default=-1)} for k, v in h.get("people", {}).items()}
     history.append({"t": now.isoformat(), "slot": slot, "top": top,
                     "level": people[0]["level"] if people else 0,
-                    "people": {p["id"]: {r["id"]: r["level"] for r in p["routes"]} for p in people}})
+                    "people": {p["key"]: {"all": p["level"]} for p in people}})
     (DATA_DIR / "history.json").write_text(json.dumps(history[-800:], ensure_ascii=False))
 
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)

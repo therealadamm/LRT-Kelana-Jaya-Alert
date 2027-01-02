@@ -73,18 +73,29 @@ Open `lrt_check.py`, tap the pencil, and replace the `PEOPLE` list near the top:
 
 ```python
 PEOPLE = [
-    {"id": "sara", "name": "Sara", "company": "My office", "holidays": "KL", "telegram": True, "routes": [
+    {"id": "sara", "key": "k1", "name": "Sara", "color": "teal", "company": "My office", "holidays": "KL", "telegram": True, "routes": [
         {"id": "klcc", "name": "KLCC", "legs": [("kjl", "Taman Jaya", "KLCC")]},
     ]},
 ]
 ```
 
-- `id` is short, lowercase and has no spaces.
-- `telegram: True` is for you, the owner. Give everyone else `False`. They can still get alerts by opening `t.me/<your bot>?start=<their id>` and tapping Start. `/stop` turns it off.
+- `id` is short, lowercase and has no spaces. `key` is any short code, different for each person. The public data files use it in place of the name.
+- `color` is `red`, `indigo` or `teal`.
+- `telegram: True` is for you, the owner. Give everyone else `False`. To let them get alerts too, add `"join": "<a long random code>"` to their entry, and send them `t.me/<your bot>?start=<that code>`. They tap Start and they're in. `/stop` turns it off.
 - `holidays` is `"KL"` or `"Selangor"`, depending on where they work.
 - Each leg is `(line, from, to)`. The line is `kjl`, `spl`, `pyl` or `sbk` (MRT Kajang). Spell stations exactly as in the `LINES` list in the same file, so `"SS 15"` and not `"SS15"`. A route with a transfer has several legs.
 
-To show a logo next to someone's name, add `docs/logo-<id>.png`.
+To show a logo next to someone's name, add `docs/logo-<name>.png` and put `"logo": "<name>"` in their entry.
+
+### Keep names and routes private
+
+This repo and the dashboard are public, so anything in that list can be read by anyone. To keep it to yourselves, leave the example in the file and do this instead:
+
+1. Write your list as JSON in a file called `family.json` outside the repo, with `[...]` in place of `(...)` and `true` in place of `True`.
+2. Run `base64 -w0 family.json` and save the result as a repo secret called `FAMILY`, the same way as the secrets in step 5.
+3. Open `https://<your-username>.github.io/LRT-Kelana-Jaya-Alert/#family=<the same text>` once on each phone. The routes are then saved on that phone. The part after `#` is never sent to GitHub.
+
+Treat that link like a password. When a route changes, update the secret and open the new link on each phone.
 
 ### 4. Make a Telegram bot
 
@@ -122,7 +133,7 @@ GitHub's timer can be 5 to 15 minutes late. For on-time alerts, make free jobs o
 | Next year's holidays | `HOLIDAYS` in `lrt_check.py` |
 | The app name | `id="brand"` and `<title>` in `docs/index.html`, plus `docs/manifest.webmanifest` |
 | Minutes between stations | `MINUTES` in `docs/trip.js`. Stations missing from the list are filled in by distance |
-| A person's colour | The `[data-person="..."]` lines near the top of `docs/index.html`. A new id is red until you add a line for it |
+| A person's colour | `color` in their entry. The colours are the `[data-tint="..."]` lines near the top of `docs/index.html` |
 | When the sky changes | `time` in `docs/sky.js`. Add `?sky=night,rain` to the dashboard link to preview a look |
 
 Older designs are kept on the `design-before-station-map`, `design-before-scenery` and `design-before-arrival-time` branches.
@@ -134,7 +145,9 @@ If something breaks after an edit, open the file on GitHub, tap **History**, and
 | File or folder | What it is |
 |---|---|
 | `lrt_check.py` | The checker. Its settings block at the top is the part to edit |
-| `docs/index.html` | The dashboard |
+| `docs/index.html` | The dashboard's layout and styles |
+| `docs/app.js` | What the dashboard does. `docs/boot.js` only sets the theme early |
+| `tests/family.py` | Checks the private list, and that phones and the checker agree |
 | `docs/trip.js` | Station locations, minutes between stations, and the arrival time sums |
 | `docs/routes.js` | Works out the lines and status for routes people add themselves |
 | `docs/map.js` | The station map, drawn for this app. `PATHS` holds the corners of each line |
